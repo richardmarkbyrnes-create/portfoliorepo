@@ -26,7 +26,7 @@ window.PROJECTS = {
   },
   'custom-stickers': {
     // Two shots for the next-project pill's thumbnails.
-    nextShots: ['images/custom-stickers-hero.webp?v=2', 'images/think-outside-box.webp'],
+    nextShots: ['images/custom-stickers-hero.webp?v=2', 'images/custom-stickers-preview.webp?v=3'],
     title: 'Custom Stickers',
     company: 'Miro',
     year: '2026',
@@ -82,7 +82,7 @@ window.PROJECTS = {
   },
   'ask-ai': {
     // Two shots for the next-project pill's thumbnails.
-    nextShots: ['images/ask-ai-preview-loop.webp?v=3', 'images/ask-ai-landing.webp'],
+    nextShots: ['images/ask-ai-preview-loop.webp?v=3', 'images/ask-ai-ui-1.webp'],
     title: 'Ask Insights',
     company: 'Miro',
     year: '2025',
@@ -109,7 +109,7 @@ window.PROJECTS = {
   },
   'customer-insights': {
     // Two shots for the next-project pill's thumbnails.
-    nextShots: ['images/canvas-insights-hero.webp?v=3', 'images/canvas-insights-detail.webp'],
+    nextShots: ['images/canvas-insights-hero.webp?v=3', 'images/canvas-insights-preview.webp?v=7'],
     title: 'Canvas Insights',
     company: 'Miro',
     year: '2024',
