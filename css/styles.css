@@ -14875,6 +14875,7 @@ html[data-theme] body[data-page="project"] .pc-next-pill--card {
   transition:
     transform 0.6s cubic-bezier(0.22, 1.4, 0.36, 1),
     opacity 0.4s ease,
+    left 0.5s cubic-bezier(0.65, 0, 0.35, 1),
     color 0.4s cubic-bezier(0.65, 0, 0.35, 1),
     background-color 0.4s cubic-bezier(0.65, 0, 0.35, 1),
     border-radius 0.4s cubic-bezier(0.65, 0, 0.35, 1),
@@ -15365,3 +15366,638 @@ html[data-theme="dark"] .pc-next-pill--card .pc-next-thumbs {
 
 /* No colour wash behind the next-project pill on hover any more. */
 .pc-next-hover-glow { display: none; }
+
+/* Project details panel (project-nav.js), opened from the toolbar hamburger
+   on project pages. A card hung from the top right that slides in from
+   the right: eyebrow and close, title, summary, three tabs, then the pane.
+   Sits under the fixed toolbar (300) and over the page. */
+.nav-details-btn.is-active {
+  background: var(--nav-active-bg);
+  color: var(--nav-text-active);
+}
+
+.pc-details {
+  position: fixed;
+  top: calc(var(--nav-offset, 16px) + var(--nav-height, 44px) + 14px);
+  right: 24px;
+  bottom: 24px;
+  width: min(400px, calc(100vw - 48px));
+  z-index: 290;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  translate: 24px 0;
+  transition:
+    opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    translate 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.36s;
+}
+
+.pc-details.is-open {
+  pointer-events: auto;
+  opacity: 1;
+  visibility: visible;
+  translate: 0 0;
+  transition-delay: 0s;
+}
+
+.pc-details-card {
+  box-sizing: border-box;
+  max-height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 22px 26px 26px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--nav-glass-border);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.06),
+    0 10px 24px -8px rgba(0, 0, 0, 0.14),
+    0 28px 48px -16px rgba(0, 0, 0, 0.18);
+  font-family: var(--sans);
+  color: var(--text-body);
+}
+
+[data-theme="dark"] .pc-details-card {
+  background: #202123;
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 28px 48px -16px rgba(0, 0, 0, 0.65);
+}
+
+.pc-details-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.pc-details-eyebrow {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.pc-details-close {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin: -4px -8px -4px 0;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.pc-details-close svg { width: 18px; height: 18px; }
+.pc-details-close:hover { background: color-mix(in srgb, var(--text) 8%, transparent); color: var(--text); }
+
+.pc-details-title {
+  margin: 0 0 10px;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.pc-details-summary {
+  margin: 0 0 22px;
+  font-size: 15px;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: var(--text-muted);
+}
+
+.pc-details-tabs {
+  display: flex;
+  gap: 22px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
+}
+
+.pc-details-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 0 12px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--text-light);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.pc-details-tab:hover { color: var(--text-muted); }
+
+.pc-details-tab.is-active {
+  color: var(--text);
+}
+
+.pc-details-tab.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--text);
+}
+
+.pc-details-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--text) 8%, transparent);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.pc-details-tab.is-active .pc-details-count {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.pc-details-list {
+  margin: 0;
+}
+
+.pc-details-row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 16px;
+  padding: 11px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--text) 7%, transparent);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.pc-details-row:last-child { border-bottom: 0; }
+.pc-details-row dt { margin: 0; color: var(--text-light); }
+.pc-details-row dd { margin: 0; color: var(--text-body); font-weight: 500; }
+
+.pc-details-people {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pc-details-person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--text) 7%, transparent);
+}
+
+.pc-details-person:last-child { border-bottom: 0; }
+
+.pc-details-avatar {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: color-mix(in srgb, var(--text) 8%, transparent);
+}
+
+.pc-details-person-copy { display: flex; flex-direction: column; gap: 2px; }
+.pc-details-person-name { font-size: 14px; font-weight: 600; color: var(--text); }
+.pc-details-person-role { font-size: 13px; color: var(--text-light); }
+
+.pc-details-timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pc-details-timeline li {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 16px;
+  padding: 11px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--text) 7%, transparent);
+  font-size: 14px;
+}
+
+.pc-details-timeline li:last-child { border-bottom: 0; }
+.pc-details-when { color: var(--text-light); }
+.pc-details-what { color: var(--text-body); font-weight: 500; }
+.pc-details-empty { margin: 0; font-size: 14px; color: var(--text-light); }
+
+@media (max-width: 640px) {
+  .pc-details { right: 12px; left: 12px; bottom: 12px; width: auto; }
+  .pc-details-card { padding: 18px 20px 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pc-details { transition: none; }
+}
+
+/* Details as its own panel beside the page window: full height at the right
+   edge, matching the frame's 10px inset and 22px corners. As it slides in,
+   the page window's right edge, the content column, the toolbar and the
+   docked pill all ease left to make room; they ease back on close. */
+@media (min-width: 769px) {
+  .pc-details {
+    --details-w: 400px;
+    top: 10px;
+    right: 10px;
+    bottom: 10px;
+    width: var(--details-w);
+    translate: calc(var(--details-w) + 20px) 0;
+    transition:
+      opacity 0.3s cubic-bezier(0.65, 0, 0.35, 1),
+      translate 0.5s cubic-bezier(0.65, 0, 0.35, 1),
+      visibility 0s linear 0.5s;
+  }
+
+  .pc-details.is-open { translate: 0 0; }
+
+  .pc-details-card {
+    height: 100%;
+    border-radius: 22px;
+    padding: 26px 30px 30px;
+  }
+
+  /* The page window gives up the panel's width plus the gutter. */
+  html body[data-page="project"] .pc-back-frame {
+    transition:
+      opacity 0.3s cubic-bezier(0.65, 0, 0.35, 1),
+      scale 0.3s cubic-bezier(0.65, 0, 0.35, 1),
+      right 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  html body[data-page="project"].pc-details-open .pc-back-frame {
+    right: 420px;
+  }
+
+  /* The content re-centres in what's left (padding, not a transform, so the
+     layout-measured bits like the grain hole follow). */
+  body[data-page="project"] .page {
+    transition: padding-right 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  body[data-page="project"].pc-details-open .page {
+    padding-right: calc(24px + 410px);
+  }
+
+  html body[data-page="project"] .nav-primary {
+    transition: right 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  html body[data-page="project"].pc-details-open .nav-primary {
+    right: calc(34px + 410px);
+  }
+
+  body[data-page="project"] .pc-next-pill {
+    transition: left 0.5s cubic-bezier(0.65, 0, 0.35, 1), transform 0.6s cubic-bezier(0.22, 1.4, 0.36, 1), opacity 0.4s ease;
+  }
+
+  body[data-page="project"].pc-details-open .pc-next-pill {
+    left: calc(50% - 205px);
+  }
+}
+
+/* While the panel is open the wide media keeps inside the narrowed window. */
+@media (min-width: 769px) {
+  html body[data-page="project"].pc-details-open .pc-image--main,
+  html body[data-page="project"].pc-details-open .pc-image--loop,
+  html body[data-page="project"].pc-details-open .pc-image-row,
+  html body[data-page="project"].pc-details-open .pc-detail,
+  html body[data-page="project"].pc-details-open .pc-loop,
+  html body[data-page="project"].pc-details-open .pc-vision {
+    max-width: calc(100vw - 64px - 410px);
+  }
+}
+
+/* Details panel: no shadow, the page grain laid over it too, one long list
+   with small section headings instead of tabs, and everything a size down. */
+.pc-details-card,
+[data-theme="dark"] .pc-details-card {
+  position: relative;
+  box-shadow: none;
+  padding: 22px 24px 26px;
+}
+
+.pc-details-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: url('../images/bg-texture.png');
+  background-repeat: repeat;
+  background-size: 128px auto;
+  image-rendering: pixelated;
+  mix-blend-mode: multiply;
+  opacity: 0.045;
+  pointer-events: none;
+}
+
+[data-theme="dark"] .pc-details-card::after {
+  mix-blend-mode: color-dodge;
+  opacity: var(--texture-opacity, 0.05);
+}
+
+.pc-details-eyebrow { font-size: 11px; }
+.pc-details-title { font-size: 18px; margin-bottom: 8px; }
+.pc-details-summary { font-size: 13px; line-height: 1.5; margin-bottom: 18px; }
+
+.pc-details-section + .pc-details-section { margin-top: 22px; }
+
+.pc-details-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 4px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.pc-details-heading .pc-details-count {
+  min-width: 18px;
+  height: 18px;
+  font-size: 11px;
+}
+
+.pc-details-row,
+.pc-details-timeline li {
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 12px;
+  padding: 8px 0;
+  font-size: 13px;
+}
+
+.pc-details-person { gap: 10px; padding: 8px 0; }
+.pc-details-avatar { width: 28px; height: 28px; }
+.pc-details-person-name { font-size: 13px; }
+.pc-details-person-role { font-size: 12px; }
+.pc-details-empty { font-size: 13px; }
+
+/* With the panel open, the season wash under the frame runs on under the
+   panel to the screen's right edge. */
+@media (min-width: 769px) {
+  html body[data-page="project"].pc-details-open .pc-back-frame::after {
+    /* Extended under the panel; the extra goes into the padding so the mask's
+       hole still ends at the window's edge and the gutter takes the wash. */
+    right: -450px;
+    padding-right: 450px;
+  }
+}
+
+/* Details rows after the property-list look: an icon and label on the left,
+   the value as a soft chip on the right, no dividers. Team rows match, with
+   the person's photo inside the chip. */
+.pc-details-row {
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  padding: 5px 0;
+  border-bottom: 0;
+}
+
+.pc-details-row dt {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-light);
+}
+
+.pc-details-icon {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  opacity: 0.8;
+}
+
+.pc-details-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 100%;
+  padding: 4px 9px;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+  font-weight: 500;
+  color: var(--text-body);
+  line-height: 1.3;
+}
+
+.pc-details-chip .pc-details-avatar {
+  width: 18px;
+  height: 18px;
+  margin-left: -3px;
+}
+
+.pc-details-heading { border-bottom: 0; margin-bottom: 6px; padding-bottom: 0; }
+.pc-details-section + .pc-details-section { margin-top: 18px; }
+
+.pc-details-icon { display: none; }
+
+/* With the details panel open the breadcrumb beside the back button has to
+   share the narrowed window with the toolbar: it steps left with the page,
+   and when there isn't room for both it fades out rather than overlapping. */
+@media (min-width: 769px) {
+  html body[data-page="project"] .pc-top-company {
+    transition: opacity 0.25s ease, left 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  html body[data-page="project"].pc-details-open .pc-top-company {
+    left: 84px;
+    translate: none;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1280px) {
+  html body[data-page="project"].pc-details-open .pc-top-company {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+/* A dashed rule between the panel's sections (and under the summary). */
+.pc-details-section + .pc-details-section {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px dashed color-mix(in srgb, var(--text) 16%, transparent);
+}
+
+.pc-details-summary {
+  padding-bottom: 16px;
+  border-bottom: 1px dashed color-mix(in srgb, var(--text) 16%, transparent);
+  margin-bottom: 16px;
+}
+
+/* One rhythm through the panel: 20px either side of each dashed rule, 10px
+   from a heading to its first row, rows on a 6px beat, no stray margins. */
+.pc-details-head { margin-bottom: 14px; }
+.pc-details-title { margin: 0 0 6px; }
+.pc-details-summary { margin: 0 0 20px; padding-bottom: 20px; }
+.pc-details-section + .pc-details-section { margin-top: 20px; padding-top: 20px; }
+.pc-details-heading { margin: 0 0 10px; padding: 0; }
+.pc-details-list { margin: 0; }
+.pc-details-row { padding: 3px 0; }
+.pc-details-row:first-child { padding-top: 0; }
+.pc-details-row:last-child { padding-bottom: 0; }
+
+/* The hamburger moves like the back button: the shadow deepens and it grows
+   a touch on hover, squeezes on press, all on the same ease. */
+html body[data-page="project"] .nav-details-btn {
+  transition:
+    background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    scale 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  html body[data-page="project"] .nav-details-btn:hover {
+    scale: 1.04;
+  }
+}
+
+html body[data-page="project"] .nav-details-btn:active {
+  scale: 0.97;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body[data-page="project"] .nav-details-btn { transition: none; }
+}
+
+/* The hamburger arrives and leaves like the back button: it blurs in from
+   just off to the right as a project opens, and blurs back out to the
+   right as the project is left. It sits inside the toolbar, which has its
+   own motion, so it carries only the sideways part. */
+/* Exactly the back button's entrance and exit (pcBackBlurIn: a 0.5s blur
+   and fade, no delay, no movement of its own). The toolbar it sits in
+   already drops in and steps across, so any extra slide here compounded
+   with that and read as a stutter. */
+html.page-entering body[data-page="project"] .nav-details-btn {
+  animation: pcBackBlurIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html.page-entering-hold body[data-page="project"] .nav-details-btn {
+  animation-play-state: paused;
+}
+
+body[data-page="project"].page-is-leaving .nav-details-btn {
+  opacity: 0;
+  filter: blur(6px);
+  transition:
+    opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Between projects it stays put, like the frame and toolbar. */
+html.project-hop body[data-page="project"] .nav-details-btn { animation: none; }
+body[data-page="project"].page-is-leaving:not(.is-leaving-home) .nav-details-btn {
+  opacity: 1;
+  filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.page-entering body[data-page="project"] .nav-details-btn { animation: none; }
+  body[data-page="project"].page-is-leaving .nav-details-btn { transition: none; }
+}
+
+/* Plain values in the details panel: no chip fill, text sits flush. */
+.pc-details-chip {
+  padding: 0;
+  background: none;
+  border-radius: 0;
+}
+
+.pc-details-chip .pc-details-avatar { margin-left: 0; }
+
+/* The panel's header row lines up with the toolbar: its centre on the
+   toolbar's centre line, the close button the hamburger's size and the same
+   distance in from its edge as the hamburger is from the window's. */
+@media (min-width: 769px) {
+  .pc-details-card { padding-top: 30px; }
+}
+
+.pc-details-close {
+  width: 34px;
+  height: 34px;
+  margin: -6px 0 -6px 0;
+  border-radius: 10px;
+}
+
+/* The back-to-top arrow steps left with the page while the panel is open. */
+@media (min-width: 769px) {
+  html body .to-top {
+    transition:
+      right 0.5s cubic-bezier(0.65, 0, 0.35, 1),
+      opacity 0.3s ease,
+      translate 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s linear 0.3s;
+  }
+  html body[data-page="project"].pc-details-open .to-top { right: calc(30px + 410px); }
+}
+
+/* The project lead block (meta row, title, summary) arrives scaling out
+   from a touch under size as it rises and clears its blur. Same clock as
+   the fade-up it had; scale is the standalone property, which the fade-up
+   (transform) leaves alone, so neither fights the other. */
+@keyframes pcLeadScaleIn {
+  from { scale: 0.94; }
+  to { scale: 1; }
+}
+
+body[data-page="project"] .pc-lead-block.animate-in {
+  transform-origin: 50% 70%;
+  animation:
+    fadeUp var(--fade-dur, 1.25s) cubic-bezier(0.22, 1, 0.36, 1) forwards,
+    pcLeadScaleIn var(--fade-dur, 1.25s) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="project"] .pc-lead-block.animate-in { animation: none; scale: 1; }
+}
+
+/* Narrow screens: the details come up from the bottom as a sheet, 70% of
+   the screen tall, with the corners rounded at the top only. */
+@media (max-width: 768px) {
+  .pc-details {
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: auto;
+    height: 70vh;
+    height: 70dvh;
+    translate: 0 100%;
+    transition:
+      opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      translate 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s linear 0.45s;
+  }
+
+  .pc-details.is-open { translate: 0 0; }
+
+  .pc-details-card {
+    height: 100%;
+    border-radius: 22px 22px 0 0;
+    border-bottom: 0;
+    padding: 18px 20px calc(22px + env(safe-area-inset-bottom, 0px));
+  }
+}

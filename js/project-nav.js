@@ -1124,5 +1124,100 @@ function initQuoteReveal(el) {
   fit();
   window.addEventListener('resize', fit);
   window.addEventListener('load', fit);
+  // The details panel slides the content over; it asks for a re-fit each
+  // frame while that runs so the hole keeps pace with the hero.
+  document.addEventListener('pc-layout-shift', fit);
   if ('ResizeObserver' in window) new ResizeObserver(fit).observe(document.body);
+})();
+
+// Project details panel: opened from the hamburger in the toolbar. A card
+// that slides in from the right with the project's metadata from projects.js:
+// company and year up top, the title and summary, then one long list:
+// Details (the facts), Team (the people, with photos) and Timeline.
+(() => {
+  if (document.body.dataset.page !== 'project') return;
+  const slug = document.body.dataset.project;
+  const project = window.PROJECTS?.[slug];
+  const btn = document.getElementById('nav-details-btn');
+  if (!project || !btn) return;
+
+  const esc = (v) => String(v ?? '').replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+  const members = Array.isArray(project.teamMembers) ? project.teamMembers : [];
+  const me = members.find((m) => /richard/i.test(m.name || ''));
+  const status = project.status || 'Shipped';
+  const timeline = Array.isArray(project.timeline) && project.timeline.length
+    ? project.timeline
+    : [{ when: project.year, what: '' }];
+
+  const I = {
+    Company: '<path d="M3 21h18M5 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M15 9h3a1 1 0 0 1 1 1v11M9 8h2M9 12h2M9 16h2"/>',
+    Team: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+    'My role': '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+    Timeline: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+    Status: '<circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
+  };
+  const icon = (label) => `<svg class="pc-details-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[label] || ''}</svg>`;
+  const row = (label, value, chip = esc(value)) => (value ? `<div class="pc-details-row"><dt>${icon(label)}<span>${esc(label)}</span></dt><dd><span class="pc-details-chip">${chip}</span></dd></div>` : '');
+  const timelineText = timeline.map((t) => [t.when, t.what].filter(Boolean).join(' · ')).join(', ');
+  const detailsTab = `<dl class="pc-details-list">
+      ${row('Company', project.company)}
+      ${row('Team', String(project.team || '').replace(new RegExp(`^${(project.company || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*·\\s*`), ''))}
+      ${row('My role', me?.role)}
+      ${row('Timeline', timelineText)}
+      ${row('Status', status)}
+    </dl>`;
+  const avatar = (m) => (m.photo
+    ? `<img class="pc-details-avatar" src="/${String(m.photo).replace(/^\//, '')}" alt="" width="20" height="20" loading="lazy" decoding="async">`
+    : '<span class="pc-details-avatar pc-details-avatar--blank" aria-hidden="true"></span>');
+  const teamTab = members.length
+    ? `<dl class="pc-details-list">${members.map((m) => `
+        <div class="pc-details-row"><dt>${icon('My role')}<span>${esc(m.role)}</span></dt><dd><span class="pc-details-chip">${avatar(m)}${esc(m.name)}</span></dd></div>`).join('')}</dl>`
+    : '<p class="pc-details-empty">Team details to come.</p>';
+
+  const panel = document.createElement('aside');
+  panel.className = 'pc-details';
+  panel.id = 'pc-details';
+  panel.setAttribute('role', 'dialog');
+  panel.setAttribute('aria-label', `${project.title} details`);
+  panel.setAttribute('aria-hidden', 'true');
+  panel.innerHTML = `
+    <div class="pc-details-card">
+      <div class="pc-details-head">
+        <span class="pc-details-eyebrow">Overview</span>
+        <button type="button" class="pc-details-close" aria-label="Close details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <h2 class="pc-details-title">${esc(project.title)}</h2>
+      ${project.intro ? `<p class="pc-details-summary">${esc(project.intro)}</p>` : ''}
+      <div class="pc-details-body">
+        <section class="pc-details-section"><h3 class="pc-details-heading">Details</h3>${detailsTab}</section>
+        <section class="pc-details-section"><h3 class="pc-details-heading">Team</h3>${teamTab}</section>
+      </div>
+    </div>`;
+  document.body.appendChild(panel);
+
+  let open = false;
+  const setOpen = (on) => {
+    open = on;
+    panel.classList.toggle('is-open', on);
+    panel.setAttribute('aria-hidden', String(!on));
+    btn.setAttribute('aria-expanded', String(on));
+    btn.classList.toggle('is-active', on);
+    document.body.classList.toggle('pc-details-open', on);
+    // The page re-centres over the transition; anything measured from
+    // layout (the grain hole) re-fits every frame while it moves, and
+    // everything else once it has settled.
+    const t0 = performance.now();
+    const tick = () => {
+      document.dispatchEvent(new Event('pc-layout-shift'));
+      if (performance.now() - t0 < 620) requestAnimationFrame(tick);
+      else window.dispatchEvent(new Event('resize'));
+    };
+    requestAnimationFrame(tick);
+    if (on) panel.querySelector('.pc-details-close')?.focus({ preventScroll: true });
+  };
+  btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!open); });
+  panel.querySelector('.pc-details-close').addEventListener('click', () => { setOpen(false); btn.focus({ preventScroll: true }); });
+  panel.addEventListener('click', (e) => e.stopPropagation());
+  document.addEventListener('click', () => { if (open) setOpen(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) { setOpen(false); btn.focus({ preventScroll: true }); } });
 })();
