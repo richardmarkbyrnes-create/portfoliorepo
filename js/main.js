@@ -1748,6 +1748,9 @@ initToTop();
 // Project pages: picking a season sends three little season glyphs drifting
 // off the season button and fading, on the record notes' motion.
 function initThemeBurst() {
+  // Off: the season glyphs no longer drift off the button on project pages.
+  return;
+  // eslint-disable-next-line no-unreachable
   if (document.body.dataset.page !== 'project') return;
   const GLYPHS = { spring: '✿', normal: '☀', autumn: '❦', dark: '❄' };
   // Listens in the capture phase so it runs before the theme is applied, and

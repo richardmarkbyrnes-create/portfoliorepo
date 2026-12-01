@@ -12742,7 +12742,7 @@ html[data-theme="dark"] .pc-back-frame {
   /* Controls step in by the frame's 10px so they keep their room inside it. */
   html body[data-page="project"] .pc-back.pc-back--home { left: 34px; }
   html body[data-page="project"] .pc-top-company { left: 84px; }
-  html body[data-page="project"] .nav-primary { right: 34px; }
+  html body[data-page="project"] .nav-primary { right: 76px; }
   html body .pc-shortcuts { left: 30px; right: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 30px); }
   html body .to-top { right: 30px; bottom: calc(env(safe-area-inset-bottom, 0px) + 30px); }
 }
@@ -12818,7 +12818,7 @@ html[data-theme="dark"] .pc-back-frame {
 }
 
 @keyframes pcNavNudge {
-  from { translate: 10px 0; }
+  from { translate: 52px 0; }
 }
 
 @media (min-width: 769px) {
@@ -12840,7 +12840,7 @@ html[data-theme="dark"] .pc-back-frame {
   }
 
   html body[data-page="project"] .nav-primary {
-    right: 34px;
+    right: 76px;
     animation:
       navDropIn 0.55s cubic-bezier(0.22, 1, 0.36, 1),
       pcNavNudge 0.7s cubic-bezier(0.65, 0, 0.35, 1) 0.05s backwards;
@@ -12851,7 +12851,7 @@ html[data-theme="dark"] .pc-back-frame {
   }
 
   html body[data-page="project"].page-is-leaving .nav-primary {
-    right: 34px;
+    right: 76px;
     translate: 10px 0;
     transition: translate 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -14040,7 +14040,7 @@ body[data-page="home"] .work-column.site-footer { margin-top: 96px; }
    way into a project, played as the home page arrives (from the project
    position, 10px further in) rather than squeezed into the 320ms leave. */
 @keyframes pcNavHomeStep {
-  from { translate: -10px 0; }
+  from { translate: -52px 0; }
 }
 
 @media (min-width: 769px) {
@@ -14875,7 +14875,6 @@ html[data-theme] body[data-page="project"] .pc-next-pill--card {
   transition:
     transform 0.6s cubic-bezier(0.22, 1.4, 0.36, 1),
     opacity 0.4s ease,
-    left 0.5s cubic-bezier(0.65, 0, 0.35, 1),
     color 0.4s cubic-bezier(0.65, 0, 0.35, 1),
     background-color 0.4s cubic-bezier(0.65, 0, 0.35, 1),
     border-radius 0.4s cubic-bezier(0.65, 0, 0.35, 1),
@@ -15635,8 +15634,11 @@ html[data-theme="dark"] .pc-next-pill--card .pc-next-thumbs {
     padding: 26px 30px 30px;
   }
 
-  /* The page window gives up the panel's width plus the gutter. */
-  html body[data-page="project"] .pc-back-frame {
+  /* The page window gives up the panel's width plus the gutter. The slide
+     transitions only exist while the panel is moving (body.pc-details-moving,
+     set by the script for the duration), so the page's own enter and leave
+     motion is untouched the rest of the time. */
+  html body[data-page="project"].pc-details-moving .pc-back-frame {
     transition:
       opacity 0.3s cubic-bezier(0.65, 0, 0.35, 1),
       scale 0.3s cubic-bezier(0.65, 0, 0.35, 1),
@@ -15649,7 +15651,7 @@ html[data-theme="dark"] .pc-next-pill--card .pc-next-thumbs {
 
   /* The content re-centres in what's left (padding, not a transform, so the
      layout-measured bits like the grain hole follow). */
-  body[data-page="project"] .page {
+  body[data-page="project"].pc-details-moving .page {
     transition: padding-right 0.5s cubic-bezier(0.65, 0, 0.35, 1);
   }
 
@@ -15657,15 +15659,15 @@ html[data-theme="dark"] .pc-next-pill--card .pc-next-thumbs {
     padding-right: calc(24px + 410px);
   }
 
-  html body[data-page="project"] .nav-primary {
+  html body[data-page="project"].pc-details-moving .nav-primary {
     transition: right 0.5s cubic-bezier(0.65, 0, 0.35, 1);
   }
 
   html body[data-page="project"].pc-details-open .nav-primary {
-    right: calc(34px + 410px);
+    right: calc(76px + 410px);
   }
 
-  body[data-page="project"] .pc-next-pill {
+  body[data-page="project"].pc-details-moving .pc-next-pill {
     transition: left 0.5s cubic-bezier(0.65, 0, 0.35, 1), transform 0.6s cubic-bezier(0.22, 1.4, 0.36, 1), opacity 0.4s ease;
   }
 
@@ -15818,7 +15820,7 @@ html[data-theme="dark"] .pc-next-pill--card .pc-next-thumbs {
    share the narrowed window with the toolbar: it steps left with the page,
    and when there isn't room for both it fades out rather than overlapping. */
 @media (min-width: 769px) {
-  html body[data-page="project"] .pc-top-company {
+  html body[data-page="project"].pc-details-moving .pc-top-company {
     transition: opacity 0.25s ease, left 0.5s cubic-bezier(0.65, 0, 0.35, 1);
   }
   html body[data-page="project"].pc-details-open .pc-top-company {
@@ -15912,7 +15914,7 @@ html body[data-page="project"] .nav-details-btn:active {
 
 /* The back-to-top arrow steps left with the page while the panel is open. */
 @media (min-width: 769px) {
-  html body .to-top {
+  html body.pc-details-moving .to-top {
     transition:
       right 0.5s cubic-bezier(0.65, 0, 0.35, 1),
       opacity 0.3s ease,
@@ -15992,3 +15994,213 @@ body[data-page="project"] .pc-lead-block.animate-in {
       0 -32px 64px -16px rgba(0, 0, 0, 0.6);
   }
 }
+
+@media (min-width: 769px) {
+  html body[data-page="project"].pc-details-moving .pc-next-pill--card,
+  html[data-theme] body[data-page="project"].pc-details-moving .pc-next-pill--card {
+    transition:
+      transform 0.6s cubic-bezier(0.22, 1.4, 0.36, 1),
+      opacity 0.4s ease,
+      left 0.5s cubic-bezier(0.65, 0, 0.35, 1),
+      color 0.4s cubic-bezier(0.65, 0, 0.35, 1),
+      background-color 0.4s cubic-bezier(0.65, 0, 0.35, 1),
+      border-radius 0.4s cubic-bezier(0.65, 0, 0.35, 1),
+      box-shadow 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+  }
+}
+
+/* The hamburger's own toolbar: pinned at the frame's inset on the right,
+   the main toolbar a step further in. It shares the main toolbar's drop-in
+   and leave, but not its step-across (it holds its spot), and it fades in
+   with the project and out on the way home. */
+@media (min-width: 769px) {
+  html body[data-page="project"] .nav-primary.nav-details,
+  html.from-home body[data-page="project"] .nav-primary.nav-details,
+  html body[data-page="project"].pc-details-moving .nav-primary.nav-details {
+    right: 34px;
+    animation: navDropIn 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    translate: none;
+  }
+
+  html body[data-page="project"].pc-details-open .nav-primary.nav-details {
+    right: calc(34px + 410px);
+  }
+
+  html body[data-page="project"].pc-details-moving .nav-primary.nav-details {
+    transition: right 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  html.from-home body[data-page="project"] .nav-primary.nav-details {
+    animation: pcBackBlurIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  html.project-hop body[data-page="project"] .nav-primary.nav-details { animation: none; }
+
+  html body[data-page="project"].page-is-leaving.is-leaving-home .nav-primary.nav-details {
+    opacity: 0;
+    filter: blur(6px);
+    translate: none;
+    transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@media (max-width: 768px) {
+  html body[data-page="project"] .nav-primary.nav-details { right: 16px; }
+  html body[data-page="project"] .nav-primary:not(.nav-details) { right: 62px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.from-home body[data-page="project"] .nav-primary.nav-details,
+  html body[data-page="project"] .nav-primary.nav-details { animation: none; }
+}
+
+/* Next-project pill after the photo-stack look: a small fanned stack of the
+   two shots on the left, square with white rims and fully inside the pill,
+   the title and line on the right. The pill takes its fill back (the
+   thumbnail layer no longer covers it), and the glass card stays beneath. */
+html body[data-page="project"] .pc-next-pill--card,
+html[data-theme] body[data-page="project"] .pc-next-pill--card {
+  flex-direction: row;
+  gap: 14px;
+  padding: 9px 22px 9px 12px;
+  background: #ffffff;
+  overflow: visible;
+}
+
+html[data-theme="dark"] body[data-page="project"] .pc-next-pill--card {
+  background: #26272a;
+}
+
+.pc-next-pill--card .pc-next-thumbs {
+  position: relative;
+  inset: auto;
+  width: 54px;
+  height: 50px;
+  overflow: visible;
+  background: none;
+  border-radius: 0;
+  z-index: 1;
+}
+
+.pc-next-thumb {
+  width: 40px;
+  height: 40px;
+  border: 2px solid #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1), 0 4px 10px -2px rgba(0, 0, 0, 0.18);
+}
+
+[data-theme="dark"] .pc-next-thumb {
+  border-color: #3c3d3f;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 4px 10px -2px rgba(0, 0, 0, 0.5);
+}
+
+.pc-next-thumb img { object-position: center; }
+
+/* Back card low-left and turned, front card up-right and turned the other
+   way, both inside the slot. */
+.pc-next-thumb--a { width: 40px; height: 40px; left: 0; right: auto; top: auto; bottom: 0; --tilt: -9deg; z-index: 1; }
+.pc-next-thumb--b { width: 40px; height: 40px; left: 12px; right: auto; top: 0; bottom: auto; --tilt: 6deg; z-index: 2; }
+
+/* Tucked flat while away; fans as the pill docks; a touch more on hover. */
+body[data-page="project"] .pc-next-pill--card:not(.is-docked) .pc-next-thumb--a { --dx: 6px; --dy: -4px; --tilt: 0deg; }
+body[data-page="project"] .pc-next-pill--card:not(.is-docked) .pc-next-thumb--b { --dx: -6px; --dy: 4px; --tilt: 0deg; }
+.pc-next-pill--card:hover .pc-next-thumb--a { --dx: -2px; --dy: 2px; --tilt: -13deg; }
+.pc-next-pill--card:hover .pc-next-thumb--b { --dx: 2px; --dy: -2px; --tilt: 9deg; }
+
+.pc-next-pill--card .pc-next-name { font-size: 14px; }
+.pc-next-line { font-size: 12px; }
+
+/* The cut-out shots get the season's landscape behind them in the stack,
+   as the detail shots do on the page, so none reads as a blank card. */
+.pc-next-thumb {
+  background-image: url('../images/scene-summer.webp?v=3');
+  background-size: cover;
+  background-position: center;
+}
+html[data-theme="spring"] .pc-next-thumb { background-image: url('../images/scene-spring.webp?v=3'); }
+html[data-theme="autumn"] .pc-next-thumb { background-image: url('../images/scene-autumn.webp?v=3'); }
+html[data-theme="dark"] .pc-next-thumb { background-image: url('../images/scene-winter.webp?v=3'); }
+
+/* A little more head-room in the slot so the turned front card stays inside. */
+.pc-next-pill--card .pc-next-thumbs { height: 54px; }
+.pc-next-thumb--b { top: 2px; }
+
+/* No card beneath the next-project pill any more. */
+.pc-next-pill--card::before { display: none; }
+
+/* Tighter stack: smaller cards held well inside the pill, even padding
+   round the whole thing, the text sized to match. */
+html body[data-page="project"] .pc-next-pill--card,
+html[data-theme] body[data-page="project"] .pc-next-pill--card {
+  gap: 12px;
+  padding: 10px 20px 10px 14px;
+  border-radius: 18px;
+}
+
+.pc-next-pill--card .pc-next-thumbs {
+  width: 48px;
+  height: 46px;
+}
+
+.pc-next-thumb--a,
+.pc-next-thumb--b {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+}
+
+.pc-next-thumb--a { left: 0; bottom: 2px; --tilt: -8deg; }
+.pc-next-thumb--b { left: 12px; top: 2px; --tilt: 6deg; }
+
+.pc-next-pill--card:hover .pc-next-thumb--a { --dx: -1px; --dy: 1px; --tilt: -11deg; }
+.pc-next-pill--card:hover .pc-next-thumb--b { --dx: 1px; --dy: -1px; --tilt: 8deg; }
+
+.pc-next-pill--card .pc-next-copy { gap: 2px; }
+.pc-next-pill--card .pc-next-name { font-size: 13px; }
+.pc-next-line { font-size: 11.5px; }
+
+/* More compact still: a 56px pill with 30px cards, the text block and the
+   stack the same height so nothing crowds an edge. */
+html body[data-page="project"] .pc-next-pill--card,
+html[data-theme] body[data-page="project"] .pc-next-pill--card {
+  gap: 12px;
+  padding: 8px 18px 8px 12px;
+  border-radius: 16px;
+}
+
+.pc-next-pill--card .pc-next-thumbs {
+  width: 44px;
+  height: 40px;
+}
+
+.pc-next-thumb--a,
+.pc-next-thumb--b {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+}
+
+.pc-next-thumb--a { left: 0; bottom: 0; }
+.pc-next-thumb--b { left: 12px; top: 0; }
+
+/* Breathing room: the stack sits a clear 12px in from the pill's edges, the
+   cards a size down so the stack is about the height of the two text lines. */
+html body[data-page="project"] .pc-next-pill--card,
+html[data-theme] body[data-page="project"] .pc-next-pill--card {
+  padding: 12px 20px 12px 14px;
+}
+
+.pc-next-pill--card .pc-next-thumbs {
+  width: 42px;
+  height: 38px;
+}
+
+.pc-next-thumb--a,
+.pc-next-thumb--b {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+}
+
+.pc-next-thumb--b { left: 12px; }

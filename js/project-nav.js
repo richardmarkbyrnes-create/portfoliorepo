@@ -1202,6 +1202,11 @@ function initQuoteReveal(el) {
     panel.setAttribute('aria-hidden', String(!on));
     btn.setAttribute('aria-expanded', String(on));
     btn.classList.toggle('is-active', on);
+    // The slide transitions on the page, toolbar and pill only exist while
+    // this class is on (so the page's own enter/leave motion is never
+    // affected); it's set before the state flips and dropped once settled.
+    document.body.classList.add('pc-details-moving');
+    void document.body.offsetWidth;
     document.body.classList.toggle('pc-details-open', on);
     // The page re-centres over the transition; anything measured from
     // layout (the grain hole) re-fits every frame while it moves, and
@@ -1210,7 +1215,7 @@ function initQuoteReveal(el) {
     const tick = () => {
       document.dispatchEvent(new Event('pc-layout-shift'));
       if (performance.now() - t0 < 620) requestAnimationFrame(tick);
-      else window.dispatchEvent(new Event('resize'));
+      else { window.dispatchEvent(new Event('resize')); document.body.classList.remove('pc-details-moving'); }
     };
     requestAnimationFrame(tick);
     if (on) panel.querySelector('.pc-details-close')?.focus({ preventScroll: true });
