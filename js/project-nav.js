@@ -956,11 +956,13 @@ function initQuoteReveal(el) {
         if (nextPill.parentNode !== document.body) document.body.appendChild(nextPill);
 
         // Dock the pill to the bottom of the screen once the user scrolls into the
-        // last 20% of the page (CSS handles the magnetic slide-in).
+        // last 20% of the page (CSS handles the magnetic slide-in). Ask Insights
+        // is a long page, so its pill docks much sooner, from 40% down.
+        const dockAt = document.body.dataset.project === 'ask-ai' ? 0.4 : 0.8;
         const updatePillDock = () => {
           const bottom = window.scrollY + window.innerHeight;
           const height = document.documentElement.scrollHeight;
-          nextPill.classList.toggle('is-docked', bottom >= height * 0.8);
+          nextPill.classList.toggle('is-docked', bottom >= height * dockAt);
         };
         window.addEventListener('scroll', updatePillDock, { passive: true });
         window.addEventListener('resize', updatePillDock);

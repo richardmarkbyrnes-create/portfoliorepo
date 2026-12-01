@@ -481,8 +481,8 @@
         return { ...base, r: rand(3.6, 6), vy: rand(12, 22), sway: rand(10, 18), rot: rand(0, 6.3), vr: rand(-1.6, 1.6), color: pick(tones) };
       }
       if (k === 'spring') {
-        // Blossom: light pink petals that flutter down slowly, swaying wide.
-        const tones = ['#f6c6d6', '#fbd9e4', '#f3b7cb', '#fff0f5'];
+        // Blossom: white petals that flutter down slowly, swaying wide.
+        const tones = ['#ffffff', '#fbfbfb', '#f6f7f4', '#ffffff'];
         return { ...base, r: rand(2.6, 4.4), vy: rand(6, 11), sway: rand(14, 26), rot: rand(0, 6.3), vr: rand(-2.2, 2.2), flutter: rand(1.2, 2.2), color: pick(tones) };
       }
       return null;
