@@ -15883,41 +15883,9 @@ html body[data-page="project"] .nav-details-btn:active {
   html body[data-page="project"] .nav-details-btn { transition: none; }
 }
 
-/* The hamburger arrives and leaves like the back button: it blurs in from
-   just off to the right as a project opens, and blurs back out to the
-   right as the project is left. It sits inside the toolbar, which has its
-   own motion, so it carries only the sideways part. */
-/* Exactly the back button's entrance and exit (pcBackBlurIn: a 0.5s blur
-   and fade, no delay, no movement of its own). The toolbar it sits in
-   already drops in and steps across, so any extra slide here compounded
-   with that and read as a stutter. */
-html.page-entering body[data-page="project"] .nav-details-btn {
-  animation: pcBackBlurIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-html.page-entering-hold body[data-page="project"] .nav-details-btn {
-  animation-play-state: paused;
-}
-
-body[data-page="project"].page-is-leaving .nav-details-btn {
-  opacity: 0;
-  filter: blur(6px);
-  transition:
-    opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* Between projects it stays put, like the frame and toolbar. */
-html.project-hop body[data-page="project"] .nav-details-btn { animation: none; }
-body[data-page="project"].page-is-leaving:not(.is-leaving-home) .nav-details-btn {
-  opacity: 1;
-  filter: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html.page-entering body[data-page="project"] .nav-details-btn { animation: none; }
-  body[data-page="project"].page-is-leaving .nav-details-btn { transition: none; }
-}
+/* The hamburger has no entrance or exit of its own: like Season and Contact
+   beside it, it rides the toolbar's drop-in and step-across on arrival and
+   the toolbar's fade on leave, so it moves exactly as they do. */
 
 /* Plain values in the details panel: no chip fill, text sits flush. */
 .pc-details-chip {
@@ -15965,6 +15933,11 @@ body[data-page="project"].page-is-leaving:not(.is-leaving-home) .nav-details-btn
 
 body[data-page="project"] .pc-lead-block.animate-in {
   transform-origin: 50% 70%;
+  /* No blur on this one: scaling a blurred layer re-renders it every frame,
+     which stuttered the page's arrival. Opacity, rise and scale alone all
+     stay on the compositor. */
+  --fade-blur: 0px;
+  will-change: transform, opacity, scale;
   animation:
     fadeUp var(--fade-dur, 1.25s) cubic-bezier(0.22, 1, 0.36, 1) forwards,
     pcLeadScaleIn var(--fade-dur, 1.25s) cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -15999,5 +15972,23 @@ body[data-page="project"] .pc-lead-block.animate-in {
     border-radius: 22px 22px 0 0;
     border-bottom: 0;
     padding: 18px 20px calc(22px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* The bottom sheet casts a shadow up over the page beneath it. */
+@media (max-width: 768px) {
+  .pc-details-card,
+  [data-theme="dark"] .pc-details-card {
+    box-shadow:
+      0 -1px 2px rgba(0, 0, 0, 0.05),
+      0 -10px 28px -8px rgba(0, 0, 0, 0.16),
+      0 -28px 56px -16px rgba(0, 0, 0, 0.2);
+  }
+
+  [data-theme="dark"] .pc-details-card {
+    box-shadow:
+      0 -1px 2px rgba(0, 0, 0, 0.5),
+      0 -12px 32px -8px rgba(0, 0, 0, 0.55),
+      0 -32px 64px -16px rgba(0, 0, 0, 0.6);
   }
 }
