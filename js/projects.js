@@ -10,6 +10,8 @@ window.PROJECT_ORDER = [
 
 window.PROJECTS = {
   onboarding: {
+    // Shown in the project details panel.
+    contribution: 'Led the design end to end: mapped the activation moments with product and research, designed the prompts and progressive disclosure, and ran the usability rounds that shaped the final flow.',
     title: 'Onboarding',
     company: 'Miro',
     year: '2026',
@@ -27,6 +29,8 @@ window.PROJECTS = {
   'custom-stickers': {
     // Two shots for the next-project pill's thumbnails.
     nextShots: ['images/custom-stickers-hero.webp?v=2', 'images/custom-stickers-preview.webp?v=3'],
+    // Shown in the project details panel.
+    contribution: 'Owned the design from concept to ship: the prompt-to-sticker flow inside the stickers panel, the visual styles the model was tuned to, and the guardrails around generated content.',
     title: 'Custom Stickers',
     company: 'Miro',
     year: '2026',
@@ -55,6 +59,8 @@ window.PROJECTS = {
   automations: {
     // Two shots for the next-project pill's thumbnails.
     nextShots: ['images/automations-hero.webp', 'images/automations-detail.webp'],
+    // Shown in the project details panel.
+    contribution: 'Designed the scheduling model and the recurring insight workflows: how a query becomes an automation, how results are delivered, and how teams stay on top of what has changed.',
     title: 'Automations',
     company: 'Miro',
     year: '2025',
@@ -83,6 +89,8 @@ window.PROJECTS = {
   'ask-ai': {
     // Two shots for the next-project pill's thumbnails.
     nextShots: ['images/ask-ai-preview-loop.webp?v=3', 'images/ask-ai-ui-1.webp'],
+    // Shown in the project details panel.
+    contribution: 'Lead designer across the whole product: the conversational model, the cited-answer format and the landing experience, prototyped and tested with research and product teams before and after launch.',
     title: 'Ask Insights',
     company: 'Miro',
     year: '2025',
@@ -110,6 +118,8 @@ window.PROJECTS = {
   'customer-insights': {
     // Two shots for the next-project pill's thumbnails.
     nextShots: ['images/canvas-insights-hero.webp?v=3', 'images/canvas-insights-preview.webp?v=7'],
+    // Shown in the project details panel.
+    contribution: 'Designed the insight card system and how it lands on the canvas, working with engineering on what metadata could travel with each card and with research on how teams cite findings in workshops.',
     title: 'Canvas Insights',
     company: 'Miro',
     year: '2024',
@@ -141,6 +151,8 @@ window.PROJECTS = {
   navigation: {
     // Two shots for the next-project pill's thumbnails.
     nextShots: ['images/navigation-hero.webp?v=3', 'images/navigation-detail.webp'],
+    // Shown in the project details panel.
+    contribution: 'Led the information architecture and navigation redesign: audited every module, built the new structure with the accounting team, and prototyped it through several rounds of testing.',
     title: 'Navigation',
     company: 'Cashbook',
     year: '2024',
@@ -199,6 +211,8 @@ window.PROJECTS = {
   'design-systems': {
     // Two shots for the next-project pill's thumbnails.
     nextShots: ['images/sap-fiori-hero.webp?v=2', 'images/sap-fiori-hero.webp?v=2'],
+    // Shown in the project details panel.
+    contribution: 'Built and maintained the Figma system: the component library, the token structure that drives the themes, and the documentation engineers use to match mockups to code.',
     title: 'Design Systems',
     company: 'SAP',
     year: '2022',
