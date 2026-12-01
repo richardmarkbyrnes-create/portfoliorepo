@@ -15228,3 +15228,29 @@ html[data-theme="dark"] body .pc-vision-shot { box-shadow: 0 1px 3px rgba(0, 0, 
 @media (prefers-reduced-motion: reduce) {
   .pc-vision-doodle .scrib-line, .pc-vision-doodle .scrib-loop { animation: none; stroke-dashoffset: 0; }
 }
+
+/* Vision work: always unfolded, no fold control, and the full-width squiggle
+   divider is back either side of the title. */
+.pc-vision-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-bottom: 104px;
+}
+.pc-squig {
+  flex: 1;
+  height: 12px;
+  overflow: hidden;
+  color: var(--text-light);
+  opacity: 0.15;
+}
+html[data-theme="dark"] .pc-squig { opacity: 0.25; }
+.pc-squig svg { display: block; width: 100%; height: 100%; }
+@media (max-width: 640px) {
+  .pc-vision-head { gap: 16px; }
+}
+
+
