@@ -12725,9 +12725,12 @@ html[data-theme="dark"] .pc-back-frame {
       var(--frame-tint) 0%,
       rgb(from var(--frame-tint) r g b / 0) 55%
     );
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    /* The hole is a rounded rect matching the window's 22px corners (the
+       content-box alone is square, which left the margin's grey showing in
+       the corners between the window and the wash). */
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Crect width='100%25' height='100%25' rx='22' ry='22' fill='%23000'/%3E%3C/svg%3E") 40px 40px / calc(100% - 80px) calc(100% - 80px) no-repeat, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Crect width='100%25' height='100%25' rx='22' ry='22' fill='%23000'/%3E%3C/svg%3E") 40px 40px / calc(100% - 80px) calc(100% - 80px) no-repeat, linear-gradient(#000 0 0);
     mask-composite: exclude;
     pointer-events: none;
   }
@@ -15760,10 +15763,15 @@ html[data-theme="dark"] .pc-next-pill--card .pc-next-thumbs {
    panel to the screen's right edge. */
 @media (min-width: 769px) {
   html body[data-page="project"].pc-details-open .pc-back-frame::after {
-    /* Extended under the panel; the extra goes into the padding so the mask's
-       hole still ends at the window's edge and the gutter takes the wash. */
+    /* Extended under the panel; the extra goes into the padding, and the
+       hole is sized to the window alone so the gutter takes the wash. */
     right: -450px;
     padding-right: 450px;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Crect width='100%25' height='100%25' rx='22' ry='22' fill='%23000'/%3E%3C/svg%3E") 40px 40px / calc(100% - 490px) calc(100% - 80px) no-repeat, linear-gradient(#000 0 0);
+    /* The shorthand resets the composite mode, so it's set again here. */
+    -webkit-mask-composite: xor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Crect width='100%25' height='100%25' rx='22' ry='22' fill='%23000'/%3E%3C/svg%3E") 40px 40px / calc(100% - 490px) calc(100% - 80px) no-repeat, linear-gradient(#000 0 0);
+    mask-composite: exclude;
   }
 }
 
@@ -16030,8 +16038,9 @@ body[data-page="project"] .pc-lead-block.animate-in {
     transition: right 0.5s cubic-bezier(0.65, 0, 0.35, 1);
   }
 
+  /* From home it fades in from off to the right, on the frame's clock. */
   html.from-home body[data-page="project"] .nav-primary.nav-details {
-    animation: pcBackBlurIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: pcDetailsSlideIn 0.7s cubic-bezier(0.65, 0, 0.35, 1) 0.05s both;
   }
 
   html.project-hop body[data-page="project"] .nav-primary.nav-details { animation: none; }
@@ -16204,3 +16213,172 @@ html[data-theme] body[data-page="project"] .pc-next-pill--card {
 }
 
 .pc-next-thumb--b { left: 12px; }
+
+/* A touch of glass on the next-project pill: a translucent fill with the
+   page softly blurred through it, and a light inner rim. */
+html body[data-page="project"] .pc-next-pill--card,
+html[data-theme] body[data-page="project"] .pc-next-pill--card {
+  background: rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  backdrop-filter: blur(16px) saturate(1.3);
+  border-color: rgba(255, 255, 255, 0.85);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 1px 2px rgba(0, 0, 0, 0.06),
+    0 6px 14px -4px rgba(0, 0, 0, 0.12),
+    0 18px 32px -10px rgba(0, 0, 0, 0.16);
+}
+
+html[data-theme="dark"] body[data-page="project"] .pc-next-pill--card {
+  background: rgba(38, 39, 42, 0.72);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 1px 2px rgba(0, 0, 0, 0.4),
+    0 6px 14px -4px rgba(0, 0, 0, 0.45),
+    0 18px 32px -10px rgba(0, 0, 0, 0.5);
+}
+
+/* A short prose block in the details panel (the Contribution section). */
+.pc-details-text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+  color: var(--text-body);
+}
+
+/* Longer dashes on the panel's dividers: a drawn gradient (6px dash, 5px
+   gap) instead of the browser's short dotted stroke. */
+.pc-details-section + .pc-details-section,
+.pc-details-summary {
+  border-top: 0;
+  border-bottom: 0;
+  background-image: linear-gradient(to right, color-mix(in srgb, var(--text) 18%, transparent) 0 6px, transparent 6px 11px);
+  background-size: 11px 1px;
+  background-repeat: repeat-x;
+}
+
+.pc-details-section + .pc-details-section { background-position: 0 0; }
+.pc-details-summary { background-position: 0 100%; }
+
+/* Company logo before the name in the details panel. */
+.pc-details-logo {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  object-fit: contain;
+}
+
+/* Lighter dividers, and a green tick before "Shipped". */
+.pc-details-section + .pc-details-section,
+.pc-details-summary {
+  background-image: linear-gradient(to right, color-mix(in srgb, var(--text) 11%, transparent) 0 6px, transparent 6px 11px);
+}
+
+.pc-details-check {
+  width: 14px;
+  height: 14px;
+  color: #2f9e5b;
+}
+
+[data-theme="dark"] .pc-details-check { color: #5ccb86; }
+
+@keyframes pcDetailsSlideIn {
+  from { opacity: 0; translate: 28px 0; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+/* Team as a wrapping row of avatar pills. */
+.pc-details-team {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pc-details-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 10px 3px 3px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
+  background: color-mix(in srgb, var(--text) 4%, transparent);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--text-body);
+  white-space: nowrap;
+}
+
+.pc-details-pill .pc-details-avatar {
+  width: 22px;
+  height: 22px;
+}
+
+/* Facts rows a little further apart; team pills without their outline. */
+.pc-details-row { padding: 6px 0; }
+.pc-details-pill { border-color: transparent; }
+
+/* Team as a plain list: photo and name per row, a faint dividing line
+   between rows, no pills. */
+.pc-details-team {
+  display: block;
+}
+
+.pc-details-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-size: 13px;
+  border-bottom: 1px solid color-mix(in srgb, var(--text) 7%, transparent);
+}
+
+.pc-details-pill:first-child { padding-top: 0; }
+.pc-details-pill:last-child { padding-bottom: 0; border-bottom: 0; }
+.pc-details-pill .pc-details-avatar { width: 24px; height: 24px; }
+
+/* Team as a row in the facts: the members listed down the value column. */
+.pc-details-row--team { align-items: start; }
+.pc-details-row--team dt { padding-top: 2px; }
+.pc-details-row--team .pc-details-team { margin: 0; }
+.pc-details-row--team .pc-details-pill { padding: 4px 0; font-size: 13px; }
+.pc-details-row--team .pc-details-pill:first-child { padding-top: 0; }
+.pc-details-row--team .pc-details-pill:last-child { padding-bottom: 0; }
+.pc-details-row--team .pc-details-pill .pc-details-avatar { width: 20px; height: 20px; }
+
+/* Team: a horizontal, wrapping row of photo-and-name items with no fill or
+   outline, a faint vertical rule between them. */
+.pc-details-team {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 0;
+}
+
+.pc-details-pill,
+.pc-details-pill:first-child,
+.pc-details-pill:last-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 2px 12px 2px 0;
+  margin: 0 12px 0 0;
+  border: 0;
+  border-right: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+  border-radius: 0;
+  background: none;
+  font-size: 13px;
+}
+
+.pc-details-pill:last-child { border-right: 0; margin-right: 0; padding-right: 0; }
+.pc-details-pill .pc-details-avatar { width: 22px; height: 22px; }
+
+.pc-details-logo { width: 13px; height: 13px; border-radius: 3px; }
