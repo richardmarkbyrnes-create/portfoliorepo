@@ -91,6 +91,8 @@ window.PROJECTS = {
     nextShots: ['images/ask-ai-preview-loop.webp?v=3', 'images/ask-ai-ui-1.webp'],
     // Shown in the project details panel.
     contribution: 'Lead designer across the whole product: the conversational model, the cited-answer format and the landing experience, prototyped and tested with research and product teams before and after launch.',
+    // How long the work ran; shown as the Timeline in the details panel.
+    duration: '1 month',
     title: 'Ask Insights',
     company: 'Miro',
     year: '2025',

@@ -12737,10 +12737,10 @@ html[data-theme="dark"] .pc-back-frame {
 
   /* Summer light green, spring light yellow, autumn light orange, winter
      dark grey. On the body, so the next-project pill's hover wash can share it. */
-  html body[data-page="project"] { --frame-tint: #cfe6d2; }
-  html[data-theme="spring"] body[data-page="project"] { --frame-tint: #f3e9b8; }
-  html[data-theme="autumn"] body[data-page="project"] { --frame-tint: #f5d6b4; }
-  html[data-theme="dark"] body[data-page="project"] { --frame-tint: #2e2f32; }
+  html body[data-page="project"] { --frame-tint: #e0f0e2; }
+  html[data-theme="spring"] body[data-page="project"] { --frame-tint: #f8f2d0; }
+  html[data-theme="autumn"] body[data-page="project"] { --frame-tint: #f9e4cc; }
+  html[data-theme="dark"] body[data-page="project"] { --frame-tint: #27282b; }
 
   /* Controls step in by the frame's 10px so they keep their room inside it. */
   html body[data-page="project"] .pc-back.pc-back--home { left: 34px; }
@@ -16382,3 +16382,10 @@ html[data-theme="dark"] body[data-page="project"] .pc-next-pill--card {
 .pc-details-pill .pc-details-avatar { width: 22px; height: 22px; }
 
 .pc-details-logo { width: 13px; height: 13px; border-radius: 3px; }
+
+.pc-details-pill .pc-details-avatar { width: 16px; height: 16px; }
+.pc-details-pill { gap: 6px; }
+
+
+
+.pc-details-cal { width: 13px; height: 13px; color: var(--text-light); }

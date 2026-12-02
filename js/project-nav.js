@@ -1161,12 +1161,14 @@ function initQuoteReveal(el) {
     ? `<img class="pc-details-avatar" src="/${String(m.photo).replace(/^\//, '')}" alt="" width="20" height="20" loading="lazy" decoding="async">`
     : '<span class="pc-details-avatar pc-details-avatar--blank" aria-hidden="true"></span>');
   const row = (label, value, chip = esc(value)) => (value ? `<div class="pc-details-row"><dt>${icon(label)}<span>${esc(label)}</span></dt><dd><span class="pc-details-chip">${chip}</span></dd></div>` : '');
+  // "Miro Insights": the company and the team name, without the dot.
+  const teamName = String(project.team || '').replace(new RegExp(`^${(project.company || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*·\\s*`), '');
+  const teamLabel = [project.company, teamName].filter(Boolean).join(' ');
   const timelineText = timeline.map((t) => [t.when, t.what].filter(Boolean).join(' · ')).join(', ');
   const detailsTab = `<dl class="pc-details-list">
-      ${row('Company', project.company, `${window.COMPANY_LOGOS?.[project.company] ? `<img class="pc-details-logo" src="${esc(window.COMPANY_LOGOS[project.company])}" alt="" width="16" height="16">` : ''}${esc(project.company)}`)}
-      ${row('Team', String(project.team || '').replace(new RegExp(`^${(project.company || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*·\\s*`), ''))}
-      ${row('My role', me ? (me.role === 'Designer' ? 'Lead Designer' : me.role) : '')}
-      ${row('Timeline', timelineText)}
+      ${row('Team', teamLabel, `${window.COMPANY_LOGOS?.[project.company] ? `<img class="pc-details-logo" src="${esc(window.COMPANY_LOGOS[project.company])}" alt="" width="16" height="16">` : ''}${esc(teamLabel)}`)}
+      ${row('My role', me ? (me.role === 'Designer' ? 'Lead Designer' : me.role) : '', `<svg class="pc-details-cal" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="5.5" r="3"/><path d="M2.5 14.5a5.5 5.5 0 0 1 11 0"/></svg>${esc(me ? (me.role === 'Designer' ? 'Lead Designer' : me.role) : '')}`)}
+      ${row('Timeline', project.duration || timelineText, `<svg class="pc-details-cal" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 7h12M5.5 1.5v3M10.5 1.5v3"/></svg>${esc(project.duration || timelineText)}`)}
       ${row('Status', status, `${status === 'Shipped' ? '<svg class="pc-details-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>' : ''}${esc(status)}`)}
     </dl>`;
   // The team as a wrapping row of small pills: photo and name, the role on
