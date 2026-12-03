@@ -15249,6 +15249,15 @@ html[data-theme="dark"] body .pc-vision-shot { box-shadow: 0 1px 3px rgba(0, 0, 
 }
 html[data-theme="dark"] .pc-squig { opacity: 0.25; }
 .pc-squig svg { display: block; width: 100%; height: 100%; }
+/* Each half fades out as it reaches the screen edge. */
+.pc-vision-head .pc-squig:first-child {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 45%);
+  mask-image: linear-gradient(to right, transparent 0, #000 45%);
+}
+.pc-vision-head .pc-squig:last-child {
+  -webkit-mask-image: linear-gradient(to left, transparent 0, #000 45%);
+  mask-image: linear-gradient(to left, transparent 0, #000 45%);
+}
 @media (max-width: 640px) {
   .pc-vision-head { gap: 16px; }
 }
@@ -16510,8 +16519,62 @@ body[data-page="home"] .site-footer--talk .site-footer-base {
 .site-footer-line { font-size: 35px; }
 @media (max-width: 640px) { .site-footer-line { font-size: 30px; } }
 
-/* Same corners and height as the toolbar pills. */
-.site-footer-btn { border-radius: 14px; height: 44px; padding: 0 16px 0 13px; }
+/* Footer pills wear the toolbar pills' glass: same height, capsule corners,
+   page-tinted fill with a sheen, rim and soft drop shadow, and the same
+   brightening on hover. */
+html body .site-footer-btn {
+  --glass-fill: color-mix(in srgb, var(--bg) 48%, rgba(255, 255, 255, 0.2));
+  --glass-rim: rgba(255, 255, 255, 0.95);
+  --glass-rim-low: rgba(255, 255, 255, 0.35);
+  --glass-edge: rgba(0, 0, 0, 0.06);
+  --glass-sheen: rgba(255, 255, 255, 0.55);
+  height: 38px;
+  padding: 0 14px 0 11px;
+  /* Same 14px corner the toolbar pills end up with. */
+  border-radius: 14px;
+  color: var(--text);
+  background:
+    linear-gradient(180deg, var(--glass-sheen), transparent 55%),
+    var(--glass-fill);
+  backdrop-filter: blur(14px) saturate(1.8);
+  -webkit-backdrop-filter: blur(14px) saturate(1.8);
+  box-shadow:
+    inset 0 1px 0 var(--glass-rim),
+    inset 0 -1px 0 var(--glass-rim-low),
+    inset 0 0 0 1px var(--glass-edge),
+    0 1px 1px rgba(0, 0, 0, 0.03),
+    0 3px 10px rgba(0, 0, 0, 0.035);
+  transition:
+    background-color 0.25s ease,
+    box-shadow 0.25s ease,
+    scale 0.2s var(--sw-ease, ease-in-out);
+}
+@media (hover: hover) {
+  html body .site-footer-btn:hover {
+    --glass-fill: color-mix(in srgb, var(--bg) 70%, rgba(255, 255, 255, 0.3));
+    background:
+      linear-gradient(180deg, var(--glass-sheen), transparent 55%),
+      var(--glass-fill);
+    box-shadow:
+      inset 0 1px 0 var(--glass-rim),
+      inset 0 -1px 0 var(--glass-rim-low),
+      inset 0 0 0 1px var(--glass-edge),
+      0 1px 1px rgba(0, 0, 0, 0.03),
+      0 4px 12px rgba(0, 0, 0, 0.05);
+  }
+}
+html[data-theme="dark"] body .site-footer-btn {
+  --glass-fill: color-mix(in srgb, var(--bg) 55%, rgba(255, 255, 255, 0.04));
+  --glass-rim: rgba(255, 255, 255, 0.22);
+  --glass-rim-low: rgba(255, 255, 255, 0.06);
+  --glass-edge: rgba(255, 255, 255, 0.08);
+  --glass-sheen: rgba(255, 255, 255, 0.1);
+}
+@media (hover: hover) {
+  html[data-theme="dark"] body .site-footer-btn:hover {
+    --glass-fill: color-mix(in srgb, var(--bg) 70%, rgba(255, 255, 255, 0.08));
+  }
+}
 
 /* "Email copied": a small glass pill that rises from the bottom edge and
    settles just above it, then sinks away. */
@@ -16609,3 +16672,21 @@ html[data-theme] body[data-page="project"] .pc-next-pill--card {
 
 .pc-details-summary { margin-bottom: 26px; padding-bottom: 26px; }
 .pc-details-section + .pc-details-section { margin-top: 26px; padding-top: 26px; }
+
+/* The "Email copied" toast as a dark pill in every season. */
+.site-toast,
+[data-theme="dark"] .site-toast {
+  background: rgba(24, 25, 27, 0.92);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #f5f5f6;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 24px -8px rgba(0, 0, 0, 0.4);
+}
+
+.site-toast svg,
+[data-theme="dark"] .site-toast svg { color: #5ccb86; }
+
+/* More air between the dashed rule and the footer's opening line. */
+html body .site-footer--talk .site-footer-line { margin-top: 72px; }
+@media (max-width: 640px) {
+  html body .site-footer--talk .site-footer-line { margin-top: 48px; }
+}
