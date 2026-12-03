@@ -16763,3 +16763,15 @@ body[data-page="home"] .work-column--contrib .contrib-end-rule { margin: 20px 0 
 
 /* The Experience label a step larger than the other section labels. */
 body[data-page="home"] .work-column--contrib .work-section-label { font-size: 14px; }
+
+/* "pixels" in the footer line set in a pixel face, sized down a touch so its
+   cap height sits with the serif, and nudged onto the baseline. */
+.site-footer-pixels {
+  font-family: "Pixelify Sans", var(--sans);
+  font-size: 1.12em;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  margin: 0 0.02em;
+  position: relative;
+  top: -0.01em;
+}
