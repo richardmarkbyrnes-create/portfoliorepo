@@ -160,7 +160,9 @@
 
   // The pad: a full-bleed box behind the footer's content, from just under
   // the links row to the foot of the page, that takes the presses.
-  const base = footer.querySelector('.site-footer-base');
+  // The pad starts under the last row of the footer's content (the base
+  // line if there is one, otherwise the buttons).
+  const base = footer.querySelector('.site-footer-base') || footer.querySelector('.site-footer-actions');
   const zone = document.createElement('div');
   zone.className = 'footer-sticker-zone';
   zone.setAttribute('aria-hidden', 'true');
@@ -271,7 +273,7 @@
 
   function press(e) {
     if (e.button !== undefined && e.button !== 0) return;
-    if (e.target.closest('a, button, input, [data-copy-email], .site-footer-base')) return;
+    if (e.target.closest('a, button, input, [data-copy-email], .site-footer-base, .site-footer-actions')) return;
     const rect = zone.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
     // Only within the pad: everything above it is left alone.

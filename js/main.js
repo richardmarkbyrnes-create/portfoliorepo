@@ -1622,38 +1622,33 @@ function initSiteFooter() {
   const footer = document.querySelector('.site-footer');
   if (!footer) return;
   const email = footer.querySelector('[data-copy-email]');
-  const label = footer.querySelector('.site-footer-label');
+  if (!email) return;
+
+  // A pill toast that rises from the bottom of the screen for a moment:
+  // "Email copied". One node, reused; repeat clicks restart its timer.
+  const toast = document.createElement('div');
+  toast.className = 'site-toast';
+  toast.setAttribute('role', 'status');
+  toast.setAttribute('aria-live', 'polite');
+  toast.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg><span>Email copied</span>';
+  document.body.appendChild(toast);
   let t = 0;
-  email?.addEventListener('click', (e) => {
-    // Three little envelopes drift up from where the address was clicked and
-    // fade (CSS borrows the record-note motion). Each burst is its own node,
-    // so quick repeat clicks stack rather than restart.
-    if (!prefersReducedMotion()) {
-      const r = email.getBoundingClientRect();
-      const burst = document.createElement('span');
-      burst.className = 'site-footer-mail';
-      burst.setAttribute('aria-hidden', 'true');
-      // Off the right end of the address, a little above its midline.
-      burst.style.left = `${r.width + 10}px`;
-      burst.style.top = `${r.height * 0.2}px`;
-      ['\u2709', '\u2713'].forEach((glyph, i) => {
-        const icon = document.createElement('span');
-        icon.className = 'site-footer-mail-icon';
-        icon.style.setProperty('--n', i);
-        icon.style.left = `${i * 20}px`;
-        icon.style.top = `${(i % 2) * 10}px`;
-        icon.textContent = glyph;
-        burst.append(icon);
+  const show = () => {
+    toast.classList.add('is-shown');
+    clearTimeout(t);
+    t = setTimeout(() => toast.classList.remove('is-shown'), 2200);
+  };
+
+  email.addEventListener('click', () => {
+    const address = email.dataset.copyEmail;
+    const done = () => show();
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(address).then(done).catch(() => {
+        window.location.href = `mailto:${address}`;
       });
-      email.append(burst);
-      setTimeout(() => burst.remove(), 3200);
+    } else {
+      window.location.href = `mailto:${address}`;
     }
-    navigator.clipboard?.writeText(email.dataset.copyEmail).then(() => {
-      if (!label) return;
-      label.textContent = 'Email copied';
-      clearTimeout(t);
-      t = setTimeout(() => { label.textContent = 'Email me'; }, 2000);
-    }).catch(() => { /* clipboard blocked: the mailto: still runs */ });
   });
 }
 
