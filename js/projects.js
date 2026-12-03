@@ -90,7 +90,7 @@ window.PROJECTS = {
     // Two shots for the next-project pill's thumbnails.
     nextShots: ['images/ask-ai-preview-loop.webp?v=3', 'images/ask-ai-ui-1.webp'],
     // Shown in the project details panel.
-    contribution: 'Lead designer across the whole product: the conversational model, the cited-answer format and the landing experience, prototyped and tested with research and product teams before and after launch.',
+    contribution: 'Lead designer across the whole product: the conversational model, the cited-answer format, and the landing experience, prototyped and tested with research and product teams before and after launch.',
     // How long the work ran; shown as the Timeline in the details panel.
     duration: '1 month',
     title: 'Ask Insights',
@@ -104,7 +104,7 @@ window.PROJECTS = {
       { name: 'Kosta Bolgov', photo: 'images/team-kosta.webp', role: 'Product' },
       { name: 'Brittney Reyes', photo: 'images/team-brittney.jpg', role: 'Research' },
       { name: 'Cody Mathisen', photo: 'images/team-cody.webp', role: 'Engineer' },
-      { name: 'Frak Lopez', photo: 'images/team-frank.jpg', role: 'Engineer' },
+      { name: 'Frank Lopez', photo: 'images/team-frank.jpg', role: 'Engineer' },
     ],
     // Hero is a looping video set in the page markup; hover preview needs a still.
     previewImage: 'images/ask-ai-preview-loop.webp?v=3',
@@ -131,7 +131,7 @@ window.PROJECTS = {
     teamMembers: [
       { name: 'Richard Byrnes', photo: 'images/team-richard.webp', role: 'Designer' },
       { name: 'Wiz', photo: 'images/team-wiz.jpg', role: 'Product' },
-      { name: 'Frak Lopez', photo: 'images/team-frank.jpg', role: 'Engineer' },
+      { name: 'Frank Lopez', photo: 'images/team-frank.jpg', role: 'Engineer' },
             { name: 'Brittney Reyes', photo: 'images/team-brittney.jpg', role: 'Research' },
       { name: 'Mor Sela', photo: 'images/team-mor.jpg', role: 'Engineer' },
     ],

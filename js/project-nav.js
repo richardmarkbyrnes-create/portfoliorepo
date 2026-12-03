@@ -1152,7 +1152,7 @@ function initQuoteReveal(el) {
   const I = {
     Company: '<path d="M3 21h18M5 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M15 9h3a1 1 0 0 1 1 1v11M9 8h2M9 12h2M9 16h2"/>',
     Team: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
-    'My role': '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+    Role: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
     Timeline: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
     Status: '<circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
   };
@@ -1167,7 +1167,7 @@ function initQuoteReveal(el) {
   const timelineText = timeline.map((t) => [t.when, t.what].filter(Boolean).join(' · ')).join(', ');
   const detailsTab = `<dl class="pc-details-list">
       ${row('Team', teamLabel, `${window.COMPANY_LOGOS?.[project.company] ? `<img class="pc-details-logo" src="${esc(window.COMPANY_LOGOS[project.company])}" alt="" width="16" height="16">` : ''}${esc(teamLabel)}`)}
-      ${row('My role', me ? (me.role === 'Designer' ? 'Lead Designer' : me.role) : '', `<svg class="pc-details-cal" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="5.5" r="3"/><path d="M2.5 14.5a5.5 5.5 0 0 1 11 0"/></svg>${esc(me ? (me.role === 'Designer' ? 'Lead Designer' : me.role) : '')}`)}
+      ${row('Role', me ? (me.role === 'Designer' ? 'Lead Designer' : me.role) : '', `<svg class="pc-details-cal" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="5.5" r="3"/><path d="M2.5 14.5a5.5 5.5 0 0 1 11 0"/></svg>${esc(me ? (me.role === 'Designer' ? 'Lead Designer' : me.role) : '')}`)}
       ${row('Timeline', project.duration || timelineText, `<svg class="pc-details-cal" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 7h12M5.5 1.5v3M10.5 1.5v3"/></svg>${esc(project.duration || timelineText)}`)}
       ${row('Status', status, `${status === 'Shipped' ? '<svg class="pc-details-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>' : ''}${esc(status)}`)}
     </dl>`;
@@ -1195,7 +1195,7 @@ function initQuoteReveal(el) {
       <div class="pc-details-body">
         <section class="pc-details-section pc-details-section--facts">${detailsTab}</section>
         ${project.contribution ? `<section class="pc-details-section"><h3 class="pc-details-heading">Contribution</h3><p class="pc-details-text">${esc(project.contribution)}</p></section>` : ''}
-        <section class="pc-details-section"><h3 class="pc-details-heading">Team</h3>${teamTab}</section>
+        <section class="pc-details-section"><h3 class="pc-details-heading">Collaborators</h3>${teamTab}</section>
       </div>
     </div>`;
   document.body.appendChild(panel);
