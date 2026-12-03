@@ -16775,3 +16775,54 @@ body[data-page="home"] .work-column--contrib .work-section-label { font-size: 14
   position: relative;
   top: -0.01em;
 }
+
+
+/* Details panel, "The team": two snapshots in polaroid frames, leaning into
+   each other like the location polaroids on the home page. Same frame
+   tokens, so winter gets the dark card. */
+.pc-team-polaroids {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0;
+  padding: 10px 6px 6px;
+}
+.pc-team-polaroid {
+  flex: 0 0 52%;
+  margin: 0;
+  padding: 8px 8px 24px;
+  background: var(--location-polaroid-bg);
+  border: 1px solid var(--location-polaroid-border);
+  border-radius: 2px;
+  box-shadow: var(--location-polaroid-shadow);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pc-team-polaroid--1 { position: relative; z-index: 1; margin-right: -14px; }
+.pc-team-polaroid--2 { margin-top: 14px; }
+@media (hover: hover) {
+  .pc-team-polaroids:hover .pc-team-polaroid--1 { transform: translateX(-3px); }
+  .pc-team-polaroids:hover .pc-team-polaroid--2 { transform: translateX(3px); }
+}
+.pc-team-polaroid-photo {
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--location-polaroid-photo-bg);
+}
+.pc-team-polaroid-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pc-team-polaroid-caption {
+  margin-top: 7px;
+  font-family: 'Caveat', cursive;
+  font-size: 15px;
+  line-height: 1.1;
+  text-align: center;
+  color: var(--location-polaroid-caption-amsterdam);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pc-team-polaroid { transition: none; }
+}
