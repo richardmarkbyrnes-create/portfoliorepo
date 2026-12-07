@@ -108,7 +108,7 @@
   function parallax() {
     const r = wrap.getBoundingClientRect();
     const vh = window.innerHeight || 1;
-    const raw = Math.max(-0.5, Math.min(0, (vh - r.bottom) / (r.height * 2.2)));
+    const raw = Math.max(-0.5, Math.min(0, (vh - r.bottom) / (r.height * 1.6)));
     parEased += (raw - parEased) * 0.18;
     return parEased;
   }
@@ -128,7 +128,7 @@
     // the page. -0.5 with the block just below the viewport, 0 at the page's
     // foot, eased so it never jumps.
     const par = reduce ? 0 : parallax();
-    const hillShift = Math.round(par * ch * 0.1);
+    const hillShift = Math.round(par * ch * 0.22);
     groundNow = groundAt.map((g, x) => {
       const swell = Math.sin(t * 0.35 + (x / cw) * 5.5) * 0.9;
       const blade = Math.sin(t * 1.6 + tuftPhase[x]) > 0.55 ? -1 : 0;
@@ -137,7 +137,7 @@
     const horizon = groundAt[sx] - hillShift;
     const R = Math.max(5, Math.round(ch * 0.12));
     // The sun bobs very slowly on the horizon, and rises with the scroll.
-    const sy = horizon - Math.round(R * 0.15 - Math.sin(t * 0.25) * 1.5) - Math.round(par * R * 1.6);
+    const sy = horizon - Math.round(R * 0.15 - Math.sin(t * 0.25) * 1.5) - Math.round(par * R * 3.2);
     const breathe = 1 + 0.03 * Math.sin(t * 0.45);
     const glowR = ch * 0.75 * breathe;
     const cx = cw / 2;

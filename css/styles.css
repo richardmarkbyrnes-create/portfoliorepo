@@ -3725,10 +3725,36 @@ body[data-page="home"] .work-column--interactive .work-list .work-row:not(.work-
   }
 }
 
-/* Each row carries a line on what the project was. (The short name in the
-   markup is unused for now.) */
-.work-title-short {
+/* Each row shows the project's name, as on its page. The longer line on
+   what it was opens its description instead (main.js). */
+.work-title-long {
   display: none;
+}
+
+/* Each project leads with an icon for what it is, in a small white tile
+   like the Experience rows' company marks, drawn in the project's own ink. */
+/* (The grid for the icon column is set further down, after the rule that
+   collapses the row to one column.) */
+.work-icon {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: #fff;
+  border: 1px solid #fff;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.06),
+    0 4px 10px -4px rgba(0, 0, 0, 0.14);
+  color: var(--row-ink, var(--text));
+}
+
+.work-icon svg { display: block; width: 16px; height: 16px; }
+
+html[data-theme="dark"] .work-icon {
+  background: #2a2a2d;
+  border-color: #2a2a2d;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 2px 6px rgba(0, 0, 0, 0.45);
 }
 
 /* The rows read plain: no dashed underline. */
@@ -9739,6 +9765,36 @@ body[data-page="home"] .work-column--interactive .work-list .work-row-main {
   column-gap: 24px;
 }
 
+/* With the project icon ahead of the name: tile, name, then the year. The
+   line under it starts where the name does, as in Experience, and the icon
+   sits in the light ink so the tiles read as one quiet set. */
+body[data-page="home"] .work-column--interactive .work-list .work-row-main:has(.work-icon) {
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  /* The Experience rows' measurements: 18px from tile to text, 16px above
+     and below each row. */
+  column-gap: 18px;
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+
+body[data-page="home"] .work-column--interactive .work-list .work-row-main:has(.work-icon) .work-row-desc {
+  grid-column: 2 / -1;
+}
+
+body[data-page="home"] .work-column--interactive .work-list .work-icon {
+  color: var(--text);
+  /* Top of the tile on the top of the title's text, as in Experience,
+     rather than centred on the title's line. */
+  align-self: start;
+  margin-top: 3px;
+}
+
+/* The title starts at the top of the row too (it was centred against the
+   taller tile), so the tile's top edge and the text's cap height line up. */
+body[data-page="home"] .work-column--interactive .work-list .work-row-main:has(.work-icon) .work-col--project {
+  align-self: start;
+}
+
 body[data-page="home"] .work-list .work-col--year {
   white-space: nowrap;
 }
@@ -9917,6 +9973,7 @@ body[data-page="home"] .work-column--interactive .work-list .work-row-desc {
 
   /* Active: title and its line step in together, on the softer
      in-out curve. */
+  body[data-page="home"] .work-column--interactive .work-list .work-row-main.is-active .work-icon,
   body[data-page="home"] .work-column--interactive .work-list .work-row-main.is-active .work-col--project,
   body[data-page="home"] .work-column--interactive .work-list .work-row-main.is-active .work-row-desc {
     translate: 8px 0;
@@ -16878,4 +16935,78 @@ body[data-page="home"] .site-footer--talk .site-footer-inner {
 
 @media (max-width: 640px) {
   .footer-orbit { height: 170px; margin-top: 44px; }
+}
+
+/* ── Selected work, set exactly like Experience ───────────────────────────
+   The same measurements as the Experience rows: 30px from the top rule to
+   the first row, 16px above and below each row, the tile 24px with 18px to
+   the text, the title's line a pixel below the tile's top, the description
+   13px/1.5 in the light ink 8px under the title, and 20px from the last row
+   to the closing rule. The link's 8px hover inset is cancelled by its
+   negative margin, so the text and tile land on the column's edge. */
+body[data-page="home"] .work-column--interactive .work-list {
+  padding-top: 31px;
+}
+
+body[data-page="home"] .work-column--interactive .work-list .work-row-main:has(.work-icon) {
+  padding: 16px 7px;
+}
+
+body[data-page="home"] .work-column--interactive .work-list .work-row-main:has(.work-icon) .work-icon {
+  margin-top: 0;
+}
+
+body[data-page="home"] .work-column--interactive .work-list .work-row-main:has(.work-icon) .work-col--project {
+  padding-top: 1px;
+}
+
+body[data-page="home"] .work-column--interactive .work-list .work-row-main:has(.work-icon) .work-row-desc {
+  /* 8px under the title's text: the grid already leaves 3px between the
+     two rows. */
+  padding: 5px 0 0;
+  max-width: 64ch;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-light);
+}
+
+body[data-page="home"] .work-column--interactive .work-list + .work-column-rule--trailing {
+  /* 20px, plus the pixel the rows overlap the rules by. */
+  margin-top: 21px;
+}
+
+/* ── Play ──────────────────────────────────────────────────────────────────
+   Side projects under Selected work, in the same clothes. The gap from the
+   work list's closing rule to the label matches the hero-to-label gap. */
+body[data-page="home"] .work-column--play {
+  /* 64px from the work list's closing rule to the label. */
+  margin-top: 64px;
+}
+
+body[data-page="home"] .work-column--play + .home-about-intro {
+  margin-top: 87px;
+}
+
+/* Willow has no page yet: the row still hovers like the others (its wash
+   and the step-in), but the pointer becomes the "Coming soon" pill (main.js)
+   and a click shakes it off (the locked-row behaviour). */
+body[data-page="home"] .work-column--interactive .work-row-main--soon {
+  cursor: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body[data-page="home"] .work-column--interactive .work-list .work-row-main--soon:hover .work-icon,
+  body[data-page="home"] .work-column--interactive .work-list .work-row-main--soon:hover .work-col--project,
+  body[data-page="home"] .work-column--interactive .work-list .work-row-main--soon:hover .work-row-desc {
+    translate: 8px 0;
+    transition:
+      translate var(--sw-time) var(--sw-ease),
+      opacity 0.3s var(--sw-ease);
+  }
+}
+
+.soon-pill { margin: -14px 0 0 14px; }
+
+@media (max-width: 768px) {
+  body[data-page="home"] .work-column--play { margin-top: 48px; }
 }
