@@ -1196,7 +1196,6 @@ function initQuoteReveal(el) {
         <section class="pc-details-section pc-details-section--facts">${detailsTab}</section>
         ${project.contribution ? `<section class="pc-details-section"><h3 class="pc-details-heading">Contribution</h3><p class="pc-details-text">${esc(project.contribution)}</p></section>` : ''}
         <section class="pc-details-section"><h3 class="pc-details-heading">Collaborators</h3>${teamTab}</section>
-        ${project.teamPhotos && project.teamPhotos.length ? `<section class="pc-details-section pc-details-section--photos"><h3 class="pc-details-heading">Insights team</h3><div class="pc-team-polaroids">${project.teamPhotos.map((ph, i) => `<figure class="pc-team-polaroid pc-team-polaroid--${i + 1}"><span class="pc-team-polaroid-photo"><img src="${esc(ph.src)}" alt="${esc(ph.alt || '')}" width="${ph.w || 1200}" height="${ph.h || 800}" loading="lazy" decoding="async"></span>${ph.caption ? `<figcaption class="pc-team-polaroid-caption">${esc(ph.caption)}</figcaption>` : ''}</figure>`).join('')}</div></section>` : ''}
       </div>
     </div>`;
   document.body.appendChild(panel);

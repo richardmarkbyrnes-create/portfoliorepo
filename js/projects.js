@@ -258,18 +258,6 @@ Object.values(window.PROJECTS).forEach((project) => {
   if (!project.teamMembers) project.teamMembers = CORE_TEAM;
 });
 
-// Team photos for the details panel's "The team" section. The Insights team
-// offsite in Austin, shared by every Miro project.
-const MIRO_TEAM_PHOTOS = [
-  { src: '/images/team-bbq.webp', alt: 'The Insights team around a long table at a Texas barbecue, Austin.', caption: 'BBQ in Austin', w: 1024, h: 768 },
-  { src: '/images/team-gameon.webp', alt: 'The team cheering behind a game-show wheel, trophy held high, at Game On in Austin.', caption: 'Game night, ATX', w: 1200, h: 608 },
-];
-Object.entries(window.PROJECTS).forEach(([slug, project]) => {
-  // Custom Stickers was a different team, so it sits this one out.
-  if (slug === 'custom-stickers') return;
-  if (project.company === 'Miro' && !project.teamPhotos) project.teamPhotos = MIRO_TEAM_PHOTOS;
-});
-
 // Company marks, shown on the home page's hover preview and in the project
 // pages' top-left breadcrumb. Root-relative so they resolve from any page.
 window.COMPANY_LOGOS = {
