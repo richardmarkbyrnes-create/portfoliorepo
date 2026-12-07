@@ -12734,9 +12734,9 @@ html[data-theme="dark"] .pc-back-frame {
     pointer-events: none;
   }
 
-  /* Summer light green, spring light yellow, autumn light orange, winter
+  /* Summer light blue, spring light yellow, autumn light orange, winter
      dark grey. On the body, so the next-project pill's hover wash can share it. */
-  html body[data-page="project"] { --frame-tint: #e0f0e2; }
+  html body[data-page="project"] { --frame-tint: #dcebf5; }
   html[data-theme="spring"] body[data-page="project"] { --frame-tint: #f8f2d0; }
   html[data-theme="autumn"] body[data-page="project"] { --frame-tint: #f9e4cc; }
   html[data-theme="dark"] body[data-page="project"] { --frame-tint: #27282b; }
@@ -14995,27 +14995,13 @@ html[data-theme="dark"] .project-preview:not(.is-visible) .project-preview-stack
   justify-content: center;
   margin-bottom: 104px;
 }
+/* The title is a sketch caption, like the Problem and Solution figures:
+   serif line with an italic muted line beneath. It sits in the squiggle's
+   gap, so no top margin and no wrapping within the row. */
 .pc-vision-title {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
   flex: none;
-}
-.pc-vision-name {
-  font-family: var(--serif);
-  font-size: clamp(19px, 2.3vw, 24px);
-  font-weight: 400;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  color: var(--text-body);
-}
-.pc-vision-sub {
-  margin-top: 6px;
-  font-family: var(--sans);
-  font-size: 13px;
-  letter-spacing: -0.01em;
-  color: var(--text-light);
+  max-width: 22ch;
+  margin: 0;
 }
 .pc-vision-row {
   display: flex;
@@ -16734,7 +16720,7 @@ html[data-theme="dark"] .contrib-logo {
 .contrib-title {
   margin: 1px 0 0;
   font-family: var(--sans);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 400;
   line-height: 1.45;
   letter-spacing: -0.02em;
@@ -16777,52 +16763,31 @@ body[data-page="home"] .work-column--contrib .work-section-label { font-size: 14
 }
 
 
-/* Details panel, "The team": two snapshots in polaroid frames, leaning into
-   each other like the location polaroids on the home page. Same frame
-   tokens, so winter gets the dark card. */
-.pc-team-polaroids {
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 0;
-  padding: 10px 6px 6px;
-}
-.pc-team-polaroid {
-  flex: 0 0 52%;
-  margin: 0;
-  padding: 8px 8px 24px;
-  background: var(--location-polaroid-bg);
-  border: 1px solid var(--location-polaroid-border);
-  border-radius: 2px;
-  box-shadow: var(--location-polaroid-shadow);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.pc-team-polaroid--1 { position: relative; z-index: 1; margin-right: -14px; }
-.pc-team-polaroid--2 { margin-top: 14px; }
+
+/* Footer pills shrink a little under the pointer. */
 @media (hover: hover) {
-  .pc-team-polaroids:hover .pc-team-polaroid--1 { transform: translateX(-3px); }
-  .pc-team-polaroids:hover .pc-team-polaroid--2 { transform: translateX(3px); }
+  html body .site-footer-btn:hover { scale: 0.95; }
 }
-.pc-team-polaroid-photo {
-  display: block;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  background: var(--location-polaroid-photo-bg);
+html body .site-footer-btn:active { scale: 0.92; }
+
+/* Details panel without its dashed dividers; the padding they sat in stays,
+   so the sections keep their rhythm. */
+.pc-details-section + .pc-details-section,
+.pc-details-summary {
+  background-image: none;
 }
-.pc-team-polaroid-photo img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+
+/* Vision work: a short description under the header, in the project
+   paragraph's voice, with the pile following at the header's old distance. */
+body[data-project="ask-ai"] .pc-vision-head { margin-bottom: 0; }
+body[data-project="ask-ai"] .pc-vision-desc {
+  max-width: 44%;
+  margin: 28px auto 72px;
+  text-align: justify;
+  text-align-last: left;
+  hyphens: auto;
+  -webkit-hyphens: auto;
 }
-.pc-team-polaroid-caption {
-  margin-top: 7px;
-  font-family: 'Caveat', cursive;
-  font-size: 15px;
-  line-height: 1.1;
-  text-align: center;
-  color: var(--location-polaroid-caption-amsterdam);
-}
-@media (prefers-reduced-motion: reduce) {
-  .pc-team-polaroid { transition: none; }
+@media (max-width: 640px) {
+  body[data-project="ask-ai"] .pc-vision-desc { max-width: 100%; margin: 22px auto 48px; }
 }
