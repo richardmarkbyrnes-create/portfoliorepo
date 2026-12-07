@@ -16750,17 +16750,6 @@ body[data-page="home"] .work-column--contrib .contrib-end-rule { margin: 20px 0 
 /* The Experience label a step larger than the other section labels. */
 body[data-page="home"] .work-column--contrib .work-section-label { font-size: 14px; }
 
-/* "pixels" in the footer line set in a pixel face, sized down a touch so its
-   cap height sits with the serif, and nudged onto the baseline. */
-.site-footer-pixels {
-  font-family: "Pixelify Sans", var(--sans);
-  font-size: 1.12em;
-  font-weight: 400;
-  letter-spacing: 0.02em;
-  margin: 0 0.02em;
-  position: relative;
-  top: -0.01em;
-}
 
 
 
@@ -16831,3 +16820,12 @@ html.is-theme-reveal::view-transition-new(theme-ring) {
   mix-blend-mode: multiply;
 }
 html[data-theme="dark"].is-theme-reveal::view-transition-new(theme-ring) { mix-blend-mode: screen; }
+
+/* Shortcuts hint: keys first, in a column down the left, labels after them
+   and left-aligned, so the list reads from the glyph outward. */
+html body .pc-shortcuts-row {
+  flex-direction: row;
+  justify-content: flex-start;
+}
+html body .pc-shortcuts-row .pc-shortcuts-key { order: -1; }
+html body .pc-shortcuts-label { text-align: left; }
