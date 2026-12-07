@@ -160,7 +160,12 @@ function initProjectRowDetails() {
     if (!project || !project.intro || row.querySelector('.work-row-desc')) return;
     const desc = document.createElement('span');
     desc.className = 'work-row-desc';
-    desc.append(project.intro);
+    // The line on what the project was (the row's long title, hidden in
+    // favour of the project's name) opens the description, set like the
+    // rest of it.
+    const long = row.querySelector('.work-title-long');
+    const lead = long ? long.textContent.trim() : '';
+    desc.append(lead ? `${lead.replace(/[.]?$/, '.')} ${project.intro}` : project.intro);
     row.append(desc);
   });
 
@@ -1633,6 +1638,28 @@ function initTextureSnake() {
 }
 
 initTextureSnake();
+
+// Rows for work that isn't out yet: over them the pointer becomes a small
+// "Coming soon" pill (the same pill as the texture's "Play?").
+function initComingSoonPill() {
+  const rows = document.querySelectorAll('.work-row-main--soon');
+  if (!rows.length) return;
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const pill = document.createElement('div');
+  pill.className = 'texture-play-pill soon-pill';
+  pill.setAttribute('aria-hidden', 'true');
+  pill.innerHTML = '<span>Coming soon</span>';
+  document.body.appendChild(pill);
+  rows.forEach((row) => {
+    row.addEventListener('pointermove', (e) => {
+      pill.style.translate = `${e.clientX}px ${e.clientY}px`;
+      pill.classList.add('is-visible');
+    });
+    row.addEventListener('pointerleave', () => pill.classList.remove('is-visible'));
+  });
+}
+
+initComingSoonPill();
 
 // Footer: the email copies itself as well as opening the mail app, and says
 // so for a moment.
