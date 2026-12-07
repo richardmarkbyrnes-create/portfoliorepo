@@ -65,6 +65,18 @@ function setThemeWithReveal(themeId, origin) {
   const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
 
   const root = document.documentElement;
+  // A full-window layer with its own view-transition name: during the reveal
+  // its "new" snapshot is painted in the incoming season's edge colour and
+  // masked to a soft ring that rides the bloom's feathered edge (CSS), so the
+  // new theme arrives with a tinted leading edge.
+  let ring = document.getElementById('theme-reveal-ring');
+  if (!ring) {
+    ring = document.createElement('div');
+    ring.id = 'theme-reveal-ring';
+    ring.className = 'theme-reveal-ring';
+    ring.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(ring);
+  }
   root.classList.add('is-theme-reveal');
   const transition = document.startViewTransition(change);
   transition.ready.then(() => {
@@ -81,12 +93,18 @@ function setThemeWithReveal(themeId, origin) {
       webkitMaskSize: `${s}px ${s}px`,
       webkitMaskPosition: `${x - s / 2}px ${y - s / 2}px`,
     });
-    root.animate([at(0), at(size)], {
+    const timing = {
       duration: 1100,
       fill: 'forwards',
       easing: 'cubic-bezier(0.45, 0.05, 0.25, 1)',
-      pseudoElement: '::view-transition-new(root)',
-    });
+    };
+    root.animate([at(0), at(size)], { ...timing, pseudoElement: '::view-transition-new(root)' });
+    // The ring grows with the circle and thins out as it goes, so the colour
+    // is strongest while the bloom is small and gone by the time it lands.
+    root.animate(
+      [{ ...at(0), opacity: 0.6 }, { ...at(size * 0.6), opacity: 0.4, offset: 0.6 }, { ...at(size), opacity: 0 }],
+      { ...timing, pseudoElement: '::view-transition-new(theme-ring)' },
+    );
   });
   transition.finished.finally(() => root.classList.remove('is-theme-reveal'));
 }

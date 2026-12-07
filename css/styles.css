@@ -11037,34 +11037,34 @@ body[data-page="home"] .work-column--experience {
 }
 
 /* ── Summer and spring swap page colours ──────────────────────────────────
-   Summer now wears a very soft green-tinted page and green-slate inks, and
+   Summer now wears a very soft blue-tinted page and blue-slate inks, and
    spring the plain white page and cool slate inks. Each keeps its own
    landscape, icons and accents. Placed last (and scoped through html for
    summer) so they outrank the theme blocks at the top. */
 html:not([data-theme]),
 html[data-theme="normal"] {
-  /* Summer: a very soft green-tinted page, inks a gentle green-slate. */
-  --bg: #fafbf7;
-  --note-halo: rgba(250, 251, 247, 0.95);
-  /* Inks lean a step further into the season's green, so the switch to
-     summer reads in the type as well as the page. */
-  --text: #2f4a3a;
-  --text-body: #27402f;
-  --text-muted: #4f6f58;
-  --text-subtle: #3a5a45;
-  --text-light: #7c9a84;
-  --text-nav: #3a5a45;
-  --text-resume-header: #3f6049;
-  --surface: #fcfdf9;
-  --surface-muted: #fcfdf9;
-  --nav-bg: rgba(250, 251, 247, 0.62);
-  --theme-popover-bg: rgba(250, 251, 247, 0.48);
-  --nav-active-bg: rgba(250, 251, 247, 0.5);
-  --nav-text-active: #122319;
-  --nav-text-inactive: #729680;
-  --hero-glow: rgba(250, 251, 247, 0.5);
-  --switcher-bg: rgba(250, 251, 247, 0.72);
-  --line-art-stroke: #365643;
+  /* Summer: a very soft blue-tinted page, inks a gentle blue-slate. */
+  --bg: #f7f9fb;
+  --note-halo: rgba(247, 249, 251, 0.95);
+  /* Inks lean a step into the season's blue, so the switch to summer reads
+     in the type as well as the page. */
+  --text: #2f3f4f;
+  --text-body: #273543;
+  --text-muted: #4f6478;
+  --text-subtle: #3a4d60;
+  --text-light: #7c8fa2;
+  --text-nav: #3a4d60;
+  --text-resume-header: #3f5468;
+  --surface: #f9fbfd;
+  --surface-muted: #f9fbfd;
+  --nav-bg: rgba(247, 249, 251, 0.62);
+  --theme-popover-bg: rgba(247, 249, 251, 0.48);
+  --nav-active-bg: rgba(247, 249, 251, 0.5);
+  --nav-text-active: #121b23;
+  --nav-text-inactive: #728699;
+  --hero-glow: rgba(247, 249, 251, 0.5);
+  --switcher-bg: rgba(247, 249, 251, 0.72);
+  --line-art-stroke: #36495b;
 }
 
 html[data-theme="spring"] {
@@ -16791,3 +16791,43 @@ body[data-project="ask-ai"] .pc-vision-desc {
 @media (max-width: 640px) {
   body[data-project="ask-ai"] .pc-vision-desc { max-width: 100%; margin: 22px auto 48px; }
 }
+
+/* Winter: the next-project pill's thumbnail slot is clear, as it is in the
+   other seasons (the dark slot fill above outranked the light reset). */
+html[data-theme="dark"] .pc-next-pill--card .pc-next-thumbs { background: none; }
+
+
+
+/* Theme reveal, tinted edge (main.js setThemeWithReveal): a full-window
+   layer with its own view-transition name. Its incoming snapshot is painted
+   in the new season's edge colour and masked to a soft ring sized like the
+   reveal circle, so the band rides the feathered edge of the bloom. */
+.theme-reveal-ring {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  pointer-events: none;
+  view-transition-name: theme-ring;
+}
+/* A touch more saturated than each season's page wash, so it reads. */
+html:not([data-theme]), html[data-theme="normal"] { --theme-edge: #d3e6f4; }
+html[data-theme="spring"] { --theme-edge: #f4ecc4; }
+html[data-theme="autumn"] { --theme-edge: #f7dcc2; }
+html[data-theme="dark"] { --theme-edge: #4b5667; }
+::view-transition-group(theme-ring),
+::view-transition-image-pair(theme-ring) { animation: none; }
+::view-transition-old(theme-ring) { display: none; }
+::view-transition-new(theme-ring) { animation: none; opacity: 0; }
+html.is-theme-reveal::view-transition-new(theme-ring) {
+  background: var(--theme-edge);
+  /* Band centred on the circle's 50% line, where the solid core gives way
+     to the feather; fades out on both sides. */
+  -webkit-mask-image: radial-gradient(closest-side, transparent 38%, #000 50%, transparent 64%);
+  mask-image: radial-gradient(closest-side, transparent 38%, #000 50%, transparent 64%);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 0 0;
+  mask-size: 0 0;
+  mix-blend-mode: multiply;
+}
+html[data-theme="dark"].is-theme-reveal::view-transition-new(theme-ring) { mix-blend-mode: screen; }
