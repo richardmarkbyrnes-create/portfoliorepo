@@ -16772,10 +16772,8 @@ body[data-project="ask-ai"] .pc-vision-head { margin-bottom: 0; }
 body[data-project="ask-ai"] .pc-vision-desc {
   max-width: 44%;
   margin: 28px auto 72px;
-  text-align: justify;
-  text-align-last: left;
-  hyphens: auto;
-  -webkit-hyphens: auto;
+  text-align: center;
+  text-wrap: balance;
 }
 @media (max-width: 640px) {
   body[data-project="ask-ai"] .pc-vision-desc { max-width: 100%; margin: 22px auto 48px; }
@@ -16829,3 +16827,55 @@ html body .pc-shortcuts-row {
 }
 html body .pc-shortcuts-row .pc-shortcuts-key { order: -1; }
 html body .pc-shortcuts-label { text-align: left; }
+
+/* ── Footer orbit ────────────────────────────────────────────────────────
+   Closing the page under the footer's buttons: the season's sun (a moon in winter) at the
+   centre of a radial glow, dithered like the landscape under the hero
+   (footer-orbit.js). The canvas is drawn at half resolution and scaled up
+   with hard pixels. */
+.footer-orbit {
+  position: relative;
+  /* Full bleed: the sky's dome sits in the middle at the column's width,
+     and below it the picture flares out in an arc to the screen's edges. */
+  width: 100vw;
+  max-width: 100vw;
+  height: clamp(150px, 17vw, 210px);
+  /* The footer column is a centred flex column, so a box wider than it
+     overflows evenly to both sides: no margin maths needed. */
+  margin: 56px 0 0;
+  flex: none;
+  /* Softened, so it sits back into the page rather than shouting. */
+  opacity: 0.8;
+}
+
+/* The landscape closes the page, running right to its foot: the column's
+   usual bottom padding goes, and the drawing's bottom edge dissolves on
+   its own (footer-orbit.js). */
+body[data-page="home"] .site-footer--talk,
+body[data-page="home"] .site-footer--talk .site-footer-inner {
+  padding-bottom: 0;
+}
+
+.footer-orbit-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  /* Feathered like the hero's pill: a long soft fade in from each side and
+     down from the top, on top of the drawing's own dithered dissolve. The
+     bottom is left alone so the grass runs to the foot of the page. */
+  -webkit-mask:
+    linear-gradient(to right, transparent, #000 34%, #000 66%, transparent),
+    linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.5) 30%, #000 60%);
+  -webkit-mask-composite: source-in;
+  mask:
+    linear-gradient(to right, transparent, #000 34%, #000 66%, transparent),
+    linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.5) 30%, #000 60%);
+  mask-composite: intersect;
+}
+
+@media (max-width: 640px) {
+  .footer-orbit { height: 170px; margin-top: 44px; }
+}

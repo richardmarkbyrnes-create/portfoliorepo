@@ -1,0 +1,293 @@
+// Footer illustration: the hero's landscape in miniature. Grass along the
+// bottom, the season's sun just risen behind the horizon (a moon in winter),
+// its glow fading up into the sky. Drawn the way the landscape under the
+// hero is: one canvas pixel per two CSS pixels, the colours stepped into a
+// few levels with a 4x4 Bayer dither, so the gradients break into the same
+// retro cross-hatch and the whole thing dissolves into the page at its edge.
+(() => {
+  const wrap = document.querySelector('.footer-orbit');
+  if (!wrap) return;
+  const canvas = wrap.querySelector('.footer-orbit-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d', { alpha: true });
+  if (!ctx) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // One palette per theme (the theme ids are the seasons: normal is summer,
+  // dark is winter), the same stops as the landscape under the hero:
+  // ground, the bright rim along the horizon, then the sky from the horizon
+  // up. `sun` is the disc; `glow` the sky right around it.
+  const SEASONS = {
+    spring: { sun: '#f2d56b', glow: '#f8f0bf', ground: '#97bd8f', rim: '#c8e2b0', sky: ['#f3efc4', '#f4f7ef', '#d3e3f4', '#e9f0f8'] },
+    normal: { sun: '#f6c445', glow: '#fde3a0', ground: '#bddcb7', rim: '#dbefc6', sky: ['#fbdb92', '#f6b5a0', '#fbc79a', '#fcefe4'] },
+    autumn: { sun: '#e49a3c', glow: '#f8dca0', ground: '#d6a07e', rim: '#efc09a', sky: ['#f6d999', '#f4dfae', '#f8e8c8', '#fcf4e4'] },
+    // Winter: a darker sky than the page's own grey, so the lighter grass
+    // reads as a hill against it rather than melting in.
+    dark: { sun: '#e9e9ec', moon: true, glow: '#4c4c53', ground: '#4b4b51', rim: '#8a8a92', sky: ['#2b2b2f', '#232326', '#1c1c1f', '#161618'] },
+  };
+  const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const themeId = () => document.documentElement.getAttribute('data-theme') || 'normal';
+  const toPal = (s) => ({
+    sun: hex(s.sun), glow: hex(s.glow), ground: hex(s.ground), rim: hex(s.rim), sky: s.sky.map(hex), moon: s.moon ? 1 : 0,
+  });
+  const paletteFor = (id) => toPal(SEASONS[id] || SEASONS.normal);
+
+  // 4x4 Bayer thresholds, 0-1, as in the hero's dither.
+  const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + 0.5) / 16);
+  const LEVELS = 7;
+  const CELL = 2;
+
+  // Colours as rgb triples, eased between on a season change.
+  let current = paletteFor(themeId());
+  let target = current;
+  let fadeFrom = null;
+  let fadeStart = 0;
+  const FADE_MS = 700;
+
+  function lerp(a, b, k) { return a + (b - a) * k; }
+  const mix3 = (a, b, k) => a.map((v, i) => lerp(v, b[i], k));
+  function mixPal(a, b, k) {
+    return {
+      sun: mix3(a.sun, b.sun, k),
+      glow: mix3(a.glow, b.glow, k),
+      ground: mix3(a.ground, b.ground, k),
+      rim: mix3(a.rim, b.rim, k),
+      sky: a.sky.map((s, j) => mix3(s, b.sky[j], k)),
+      moon: lerp(a.moon, b.moon, k),
+    };
+  }
+
+  let W = 0;
+  let H = 0;
+  let cw = 0;
+  let ch = 0;
+  let img = null;
+  // A few fixed stars for the winter sky, seeded so they hold still.
+  let stars = [];
+  // Per-column ground height and a little grain for the grass, both seeded.
+  let groundAt = [];
+  let grain = [];
+  let tuftPhase = [];
+  // Ground heights for this frame: the hill with the grass swaying on top.
+  let groundNow = [];
+
+  function seeded(seed) {
+    let s = seed;
+    return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
+  }
+
+  function resize() {
+    const r = wrap.getBoundingClientRect();
+    W = Math.round(r.width);
+    H = Math.round(r.height);
+    cw = Math.max(1, Math.floor(W / CELL));
+    ch = Math.max(1, Math.floor(H / CELL));
+    if (canvas.width !== cw || canvas.height !== ch) {
+      canvas.width = cw;
+      canvas.height = ch;
+      img = ctx.createImageData(cw, ch);
+    }
+    const rand = seeded(3);
+    stars = Array.from({ length: 26 }, () => ({ x: Math.floor(rand() * cw), y: Math.floor(rand() * ch * 0.6), p: rand() * 6.28 }));
+    // The horizon: a gentle hill, highest a little left of the sun, with a
+    // ragged pixel edge like a line of grass.
+    groundAt = [];
+    for (let x = 0; x < cw; x += 1) {
+      const u = x / cw;
+      const hill = Math.sin((u - 0.08) * Math.PI) * 0.07 + Math.sin(u * 7.3) * 0.012;
+      groundAt.push(Math.round(ch * (0.8 - hill)));
+    }
+    tuftPhase = Array.from({ length: cw }, () => rand() * 6.28);
+    grain = Array.from({ length: cw * ch }, () => rand());
+  }
+
+  // Scroll progress of the block through the viewport, eased: 0 once its
+  // bottom has reached the viewport's bottom (the page's foot), negative
+  // while it's still lower down.
+  let parEased = 0;
+  function parallax() {
+    const r = wrap.getBoundingClientRect();
+    const vh = window.innerHeight || 1;
+    const raw = Math.max(-0.5, Math.min(0, (vh - r.bottom) / (r.height * 2.2)));
+    parEased += (raw - parEased) * 0.18;
+    return parEased;
+  }
+
+  function paint(t) {
+    const d = img.data;
+    const pal = current;
+    // The page colour, so the top of the sky can melt into it.
+    const bg = hex((getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#ffffff').slice(0, 7));
+    const sx = Math.floor(cw / 2);
+    // The sun sits on the horizon under the middle of the frame, a little
+    // over half its disc showing above the hill.
+    // The grass sways: each blade's tip flickers up a pixel on its own beat,
+    // and a slow swell runs along the hill.
+    // Parallax: as the footer scrolls up into view the hill drifts down a
+    // little and the sun climbs, so the scene moves at its own pace against
+    // the page. -0.5 with the block just below the viewport, 0 at the page's
+    // foot, eased so it never jumps.
+    const par = reduce ? 0 : parallax();
+    const hillShift = Math.round(par * ch * 0.1);
+    groundNow = groundAt.map((g, x) => {
+      const swell = Math.sin(t * 0.35 + (x / cw) * 5.5) * 0.9;
+      const blade = Math.sin(t * 1.6 + tuftPhase[x]) > 0.55 ? -1 : 0;
+      return Math.round(g + swell) + blade - hillShift;
+    });
+    const horizon = groundAt[sx] - hillShift;
+    const R = Math.max(5, Math.round(ch * 0.12));
+    // The sun bobs very slowly on the horizon, and rises with the scroll.
+    const sy = horizon - Math.round(R * 0.15 - Math.sin(t * 0.25) * 1.5) - Math.round(par * R * 1.6);
+    const breathe = 1 + 0.03 * Math.sin(t * 0.45);
+    const glowR = ch * 0.75 * breathe;
+    const cx = cw / 2;
+    const cy = ch / 2;
+    // The dome's half-width: the text column's (600px), or the canvas's on
+    // narrow screens. The flare below it grows until the arc clears the
+    // canvas's sides at the very bottom.
+    const frameHalf = Math.min(cw * 0.5, 300 / CELL);
+    const flare = Math.max(0.8, ((cw * 0.5) / frameHalf) / 0.78 - 1);
+    for (let y = 0; y < ch; y += 1) {
+      const row = (y & 3) * 4;
+      for (let x = 0; x < cw; x += 1) {
+        const i = (y * cw + x) * 4;
+        const b = BAYER[row + (x & 3)];
+        const g = grain[y * cw + x];
+        let c;
+        const ground = groundNow[x];
+        if (y >= ground) {
+          // Grass: a bright rim along the top edge, deepening further down,
+          // with a speckle so it isn't a flat fill.
+          const depth = (y - ground) / Math.max(1, ch - ground);
+          const rimK = Math.max(0, 1 - (y - ground) / 3);
+          c = mix3(pal.ground, pal.rim, rimK * 0.7);
+          c = c.map((v) => v * (1 - 0.12 * depth) * (0.975 + 0.05 * g));
+        } else {
+          const dx = x - sx;
+          const dy = y - sy;
+          const inSun = dx * dx + dy * dy <= R * R;
+          if (inSun) {
+            c = pal.sun;
+            // Winter's disc is a moon: a few darker crater pixels on it.
+            if (pal.moon > 0.5 && ((dx === -2 && dy === -3) || (dx === 1 && dy === -5) || (dx === 3 && dy === -2) || (dx === -4 && dy === 0))) {
+              c = mix3(pal.sun, pal.glow, 0.5);
+            }
+          } else {
+            // Sky bands from the horizon up to the top of the frame.
+            // The bands drift a touch, like heat over the hill.
+            const h = (ground - y) / Math.max(1, ground) + 0.02 * Math.sin(t * 0.4 + x * 0.06);
+            const [s0, s1, s2, s3] = pal.sky;
+            if (h < 0.3) c = mix3(s0, s1, h / 0.3);
+            else if (h < 0.6) c = mix3(s1, s2, (h - 0.3) / 0.3);
+            else c = mix3(s2, s3, Math.min(1, (h - 0.6) / 0.4));
+            // Higher up, the sky gives way to the page colour.
+            const up = Math.min(1, Math.max(0, (h - 0.4) / 0.6));
+            c = mix3(c, bg, up * up * (3 - 2 * up));
+            // The sun's glow, a halo that fades with distance.
+            const dist = Math.hypot(dx, dy) / glowR;
+            const halo = Math.max(0, 1 - dist);
+            c = mix3(c, pal.glow, halo * halo * 0.7);
+          }
+        }
+        // Step each channel into LEVELS, the Bayer threshold deciding which
+        // way a cell rounds: the gradients become a cross-hatch.
+        d[i] = Math.floor((c[0] / 255) * LEVELS + b) * (255 / LEVELS);
+        d[i + 1] = Math.floor((c[1] / 255) * LEVELS + b) * (255 / LEVELS);
+        d[i + 2] = Math.floor((c[2] / 255) * LEVELS + b) * (255 / LEVELS);
+        // Coverage falls off towards the frame's edge and is dithered too, so
+        // the picture dissolves into scattered pixels rather than a soft
+        // fade. The sky is domed (an ellipse, like the hero's pill); below
+        // the middle the arc keeps going, flaring outwards on a quarter
+        // circle, so the sides sweep down and out to meet the full width at
+        // the foot of the page.
+        let nx = (x - cx) / frameHalf;
+        let ny = 0;
+        if (y < cy) {
+          ny = (cy - y) / (ch * 0.64);
+        } else {
+          const k = (y - cy) / Math.max(1, ch - cy);
+          // A quarter circle carrying on from the dome's side: vertical
+          // at the middle, bending further out the lower it goes.
+          nx /= 1 + flare * (1 - Math.sqrt(1 - k * k));
+        }
+        const e = Math.hypot(nx, ny);
+        // Below the middle the dissolve runs over a much longer band, so the
+        // grass's flared sides feather out gently rather than scatter.
+        const soft = y < cy ? 0 : Math.min(1, (y - cy) / Math.max(1, ch - cy));
+        const edge = 0.5 - 0.22 * soft;
+        const band = 0.6 + 0.6 * soft;
+        const cover = e < edge ? 1 : Math.max(0, 1 - (e - edge) / band);
+        d[i + 3] = cover * cover > b ? 255 : 0;
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+
+    if (pal.moon > 0.5) {
+      // Stars, each twinkling on its own beat, only in the sky.
+      stars.forEach((s) => {
+        if (s.y >= groundNow[s.x] - 2) return;
+        const tw = 0.3 + 0.7 * (0.5 + 0.5 * Math.sin(t * 1.3 + s.p));
+        ctx.fillStyle = `rgba(${pal.sun.map(Math.round).join(',')}, ${tw * 0.9})`;
+        ctx.fillRect(s.x, s.y, 1, 1);
+      });
+    }
+  }
+
+  let running = false;
+  let raf = 0;
+  let start = 0;
+  let lastPaint = -1;
+  function frame(now) {
+    if (!running) return;
+    if (!start) start = now;
+    const t = (now - start) / 1000;
+    if (fadeFrom) {
+      const k = Math.min(1, (now - fadeStart) / FADE_MS);
+      const e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      current = mixPal(fadeFrom, target, e);
+      if (k >= 1) { fadeFrom = null; current = target; }
+    }
+    // Repaints at ~20fps: it's a CPU pass over every pixel.
+    if (fadeFrom || now - lastPaint > 50) {
+      lastPaint = now;
+      paint(t);
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  function still() { paint(0); }
+  function play() {
+    if (running) return;
+    running = true;
+    raf = requestAnimationFrame(frame);
+  }
+  function pause() {
+    running = false;
+    cancelAnimationFrame(raf);
+  }
+
+  new MutationObserver(() => {
+    target = paletteFor(themeId());
+    if (reduce || !running) { current = target; fadeFrom = null; still(); return; }
+    fadeFrom = current;
+    fadeStart = performance.now();
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+  window.addEventListener('resize', () => { resize(); if (!running) still(); });
+
+  resize();
+  still();
+  wrap.classList.add('is-ready');
+
+  if (reduce) return;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !document.hidden) play(); else pause();
+    }, { threshold: 0.05 }).observe(wrap);
+  } else {
+    play();
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) pause();
+    else if (wrap.getBoundingClientRect().bottom > 0) play();
+  });
+})();
