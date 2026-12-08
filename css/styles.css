@@ -16788,7 +16788,7 @@ html[data-theme="dark"] .contrib-logo {
   color: var(--text);
 }
 .contrib-title .contrib-sep,
-.contrib-title .contrib-team { color: var(--text-light); }
+.contrib-title .contrib-team { color: var(--text); }
 .contrib-desc {
   margin: 8px 0 0;
   max-width: 64ch;
@@ -17192,4 +17192,19 @@ html body .site-footer-line {
   color: #fff;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
   pointer-events: none;
+}
+
+/* A second role at the same company follows straight on: no rule between
+   and no second mark, just the space where one would sit, so the titles
+   stay aligned. */
+.contrib-row--same { padding-top: 4px; }
+.contrib-logo--blank {
+  background: none;
+  border-color: transparent;
+  box-shadow: none;
+}
+html[data-theme="dark"] .contrib-logo--blank {
+  background: none;
+  border-color: transparent;
+  box-shadow: none;
 }
