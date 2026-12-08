@@ -57,10 +57,10 @@ function setThemeWithReveal(themeId, origin) {
     return;
   }
 
-  // Blooms from the centre of the toggle that triggered it.
-  const rect = origin.getBoundingClientRect();
-  const x = rect.left + rect.width / 2;
-  const y = rect.top + rect.height / 2;
+  // Blooms down from the top centre of the window, whichever control
+  // triggered it, so the new season falls over the page like daylight.
+  const x = innerWidth / 2;
+  const y = 0;
   // Far enough to reach the farthest corner of the viewport.
   const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
 
@@ -1698,6 +1698,23 @@ function initSiteFooter() {
 }
 
 initSiteFooter();
+
+// Project pages: the deck above the sign-off takes the project's own shots
+// (the next-project pill's pair, then the page's images) so every project
+// shows a few slides of what a deeper dive looks like.
+function initTalkDeck() {
+  const slots = document.querySelectorAll('.pc-talk-slide img[data-deck-slot]');
+  if (!slots.length) return;
+  const project = (window.PROJECTS || {})[document.body.dataset.project];
+  if (!project) return;
+  const seen = new Set();
+  const shots = [...(project.nextShots || []), ...(project.images || [])]
+    .filter((src) => src && !seen.has(src) && seen.add(src));
+  if (!shots.length) return;
+  slots.forEach((img, i) => { img.src = shots[i % shots.length]; });
+}
+
+initTalkDeck();
 
 // Footer email: the first time it scrolls into view, the domain ("@gmail.com")
 // types itself out after the name, with a caret that blinks a moment and
