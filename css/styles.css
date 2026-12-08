@@ -9771,11 +9771,11 @@ body[data-page="home"] .work-column--interactive .work-list .work-row-main {
    sits in the light ink so the tiles read as one quiet set. */
 body[data-page="home"] .work-column--interactive .work-list .work-row-main:has(.work-icon) {
   grid-template-columns: 24px minmax(0, 1fr) auto;
-  /* The Experience rows' measurements: 18px from tile to text, 16px above
+  /* The Experience rows' measurements: 18px from tile to text, 22px above
      and below each row. */
   column-gap: 18px;
-  padding-top: 16px;
-  padding-bottom: 16px;
+  padding-top: 22px;
+  padding-bottom: 22px;
 }
 
 body[data-page="home"] .work-column--interactive .work-list .work-row-main:has(.work-icon) .work-row-desc {
@@ -16748,14 +16748,18 @@ html body .site-footer--talk .site-footer-line { margin-top: 72px; }
    Selected work: dashed rules between rows, the company mark on the left in
    a white tile, then the role in the main ink and a short description in
    the light ink. */
-body[data-page="home"] .work-column--contrib .work-column-rule { margin-bottom: 8px; }
+body[data-page="home"] .work-column--contrib .work-column-rule { margin-bottom: 0; }
+/* (The about-column rule above sets 30px at higher specificity; this one
+   has to outrank it so the first row sits as close to the rule as the
+   rows do to each other.) */
+html body[data-page="home"] .work-column--about.work-column--contrib .work-column-rule { margin-bottom: 0; }
 .contrib-list { display: block; }
 .contrib-row {
   display: grid;
   grid-template-columns: 24px minmax(0, 1fr);
   column-gap: 18px;
   align-items: start;
-  padding: 16px 0;
+  padding: 22px 0;
 }
 .contrib-logo {
   display: grid;
@@ -16802,7 +16806,7 @@ html[data-theme="dark"] .contrib-logo {
 .work-column--contrib .work-group-rule { margin: 0; }
 @media (max-width: 768px) {
   .contrib-title { font-size: 14px; }
-  .contrib-row { padding: 14px 0; column-gap: 14px; grid-template-columns: 24px minmax(0, 1fr); }
+  .contrib-row { padding: 18px 0; column-gap: 14px; grid-template-columns: 24px minmax(0, 1fr); }
   .contrib-logo { width: 24px; height: 24px; border-radius: 6px; }
   .contrib-logo img { width: 16px; height: 16px; }
 }
@@ -16949,11 +16953,11 @@ body[data-page="home"] .site-footer--talk .site-footer-inner {
    to the closing rule. The link's 8px hover inset is cancelled by its
    negative margin, so the text and tile land on the column's edge. */
 body[data-page="home"] .work-column--interactive .work-list {
-  padding-top: 31px;
+  padding-top: 0;
 }
 
 body[data-page="home"] .work-column--interactive .work-list .work-row-main:has(.work-icon) {
-  padding: 16px 7px;
+  padding: 22px 7px;
 }
 
 body[data-page="home"] .work-column--interactive .work-list .work-row-main:has(.work-icon) .work-icon {
