@@ -17165,7 +17165,7 @@ body[data-page="project"] .pc-talk .site-footer-line {
 /* ── Selected work icons, by season ────────────────────────────────────── */
 html[data-theme="spring"] body[data-page="home"] .work-column--interactive .work-list .work-icon { color: var(--ink-green); }
 html[data-theme="autumn"] body[data-page="home"] .work-column--interactive .work-list .work-icon { color: var(--ink-orange); }
-html[data-theme="dark"] body[data-page="home"] .work-column--interactive .work-list .work-icon { color: var(--text-light); }
+html[data-theme="dark"] body[data-page="home"] .work-column--interactive .work-list .work-icon { color: #ffffff; }
 
 /* Project pages: the "Email copied" toast rises clear of the docked
    next-project pill (48px up, ~66px tall) instead of landing over it. */
@@ -17179,36 +17179,12 @@ html body .site-footer-line {
   line-height: 1.12;
 }
 
-/* A small white line on the grass at the foot of the page. */
-.footer-orbit-note {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 14px;
-  margin: 0;
-  padding: 0 20px;
-  font-family: var(--sans);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  line-height: 1.4;
-  text-align: center;
-  color: #fff;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
-  pointer-events: none;
-}
-
-/* A second role at the same company follows straight on: no rule between
-   and no second mark, just the space where one would sit, so the titles
-   stay aligned. */
-.contrib-row--same { padding-top: 4px; }
-.contrib-logo--blank {
-  background: none;
-  border-color: transparent;
-  box-shadow: none;
-}
-html[data-theme="dark"] .contrib-logo--blank {
-  background: none;
-  border-color: transparent;
-  box-shadow: none;
+/* The two dithered landscapes (under the hero, and at the foot of the
+   page) are pinned beneath the page's grain layer (body::before, z-index 2
+   over .page at 1), so the grain reads over them like everything else. */
+body[data-page="home"] .home-texture,
+body[data-page="home"] .footer-orbit {
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
 }

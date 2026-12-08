@@ -470,10 +470,13 @@
     }
 
     const rand = (a, b) => a + Math.random() * (b - a);
+    // Two sizes: a 3-cell plus, and a 5-cell flake with its diagonals.
+    const SNOW_SMALL = ['.#.', '###', '.#.'];
+    const SNOW_BIG = ['#.#.#', '.###.', '#####', '.###.', '#.#.#'];
     const pick = (arr) => arr[Math.floor(rand(0, arr.length))];
     function spawn(k, anywhere) {
       const base = { x: rand(0, W), y: anywhere ? rand(0, H) : rand(-24, -6), phase: rand(0, Math.PI * 2) };
-      if (k === 'winter') return { ...base, r: rand(1.4, 2.4), vy: rand(9, 18), sway: rand(4, 10) };
+      if (k === 'winter') return { ...base, r: rand(1.4, 2.4), big: rand(0, 1) < 0.3, vy: rand(8, 15), sway: rand(4, 10) };
       if (k === 'autumn') {
         // Muted, dusty tones: the leaves should sit back in the texture
         // rather than pop as saturated orange against it.
@@ -487,7 +490,7 @@
       }
       return null;
     }
-    const COUNT = { winter: 14, autumn: 9, spring: 14 };
+    const COUNT = { winter: 7, autumn: 9, spring: 14 };
 
     function setKind(k) {
       kind = k;
@@ -530,10 +533,24 @@
         const x = p.x + Math.sin(t * 0.8 + p.phase) * p.sway;
         if (p.y > H + 12) items[i] = spawn(kind, false);
         if (kind === 'winter') {
+          // A little pixel snowflake, 3 or 5 cells across, snapped to the
+          // layer's own pixel grid (one canvas pixel per 2 CSS px, so each
+          // cell is 2px on screen).
           ctx.fillStyle = '#ffffff';
-          ctx.beginPath();
-          ctx.arc(x, p.y, p.r * grow, 0, Math.PI * 2);
-          ctx.fill();
+          const art = p.big ? SNOW_BIG : SNOW_SMALL;
+          const cell = 2;
+          const half = (art.length * cell) / 2;
+          const ox = Math.round((x - half) / cell) * cell;
+          const oy = Math.round((p.y - half) / cell) * cell;
+          const gs = Math.max(0, Math.min(1, grow));
+          // Growing in: the centre first, then the arms.
+          const reach = Math.ceil(gs * (art.length / 2));
+          const mid = (art.length - 1) / 2;
+          art.forEach((row, ry) => [...row].forEach((c, rx) => {
+            if (c !== '#') return;
+            if (Math.max(Math.abs(rx - mid), Math.abs(ry - mid)) > reach) return;
+            ctx.fillRect(ox + rx * cell, oy + ry * cell, cell, cell);
+          }));
           return;
         }
         p.rot += p.vr * dt;
