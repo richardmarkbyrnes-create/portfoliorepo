@@ -37,12 +37,16 @@
   const LEVELS = 7;
   const CELL = 2;
 
-  // Colours as rgb triples, eased between on a season change.
+  // Colours as rgb triples. A season change sweeps the new palette across
+  // the picture the way the hero's landscape does: later in the year from
+  // the left, earlier from the right, with a ragged front and a swell in
+  // the ground riding along with it.
   let current = paletteFor(themeId());
   let target = current;
-  let fadeFrom = null;
-  let fadeStart = 0;
-  const FADE_MS = 700;
+  let sweep = null; // { from, to, dir, start }
+  const SWEEP_MS = 1600;
+  const ORDER = ['spring', 'normal', 'autumn', 'dark'];
+  let frontNoise = [];
 
   function lerp(a, b, k) { return a + (b - a) * k; }
   const mix3 = (a, b, k) => a.map((v, i) => lerp(v, b[i], k));
@@ -99,6 +103,8 @@
     }
     tuftPhase = Array.from({ length: cw }, () => rand() * 6.28);
     grain = Array.from({ length: cw * ch }, () => rand());
+    // The sweep's front wobbles: a smooth per-column offset.
+    frontNoise = Array.from({ length: cw }, (_, x) => Math.sin(x * 0.11) * 0.08 + Math.sin(x * 0.037 + 1.3) * 0.06);
   }
 
   // Scroll progress of the block through the viewport, eased: 0 once its
@@ -115,7 +121,38 @@
 
   function paint(t) {
     const d = img.data;
-    const pal = current;
+    // The sweep's progress and front this frame (none when settled).
+    let prog = 1;
+    let dir = 1;
+    if (sweep) {
+      const k = Math.min(1, (performance.now() - sweep.start) / SWEEP_MS);
+      prog = 1 - Math.pow(1 - k, 2.4);
+      dir = sweep.dir;
+      if (k >= 1) { current = sweep.to; sweep = null; prog = 1; }
+    }
+    const front = -0.15 + 1.45 * prog;
+    const palA = sweep ? sweep.from : current;
+    const palB = sweep ? sweep.to : current;
+    // How far the new season has got at column x (0 old, 1 new), and the
+    // swell at the front, 0-1.
+    const wipeAt = (x, y) => {
+      if (!sweep) return 1;
+      const u = x / cw;
+      const xs = dir > 0 ? u : 1 - u;
+      const edge = xs + frontNoise[x] + (y / ch - 0.5) * 0.18;
+      const k = (front + 0.1 - edge) / 0.2;
+      return k <= 0 ? 0 : k >= 1 ? 1 : k * k * (3 - 2 * k);
+    };
+    const waveAt = (x) => {
+      if (!sweep) return 0;
+      const u = x / cw;
+      const xs = dir > 0 ? u : 1 - u;
+      const dlt = (xs + frontNoise[x] - front) * 4.5;
+      return Math.exp(-dlt * dlt) * Math.sin(prog * Math.PI);
+    };
+    // The palette the sun and stars follow: whichever side of the front
+    // the middle column is on.
+    const pal = wipeAt(Math.floor(cw / 2), ch / 2) > 0.5 ? palB : palA;
     // The page colour, so the top of the sky can melt into it.
     const bg = hex((getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#ffffff').slice(0, 7));
     const sx = Math.floor(cw / 2);
@@ -132,7 +169,9 @@
     groundNow = groundAt.map((g, x) => {
       const swell = Math.sin(t * 0.35 + (x / cw) * 5.5) * 0.9;
       const blade = Math.sin(t * 1.6 + tuftPhase[x]) > 0.55 ? -1 : 0;
-      return Math.round(g + swell) + blade - hillShift;
+      // The season's front heaves the hill up as it passes.
+      const heave = waveAt(x) * ch * 0.14;
+      return Math.round(g + swell - heave) + blade - hillShift;
     });
     const horizon = groundAt[sx] - hillShift;
     const R = Math.max(5, Math.round(ch * 0.12));
@@ -153,42 +192,53 @@
         const i = (y * cw + x) * 4;
         const b = BAYER[row + (x & 3)];
         const g = grain[y * cw + x];
-        let c;
         const ground = groundNow[x];
-        if (y >= ground) {
-          // Grass: a bright rim along the top edge, deepening further down,
-          // with a speckle so it isn't a flat fill.
-          const depth = (y - ground) / Math.max(1, ch - ground);
-          const rimK = Math.max(0, 1 - (y - ground) / 3);
-          c = mix3(pal.ground, pal.rim, rimK * 0.7);
-          c = c.map((v) => v * (1 - 0.12 * depth) * (0.975 + 0.05 * g));
-        } else {
-          const dx = x - sx;
-          const dy = y - sy;
-          const inSun = dx * dx + dy * dy <= R * R;
-          if (inSun) {
-            c = pal.sun;
-            // Winter's disc is a moon: a few darker crater pixels on it.
-            if (pal.moon > 0.5 && ((dx === -2 && dy === -3) || (dx === 1 && dy === -5) || (dx === 3 && dy === -2) || (dx === -4 && dy === 0))) {
-              c = mix3(pal.sun, pal.glow, 0.5);
-            }
+        // One pixel's colour in a given palette.
+        const shade = (P) => {
+          let c;
+          if (y >= ground) {
+            // Grass: a bright rim along the top edge, deepening further
+            // down, with a speckle so it isn't a flat fill.
+            const depth = (y - ground) / Math.max(1, ch - ground);
+            const rimK = Math.max(0, 1 - (y - ground) / 3);
+            c = mix3(P.ground, P.rim, rimK * 0.7);
+            c = c.map((v) => v * (1 - 0.12 * depth) * (0.975 + 0.05 * g));
           } else {
-            // Sky bands from the horizon up to the top of the frame.
-            // The bands drift a touch, like heat over the hill.
-            const h = (ground - y) / Math.max(1, ground) + 0.02 * Math.sin(t * 0.4 + x * 0.06);
-            const [s0, s1, s2, s3] = pal.sky;
-            if (h < 0.3) c = mix3(s0, s1, h / 0.3);
-            else if (h < 0.6) c = mix3(s1, s2, (h - 0.3) / 0.3);
-            else c = mix3(s2, s3, Math.min(1, (h - 0.6) / 0.4));
-            // Higher up, the sky gives way to the page colour.
-            const up = Math.min(1, Math.max(0, (h - 0.4) / 0.6));
-            c = mix3(c, bg, up * up * (3 - 2 * up));
-            // The sun's glow, a halo that fades with distance.
-            const dist = Math.hypot(dx, dy) / glowR;
-            const halo = Math.max(0, 1 - dist);
-            c = mix3(c, pal.glow, halo * halo * 0.7);
+            const dx = x - sx;
+            const dy = y - sy;
+            const inSun = dx * dx + dy * dy <= R * R;
+            if (inSun) {
+              c = P.sun;
+              // Winter's disc is a moon: a few darker crater pixels on it.
+              if (P.moon > 0.5 && ((dx === -2 && dy === -3) || (dx === 1 && dy === -5) || (dx === 3 && dy === -2) || (dx === -4 && dy === 0))) {
+                c = mix3(P.sun, P.glow, 0.5);
+              }
+            } else {
+              // Sky bands from the horizon up to the top of the frame.
+              // The bands drift a touch, like heat over the hill.
+              const h = (ground - y) / Math.max(1, ground) + 0.02 * Math.sin(t * 0.4 + x * 0.06);
+              const [s0, s1, s2, s3] = P.sky;
+              if (h < 0.3) c = mix3(s0, s1, h / 0.3);
+              else if (h < 0.6) c = mix3(s1, s2, (h - 0.3) / 0.3);
+              else c = mix3(s2, s3, Math.min(1, (h - 0.6) / 0.4));
+              // Higher up, the sky gives way to the page colour.
+              const up = Math.min(1, Math.max(0, (h - 0.4) / 0.6));
+              c = mix3(c, bg, up * up * (3 - 2 * up));
+              // The sun's glow, a halo that fades with distance.
+              const dist = Math.hypot(dx, dy) / glowR;
+              const halo = Math.max(0, 1 - dist);
+              c = mix3(c, P.glow, halo * halo * 0.7);
+            }
           }
-        }
+          return c;
+        };
+        // Old season behind the front, new where it has passed, blended
+        // across the front's band.
+        const wipe = wipeAt(x, y);
+        let c;
+        if (wipe <= 0) c = shade(palA);
+        else if (wipe >= 1) c = shade(palB);
+        else c = mix3(shade(palA), shade(palB), wipe);
         // Step each channel into LEVELS, the Bayer threshold deciding which
         // way a cell rounds: the gradients become a cross-hatch.
         d[i] = Math.floor((c[0] / 255) * LEVELS + b) * (255 / LEVELS);
@@ -241,14 +291,9 @@
     if (!running) return;
     if (!start) start = now;
     const t = (now - start) / 1000;
-    if (fadeFrom) {
-      const k = Math.min(1, (now - fadeStart) / FADE_MS);
-      const e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
-      current = mixPal(fadeFrom, target, e);
-      if (k >= 1) { fadeFrom = null; current = target; }
-    }
-    // Repaints at ~20fps: it's a CPU pass over every pixel.
-    if (fadeFrom || now - lastPaint > 50) {
+    // Repaints at ~20fps (it's a CPU pass over every pixel), every frame
+    // while a season sweeps through.
+    if (sweep || now - lastPaint > 50) {
       lastPaint = now;
       paint(t);
     }
@@ -265,11 +310,16 @@
     cancelAnimationFrame(raf);
   }
 
+  let seasonId = themeId();
   new MutationObserver(() => {
-    target = paletteFor(themeId());
-    if (reduce || !running) { current = target; fadeFrom = null; still(); return; }
-    fadeFrom = current;
-    fadeStart = performance.now();
+    const next = themeId();
+    target = paletteFor(next);
+    // Off screen or under reduced motion the new season is simply there.
+    if (reduce || !running) { current = target; sweep = null; seasonId = next; still(); return; }
+    const from = sweep ? mixPal(sweep.from, sweep.to, 0.5) : current;
+    const dirn = ORDER.indexOf(next) >= ORDER.indexOf(seasonId) ? 1 : -1;
+    sweep = { from, to: target, dir: dirn, start: performance.now() };
+    seasonId = next;
   }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
   window.addEventListener('resize', () => { resize(); if (!running) still(); });
