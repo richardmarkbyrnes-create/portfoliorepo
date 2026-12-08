@@ -17200,3 +17200,69 @@ html[data-theme="dark"] body .contrib-logo.contrib-logo--blank {
   box-shadow: none;
   visibility: hidden;
 }
+
+/* ── Plain text buttons ───────────────────────────────────────────────────
+   The toolbar's Season and Contact (home and project pages), the footer's
+   LinkedIn and Copy my email, and the project pages' sign-off buttons lose
+   their pill: no fill, rim, blur or shadow, just the icon and label in the
+   text ink. Hover underlines the label with a dashed line. Sizes and
+   spacing are left as they were so nothing shifts. */
+html body .nav-primary .nav-icon-btn.nav-label-btn,
+html body[data-page="project"] .nav-primary .nav-icon-btn.nav-label-btn,
+html[data-theme="dark"] body .nav-primary .nav-icon-btn.nav-label-btn,
+html[data-theme="dark"] body[data-page="project"] .nav-primary .nav-icon-btn.nav-label-btn,
+html body .site-footer-btn,
+html[data-theme="dark"] body .site-footer-btn,
+html body[data-page="project"] .pc-talk .site-footer-btn,
+html[data-theme="dark"] body[data-page="project"] .pc-talk .site-footer-btn {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  color: var(--text);
+}
+
+@media (hover: hover) {
+  html body .nav-primary .nav-icon-btn.nav-label-btn:hover,
+  html body[data-page="project"] .nav-primary .nav-icon-btn.nav-label-btn:hover,
+  html[data-theme="dark"] body .nav-primary .nav-icon-btn.nav-label-btn:hover,
+  html[data-theme="dark"] body[data-page="project"] .nav-primary .nav-icon-btn.nav-label-btn:hover,
+  html body .site-footer-btn:hover,
+  html[data-theme="dark"] body .site-footer-btn:hover {
+    background: none;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    color: var(--text);
+    opacity: 1;
+    scale: 1;
+  }
+
+  /* A very slight settle: a touch smaller and a touch lighter. */
+  html body .nav-primary .nav-icon-btn.nav-label-btn:hover,
+  html body[data-page="project"] .nav-primary .nav-icon-btn.nav-label-btn:hover,
+  html[data-theme="dark"] body .nav-primary .nav-icon-btn.nav-label-btn:hover,
+  html[data-theme="dark"] body[data-page="project"] .nav-primary .nav-icon-btn.nav-label-btn:hover,
+  html body .site-footer-btn:hover,
+  html[data-theme="dark"] body .site-footer-btn:hover {
+    opacity: 0.8;
+    scale: 0.97;
+  }
+}
+
+html body .nav-primary .nav-icon-btn.nav-label-btn,
+html body .site-footer-btn {
+  transition: opacity 0.2s ease, scale 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html body .site-footer-btn:active,
+html body .nav-primary .nav-icon-btn.nav-label-btn:active {
+  scale: 0.95;
+}
+
+/* The company after each project's name, in the light ink. */
+.work-title-company {
+  color: var(--text-light);
+  font-weight: 400;
+}
