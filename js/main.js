@@ -695,7 +695,10 @@ function initScrollAnimations() {
   // the last company block has finished arriving, so the cascade carries on
   // down the page instead of everything starting at once. Anything revealed
   // by scrolling later plays straight away.
-  const groups = document.querySelectorAll('.work-column--experience .work-group.animate-in');
+  // Only the Selected work list's groups: Play carries the same section
+  // class but reveals on scroll, and waiting on its group held the
+  // illustration until it was scrolled to (or the 4s backstop).
+  const groups = document.querySelectorAll('.work-column--experience:not(.work-column--play) .work-group.animate-in');
   const lastGroup = groups[groups.length - 1];
   let cascadeDone = !lastGroup;
   const afterCascade = [];
