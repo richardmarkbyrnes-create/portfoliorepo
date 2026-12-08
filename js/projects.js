@@ -127,7 +127,7 @@ window.PROJECTS = {
     year: '2024',
     headline: 'Bringing Rich Customer\nData to the Canvas',
     team: 'Miro · Insights',
-    intro: 'On-canvas insight cards that bring rich customer data into Miro boards.',
+    intro: 'Insight cards that surface feedback, usage and sentiment right where teams already work.',
     teamMembers: [
       { name: 'Richard Byrnes', photo: 'images/team-richard.webp', role: 'Designer' },
       { name: 'Wiz', photo: 'images/team-wiz.jpg', role: 'Product' },
