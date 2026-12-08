@@ -61,6 +61,27 @@
     };
   }
 
+  // Falling details behind the hill, as on the hero texture: snow in
+  // winter, leaves in autumn, petals in spring, nothing in summer. Small,
+  // few, and gathered towards the middle of the frame. They're written
+  // straight into the pixel buffer, only above the ground line, so the
+  // grass hides them as they land.
+  const FLAKES = { dark: 'snow', autumn: 'leaf', spring: 'petal' };
+  const FLAKE_COLOURS = { snow: [255, 255, 255], leaf: [212, 160, 124], petal: [246, 198, 214] };
+  let flakes = [];
+  let flakeKind = null;
+  let lastFlakeT = 0;
+  const gauss = () => (Math.random() + Math.random() + Math.random()) / 3; // 0-1, peaked at 0.5
+  function spawnFlake(anywhere) {
+    const x = Math.floor((0.5 + (gauss() - 0.5) * 0.9) * cw);
+    const gy = groundAt[Math.max(0, Math.min(cw - 1, x))] || ch;
+    return { x, y: anywhere ? Math.random() * gy : -2, vy: 4 + Math.random() * 5, sway: 1 + Math.random() * 2.5, phase: Math.random() * 6.28, big: Math.random() < 0.3 };
+  }
+  function seedFlakes(kind) {
+    flakeKind = kind;
+    flakes = kind ? Array.from({ length: 9 }, () => spawnFlake(true)) : [];
+  }
+
   let W = 0;
   let H = 0;
   let cw = 0;
@@ -269,6 +290,36 @@
         const cover = e < edge ? 1 : Math.max(0, 1 - (e - edge) / band);
         d[i + 3] = cover * cover > b ? 255 : 0;
       }
+    }
+    // The falling details, drawn into the sky cells only.
+    if (!reduce) {
+      const kind = FLAKES[themeId()] || null;
+      if (kind !== flakeKind) seedFlakes(kind);
+      const dt = Math.min(0.1, Math.max(0, t - lastFlakeT));
+      lastFlakeT = t;
+      const col = FLAKE_COLOURS[flakeKind];
+      flakes.forEach((f, n) => {
+        f.y += f.vy * dt;
+        const fx = Math.round(f.x + Math.sin(t * 0.9 + f.phase) * f.sway);
+        const fy = Math.round(f.y);
+        const gy = groundNow[Math.max(0, Math.min(cw - 1, fx))] || ch;
+        if (fy >= gy) { flakes[n] = spawnFlake(false); return; }
+        // Snow: a 3-cell plus, or a 5-cell flake with its diagonals;
+        // leaves and petals: a 2x2 fleck.
+        const cells = flakeKind === 'snow'
+          ? (f.big
+            ? [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1], [2, 0], [-2, 0], [0, 2], [0, -2], [1, 1], [-1, -1], [1, -1], [-1, 1]]
+            : [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]])
+          : [[0, 0], [1, 0], [0, 1], [1, 1]];
+        cells.forEach(([ox, oy]) => {
+          const x = fx + ox;
+          const y = fy + oy;
+          if (x < 0 || y < 0 || x >= cw || y >= groundNow[x]) return;
+          const i = (y * cw + x) * 4;
+          if (!d[i + 3]) return;
+          d[i] = col[0]; d[i + 1] = col[1]; d[i + 2] = col[2];
+        });
+      });
     }
     ctx.putImageData(img, 0, 0);
 
