@@ -9517,10 +9517,11 @@ body[data-page="home"] .page {
   background: linear-gradient(160deg, #a9c4e6 0%, #7fae5e 45%, #2f5a36 100%);
   image-rendering: auto;
   /* Feathered on all four sides. */
-  /* A blurred rounded rectangle: soft all round, with properly curved
-     corners rather than the square fade two linear gradients give. */
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cfilter id='f' x='-50%25' y='-50%25' width='200%25' height='200%25'%3E%3CfeGaussianBlur stdDeviation='9'/%3E%3C/filter%3E%3Crect x='22' y='20' width='156' height='60' rx='18' filter='url(%23f)'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cfilter id='f' x='-50%25' y='-50%25' width='200%25' height='200%25'%3E%3CfeGaussianBlur stdDeviation='9'/%3E%3C/filter%3E%3Crect x='22' y='20' width='156' height='60' rx='18' filter='url(%23f)'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  /* A blurred shape: an arched top (a wide ellipse from one side to the
+     other) over rounded bottom corners, so the band reads as a dome rather
+     than a box. */
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cfilter id='f' x='-50%25' y='-50%25' width='200%25' height='200%25'%3E%3CfeGaussianBlur stdDeviation='9'/%3E%3C/filter%3E%3Cpath d='M30 80H170Q178 80 178 72V54A78 34 0 0 0 22 54V72Q22 80 30 80Z' filter='url(%23f)'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cfilter id='f' x='-50%25' y='-50%25' width='200%25' height='200%25'%3E%3CfeGaussianBlur stdDeviation='9'/%3E%3C/filter%3E%3Cpath d='M30 80H170Q178 80 178 72V54A78 34 0 0 0 22 54V72Q22 80 30 80Z' filter='url(%23f)'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
 }
 
 /* Push the Experience section further down the page, below the texture. */
@@ -9578,8 +9579,8 @@ body[data-page="home"] .home-about-intro + .work-column--about {
   width: calc(128.2% - var(--tx-pad) * 2.564);
   height: 100%;
   pointer-events: none;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cfilter id='f' x='-50%25' y='-50%25' width='200%25' height='200%25'%3E%3CfeGaussianBlur stdDeviation='9'/%3E%3C/filter%3E%3Crect x='22' y='20' width='156' height='60' rx='18' filter='url(%23f)'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cfilter id='f' x='-50%25' y='-50%25' width='200%25' height='200%25'%3E%3CfeGaussianBlur stdDeviation='9'/%3E%3C/filter%3E%3Crect x='22' y='20' width='156' height='60' rx='18' filter='url(%23f)'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cfilter id='f' x='-50%25' y='-50%25' width='200%25' height='200%25'%3E%3CfeGaussianBlur stdDeviation='9'/%3E%3C/filter%3E%3Cpath d='M30 80H170Q178 80 178 72V54A78 34 0 0 0 22 54V72Q22 80 30 80Z' filter='url(%23f)'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cfilter id='f' x='-50%25' y='-50%25' width='200%25' height='200%25'%3E%3CfeGaussianBlur stdDeviation='9'/%3E%3C/filter%3E%3Cpath d='M30 80H170Q178 80 178 72V54A78 34 0 0 0 22 54V72Q22 80 30 80Z' filter='url(%23f)'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
 }
 
 
@@ -9781,8 +9782,10 @@ body[data-page="home"] .work-column--interactive .work-list .work-row-main:has(.
   grid-column: 2 / -1;
 }
 
+/* The icons take the season's colour: summer blue, autumn orange, spring
+   green, and the light ink in winter. */
 body[data-page="home"] .work-column--interactive .work-list .work-icon {
-  color: var(--text);
+  color: var(--ink-blue);
   /* Top of the tile on the top of the title's text, as in Experience,
      rather than centred on the title's line. */
   align-self: start;
@@ -10937,18 +10940,19 @@ html body[data-page="home"] .work-column--snake .snake-status {
 }
 
 /* The hero texture's lower edge feathers out more gradually: a long fade
-   from below the middle, laid over the soft rounded frame, so the bottom
-   thins into the page rather than ending in a band. (The footer's texture
+   from below the middle, laid over the frame (an arched top over small
+   rounded bottom corners), so the bottom thins into the page rather than
+   ending in a band. (The footer's texture
    has its own mask and isn't touched.) The seasonal details layer takes the
    same mask so it fades with it. */
 .home-texture:not(.home-texture--footer) .home-texture-canvas,
 .home-texture:not(.home-texture--footer) .home-texture-details {
   -webkit-mask:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cfilter id='f' x='-50%25' y='-50%25' width='200%25' height='200%25'%3E%3CfeGaussianBlur stdDeviation='6'/%3E%3C/filter%3E%3Crect x='22' y='20' width='156' height='60' rx='7' filter='url(%23f)'/%3E%3C/svg%3E") center / 100% 100% no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cfilter id='f' x='-50%25' y='-50%25' width='200%25' height='200%25'%3E%3CfeGaussianBlur stdDeviation='6'/%3E%3C/filter%3E%3Cpath d='M30 80H170Q178 80 178 72V54A78 34 0 0 0 22 54V72Q22 80 30 80Z' filter='url(%23f)'/%3E%3C/svg%3E") center / 100% 100% no-repeat,
     linear-gradient(to bottom, #000 0%, #000 60%, rgba(0, 0, 0, 0.75) 72%, rgba(0, 0, 0, 0.35) 82%, transparent 94%);
   -webkit-mask-composite: source-in;
   mask:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cfilter id='f' x='-50%25' y='-50%25' width='200%25' height='200%25'%3E%3CfeGaussianBlur stdDeviation='6'/%3E%3C/filter%3E%3Crect x='22' y='20' width='156' height='60' rx='7' filter='url(%23f)'/%3E%3C/svg%3E") center / 100% 100% no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cfilter id='f' x='-50%25' y='-50%25' width='200%25' height='200%25'%3E%3CfeGaussianBlur stdDeviation='6'/%3E%3C/filter%3E%3Cpath d='M30 80H170Q178 80 178 72V54A78 34 0 0 0 22 54V72Q22 80 30 80Z' filter='url(%23f)'/%3E%3C/svg%3E") center / 100% 100% no-repeat,
     linear-gradient(to bottom, #000 0%, #000 60%, rgba(0, 0, 0, 0.75) 72%, rgba(0, 0, 0, 0.35) 82%, transparent 94%);
   mask-composite: intersect;
 }
@@ -17153,3 +17157,20 @@ body[data-page="project"] .pc-talk .site-footer-line {
 .pc-talk-sk--line { width: 86%; height: 3px; }
 .pc-talk-sk--short { width: 64%; }
 .pc-talk-sk--pic { flex: 1; margin-top: 4px; border-radius: 4px 4px 0 0; background: color-mix(in srgb, var(--text) 6%, transparent); }
+
+/* ── Selected work icons, by season ────────────────────────────────────── */
+html[data-theme="spring"] body[data-page="home"] .work-column--interactive .work-list .work-icon { color: var(--ink-green); }
+html[data-theme="autumn"] body[data-page="home"] .work-column--interactive .work-list .work-icon { color: var(--ink-orange); }
+html[data-theme="dark"] body[data-page="home"] .work-column--interactive .work-list .work-icon { color: var(--text-light); }
+
+/* Project pages: the "Email copied" toast rises clear of the docked
+   next-project pill (48px up, ~66px tall) instead of landing over it. */
+body[data-page="project"] .site-toast {
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 132px);
+}
+
+/* The sign-off lines (home footer and project pages) set at the About
+   headline's line height. */
+html body .site-footer-line {
+  line-height: 1.12;
+}
