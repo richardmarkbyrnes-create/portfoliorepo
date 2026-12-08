@@ -17188,3 +17188,15 @@ body[data-page="home"] .footer-orbit {
   z-index: 0;
   isolation: isolate;
 }
+
+/* A second role at the same company follows straight on: no rule between
+   and no second mark, just the space where one would sit, so the titles
+   stay aligned. */
+.contrib-row--same { padding-top: 4px; }
+html body .contrib-logo.contrib-logo--blank,
+html[data-theme="dark"] body .contrib-logo.contrib-logo--blank {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  visibility: hidden;
+}
