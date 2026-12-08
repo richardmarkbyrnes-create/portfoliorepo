@@ -17034,11 +17034,13 @@ body[data-page="project"] .pc-talk .site-footer-inner {
   max-width: none;
   padding: 56px 32px 52px;
   border-radius: 24px;
-  background: color-mix(in srgb, var(--text) 2.5%, transparent);
+  /* The grey fades out towards the foot, so the card melts into the page
+     rather than ending on an edge. */
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--text) 2.5%, transparent), transparent);
 }
 
 html[data-theme="dark"] body[data-page="project"] .pc-talk .site-footer-inner {
-  background: color-mix(in srgb, #ffffff 3%, transparent);
+  background: linear-gradient(to bottom, color-mix(in srgb, #ffffff 3%, transparent), transparent);
 }
 
 /* The buttons sit on the card's grey, so they go white to lift off it. */
@@ -17072,9 +17074,9 @@ body[data-page="project"] .pc-talk .site-footer-line {
    hover. */
 .pc-talk-deck {
   position: relative;
-  width: 220px;
-  height: 96px;
-  margin: 0 auto 60px;
+  width: 190px;
+  height: 82px;
+  margin: 0 auto 56px;
 }
 
 .pc-talk-slide {
@@ -17082,10 +17084,10 @@ body[data-page="project"] .pc-talk .site-footer-line {
   bottom: 0;
   left: 50%;
   display: block;
-  width: 128px;
-  height: 84px;
+  width: 108px;
+  height: 72px;
   overflow: hidden;
-  border-radius: 9px;
+  border-radius: 8px;
   background: var(--surface, #fff);
   box-shadow:
     0 0 0 1px rgba(0, 0, 0, 0.06),
@@ -17110,13 +17112,13 @@ body[data-page="project"] .pc-talk .site-footer-line {
 
 .pc-talk-slide img:not([src]) { display: none; }
 
-.pc-talk-slide--a { --dx: -46px; --dy: 6px; --tilt: -9deg; z-index: 1; }
+.pc-talk-slide--a { --dx: -40px; --dy: 5px; --tilt: -9deg; z-index: 1; }
 .pc-talk-slide--b { --dx: 0px; --dy: 0px; --tilt: 0deg; z-index: 3; }
-.pc-talk-slide--c { --dx: 46px; --dy: 6px; --tilt: 9deg; z-index: 2; }
+.pc-talk-slide--c { --dx: 40px; --dy: 5px; --tilt: 9deg; z-index: 2; }
 
-.pc-talk:hover .pc-talk-slide--a { --dx: -60px; --dy: 8px; --tilt: -13deg; }
+.pc-talk:hover .pc-talk-slide--a { --dx: -52px; --dy: 7px; --tilt: -13deg; }
 .pc-talk:hover .pc-talk-slide--b { --dy: -6px; }
-.pc-talk:hover .pc-talk-slide--c { --dx: 60px; --dy: 8px; --tilt: 13deg; }
+.pc-talk:hover .pc-talk-slide--c { --dx: 52px; --dy: 7px; --tilt: 13deg; }
 
 [data-theme="dark"] .pc-talk-slide {
   background: #26272a;
@@ -17135,7 +17137,7 @@ body[data-page="project"] .pc-talk .site-footer-line {
    lines of body and a picture block in faint ink, like a slide still being
    laid out, so the real shot in the middle reads as one of a deck. */
 .pc-talk-slide--sketch {
-  padding: 12px 12px 0;
+  padding: 10px 10px 0;
   display: flex;
   flex-direction: column;
   gap: 6px;
