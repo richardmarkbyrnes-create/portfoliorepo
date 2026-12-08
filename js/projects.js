@@ -98,7 +98,7 @@ window.PROJECTS = {
     year: '2025',
     headline: 'Conversational Customer\nInsights Retrieval',
     team: 'Miro · Insights',
-    intro: 'An AI chat companion that turns a repository of customer feedback into instant, cited answers.',
+    intro: 'An AI chat companion that turns customer feedback into instant, cited answers.',
     teamMembers: [
       { name: 'Richard Byrnes', photo: 'images/team-richard.webp', role: 'Designer' },
       { name: 'Kosta Bolgov', photo: 'images/team-kosta.webp', role: 'Product' },
