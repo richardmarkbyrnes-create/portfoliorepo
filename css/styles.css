@@ -17398,7 +17398,7 @@ html body .nav-primary .nav-details-btn {
   html[data-theme="dark"] body .nav-primary .nav-icon-btn.nav-label-btn:hover,
   html[data-theme="dark"] body[data-page="project"] .nav-primary .nav-icon-btn.nav-label-btn:hover,
   html body .nav-primary .nav-details-btn:hover {
-    background: color-mix(in srgb, var(--text) 5%, transparent);
+    background: color-mix(in srgb, var(--text) 9%, transparent);
   }
 }
 
@@ -17406,10 +17406,10 @@ html body .nav-primary .nav-icon-btn.nav-label-btn[aria-expanded="true"],
 html body[data-page="project"] .nav-primary .nav-icon-btn.nav-label-btn[aria-expanded="true"],
 html[data-theme="dark"] body .nav-primary .nav-icon-btn.nav-label-btn[aria-expanded="true"],
 html body .nav-primary .nav-details-btn[aria-expanded="true"] {
-  background: color-mix(in srgb, var(--text) 6%, transparent);
-  opacity: 1;
-  scale: 1;
+  background: color-mix(in srgb, var(--text) 11%, transparent);
 }
+/* (The hover settle still applies while the menu is open, until the
+   pointer leaves; the open state only holds the wash.) */
 
 /* The footer's LinkedIn and Copy-my-email (home and project pages) take
    the same slight wash on hover, with a tighter corner. */
@@ -17422,7 +17422,7 @@ html[data-theme="dark"] body .site-footer-btn {
 @media (hover: hover) {
   html body .site-footer-btn:hover,
   html[data-theme="dark"] body .site-footer-btn:hover {
-    background: color-mix(in srgb, var(--text) 5%, transparent);
+    background: color-mix(in srgb, var(--text) 9%, transparent);
   }
 }
 
@@ -17430,4 +17430,18 @@ html[data-theme="dark"] body .site-footer-btn {
 html body .nav-primary .nav-icon-btn.nav-label-btn,
 html body .nav-primary .nav-details-btn {
   border-radius: 10px;
+}
+
+/* With a mouse the menus open on hover of their wrapper, so the wash has
+   to key off that too: the toggle stays tinted the whole time the pointer
+   is anywhere over the button or its open menu, and lets go when it leaves. */
+@media (hover: hover) {
+  html body .nav-primary .nav-theme:hover .nav-icon-btn.nav-label-btn,
+  html body .nav-primary .nav-contact:hover .nav-icon-btn.nav-label-btn,
+  html body[data-page="project"] .nav-primary .nav-theme:hover .nav-icon-btn.nav-label-btn,
+  html body[data-page="project"] .nav-primary .nav-contact:hover .nav-icon-btn.nav-label-btn,
+  html[data-theme="dark"] body .nav-primary .nav-theme:hover .nav-icon-btn.nav-label-btn,
+  html[data-theme="dark"] body .nav-primary .nav-contact:hover .nav-icon-btn.nav-label-btn {
+    background: color-mix(in srgb, var(--text) 11%, transparent);
+  }
 }
