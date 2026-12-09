@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" href="/fonts/BespokeSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Adamina&family=Caveat:wght@400&family=Inter:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=1960">
+  <link rel="stylesheet" href="css/styles.css?v=1979">
 </head>
 <body data-page="home">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -130,6 +130,15 @@
               <div class="about-line-art-hit about-line-art-hit--setter"><div class="about-line-art-dog about-line-art-dog--setter"></div></div>
               <div class="about-line-art-hit about-line-art-hit--portrait"><div class="about-line-art-image animate-in"></div></div>
               <div class="about-line-art-hit about-line-art-hit--berner"><div class="about-line-art-dog about-line-art-dog--berner"></div></div>
+              <!-- A scribbled "Hover" with a hand-drawn arrow, shown briefly as
+                   the illustration arrives, then blurring away. -->
+              <div class="about-hover-hint" aria-hidden="true">
+                <span class="about-hover-hint-word">Hover</span>
+                <svg class="about-hover-hint-arrow" viewBox="0 0 90 70" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M84 6c-3 9-9 17-18 24-10 8-23 12-36 14-7 1-14 1-21 0"/>
+                  <path d="M17 36c-3 2-6 5-8 8 4 0 8 1 11 3"/>
+                </svg>
+              </div>
             </div>
           </div>
 
@@ -263,8 +272,9 @@
   <script src="js/projects.js?v=95"></script>
   <script src="js/project-nav.js?v=148"></script>
   <script src="js/main.js?v=254"></script>
-  <script src="js/texture-block.js?v=85"></script>
-  <script src="js/footer-orbit.js?v=31"></script>
+  <script src="js/texture-block.js?v=86"></script>
+  <script src="js/footer-orbit.js?v=33"></script>
+  <script src="js/magnet-cursor.js?v=4"></script>
   <!-- Progressive blur: eight masked backdrop-filter layers along the bottom edge. -->
   <div class="progressive-blur top-blur-stack" aria-hidden="true">
     <div class="layer blur-1"></div>
