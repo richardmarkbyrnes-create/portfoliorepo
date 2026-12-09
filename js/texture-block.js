@@ -43,6 +43,10 @@
     // The sun's colour, set per season (a white moon in winter).
     uniform vec3 sunCol;
     uniform float moon;
+    // Where the pointer is holding the sun (0-1, y up) and how far it has
+    // taken over from the sun's own resting place.
+    uniform vec2 sunPtr;
+    uniform float sunMix;
 
     float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
     float noise(vec2 p) {
@@ -156,20 +160,55 @@
       // ground line as it is at the centre column, so the hill can rise
       // over it and sink away from it as the land moves; it drifts a touch
       // on its own and bobs very slowly. Its glow warms the sky around it.
+      // The sun's resting place: over the middle, just clear of the hill.
       float n1c0 = fbm(vec2(0.5 * aspect * 0.55 + s, s * 0.6)) - 0.44;
       float n2c0 = fbm(vec2(0.5 * aspect * 1.1 - s * 1.3, 7.0 + s * 0.4)) - 0.44;
       float bendc = sin(0.5 * (2.2 + sin(t * 0.05) * 1.2) + t * 0.08 + 1.5) * (0.2 + 0.16 * sin(t * 0.07 + 0.7));
       float swingc = n1c0 * 0.9 + n2c0 * 0.12 + bendc;
       swingc = swingc / (1.0 + abs(swingc) / 0.16);
       float groundc = 0.42 + swingc - (1.0 - rise) * 0.35;
-      vec2 sunAt = vec2(0.5 + sin(t * 0.02) * 0.04, groundc + 0.02 + sin(t * 0.05) * 0.01);
+      vec2 home = vec2(0.5 + sin(t * 0.02) * 0.04, groundc + 0.02 + sin(t * 0.05) * 0.01);
+      // Hovering carries it off after the pointer.
+      vec2 sunAt = mix(home, sunPtr, sunMix);
       float sunR = 0.085;
+      // The hill's height under the sun, so we know how much of it shows.
+      float n1s = fbm(vec2(sunAt.x * aspect * 0.55 + s, s * 0.6)) - 0.44;
+      float n2s = fbm(vec2(sunAt.x * aspect * 1.1 - s * 1.3, 7.0 + s * 0.4)) - 0.44;
+      float tilts = (sunAt.x - 0.5) * sin(ang) * 0.9;
+      float bends = sin(sunAt.x * (2.2 + sin(t * 0.05) * 1.2) + t * 0.08 + 1.5) * (0.2 + 0.16 * sin(t * 0.07 + 0.7));
+      float swings = n1s * 0.9 + n2s * 0.12 + tilts + bends;
+      swings = swings / (1.0 + abs(swings) / 0.16);
+      float groundS = 0.42 + swings - (1.0 - rise) * 0.35;
+      // 1 with the whole disc above the hill, 0 once it has sunk behind it.
+      float exposure = smoothstep(-sunR, sunR, sunAt.y - groundS);
+      // How low it sits: light reddens and spreads along the ground as it
+      // nears the horizon, and fades as it sets.
+      float low = 1.0 - smoothstep(0.0, 0.25, sunAt.y - groundS);
       vec2 ds = (uv - sunAt) * vec2(aspect, 1.0);
       float dsun = length(ds);
-      // Only in the sky (above the ground at this column).
       float sky = step(0.0, h0);
-      float glow = exp(-dsun * dsun * 9.0) * mix(0.55, 0.22, moon) * sky;
+      // Sky glow: a halo round the disc, bigger and warmer when low.
+      float glow = exp(-dsun * dsun * mix(9.0, 5.0, low)) * mix(0.55, 0.22, moon) * (0.35 + 0.65 * exposure) * sky;
       col = mix(col, sunCol, glow);
+      // Ground light. Light skims the top of the grass: a warm lift along
+      // the ground line under and around the sun, strongest at the rim and
+      // dying away down the slope, and a soft reflected sheen spreading
+      // down from the point below the sun. Both go as the sun sets.
+      // The higher the sun, the wider its light falls on the ground: low,
+      // a tight warm bar under it; high, a broad even pool across the hill.
+      float high = smoothstep(0.0, 0.4, sunAt.y - groundS);
+      float spreadX = mix(14.0, 2.5, high);
+      float spreadY = mix(40.0, 10.0, high);
+      float dxg = ds.x;
+      float belowSun = max(0.0, -h0);
+      float rimLight = exp(-dxg * dxg * spreadX) * exp(-belowSun * spreadY) * (1.0 - sky);
+      float sheen = exp(-dxg * dxg * mix(6.0, 1.6, high)) * exp(-belowSun * mix(9.0, 4.0, high)) * (1.0 - sky) * mix(0.45, 0.6, high);
+      float groundLit = (rimLight * 0.7 + sheen) * exposure * mix(1.0, 0.4, moon) * (0.6 + 0.4 * low);
+      col = mix(col, sunCol, groundLit);
+      // And a faint warmth to the ground facing the sun generally, so the
+      // far slope reads lit from that side.
+      float facing = clamp(1.0 - abs(dxg) * 1.6, 0.0, 1.0) * (1.0 - sky) * exposure * 0.08;
+      col = mix(col, sunCol, facing);
       // The disc fades out over its rim rather than ending on an edge:
       // solid to about two thirds of its radius, then softening to nothing
       // a little past it. A full moon in winter, the same shape.
@@ -236,6 +275,8 @@
   const uDir = u('dir');
   const uSunCol = u('sunCol');
   const uMoon = u('moon');
+  const uSunPtr = u('sunPtr');
+  const uSunMix = u('sunMix');
   // The sun's colour per season (the moon in winter), light and dark.
   const SUNS = {
     spring: { light: '#f2d56b', dark: '#e9e3b8' },
@@ -414,14 +455,19 @@
   // Pointer over the block, in its own 0-1 space (y up, like the shader).
   // The position trails the real cursor and the pull fades in and out, so
   // the field leans after you rather than snapping.
-  const pointer = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5, pull: 0, target: 0 };
+  const pointer = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5, pull: 0, target: 0, sunMix: 0, sunTarget: 0 };
   function easePointer(dt) {
     const k = Math.min(1, dt * 5);
     pointer.x += (pointer.tx - pointer.x) * k;
     pointer.y += (pointer.ty - pointer.y) * k;
     pointer.pull += (pointer.target - pointer.pull) * Math.min(1, dt * 3);
+    // The sun eases after the pointer and drifts home when it leaves.
+    pointer.sunMix += (pointer.sunTarget - pointer.sunMix) * Math.min(1, dt * 2.5);
     gl.uniform2f(uMouse, pointer.x, pointer.y);
     gl.uniform1f(uPull, pointer.pull);
+    // Kept within the pill, and never dragged under the frame's foot.
+    gl.uniform2f(uSunPtr, Math.max(0.14, Math.min(0.86, pointer.x)), Math.max(0.22, Math.min(0.78, pointer.y)));
+    gl.uniform1f(uSunMix, pointer.sunMix);
   }
   // The field leans away from the pointer only where the "Play?" pill shows
   // (the band the Snake game sits in), and stops once a game is running, so
@@ -433,14 +479,20 @@
       pointer.ty = 1 - (event.clientY - r.top) / r.height;
       const onBand = !!event.target.closest?.('.texture-snake');
       pointer.target = onBand && !wrap.classList.contains('is-playing') ? 1 : 0;
+      // Over the visible pill (11%-89% across, 20%-80% down), the sun
+      // follows the pointer.
+      const inPill = pointer.tx > 0.11 && pointer.tx < 0.89 && pointer.ty > 0.2 && pointer.ty < 0.8;
+      pointer.sunTarget = inPill ? 1 : 0;
     });
     wrap.addEventListener('click', () => {
       if (wrap.classList.contains('is-playing')) pointer.target = 0;
     });
-    wrap.addEventListener('pointerleave', () => { pointer.target = 0; });
+    wrap.addEventListener('pointerleave', () => { pointer.target = 0; pointer.sunTarget = 0; });
   }
   gl.uniform2f(uMouse, 0.5, 0.5);
   gl.uniform1f(uPull, 0);
+  gl.uniform2f(uSunPtr, 0.5, 0.5);
+  gl.uniform1f(uSunMix, 0);
 
   let lastNow = 0;
   // The entrance runs once, from the first time this texture plays (so the

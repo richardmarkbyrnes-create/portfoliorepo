@@ -1557,6 +1557,7 @@ setInterval(updateClock, 1000);
 // pill; a click opens Snake over the texture's visible band, outlined shapes
 // and no grid, focused and running. Escape closes it again.
 function initTextureSnake() {
+  return; // Snake retired; the hero is the archipelago now.
   const texture = document.querySelector('.home-texture:not(.home-texture--footer)');
   const canvas = texture?.querySelector('.home-texture-canvas');
   const section = document.getElementById('snake-section');
@@ -1643,7 +1644,7 @@ function initTextureSnake() {
   section.addEventListener('keydown', (e) => { if (e.key === 'Escape') stop(); });
 }
 
-initTextureSnake();
+// (Snake retired: initTextureSnake is kept but no longer called.)
 
 // Rows for work that isn't out yet: over them the pointer becomes a small
 // "Coming soon" pill (the same pill as the texture's "Play?").

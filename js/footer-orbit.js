@@ -1,6 +1,7 @@
-// Footer illustration: the hero's landscape in miniature. Grass along the
-// bottom, the season's sun just risen behind the horizon (a moon in winter),
-// its glow fading up into the sky. Drawn the way the landscape under the
+// Footer illustration: the season's sun low over still water (a moon in
+// winter), its glow fading up into the sky and its light laid down the
+// water as a shimmering path. The sun follows the pointer, and sets when
+// drawn down to the water line. Drawn the way the landscape under the
 // hero is: one canvas pixel per two CSS pixels, the colours stepped into a
 // few levels with a 4x4 Bayer dither, so the gradients break into the same
 // retro cross-hatch and the whole thing dissolves into the page at its edge.
@@ -18,12 +19,12 @@
   // ground, the bright rim along the horizon, then the sky from the horizon
   // up. `sun` is the disc; `glow` the sky right around it.
   const SEASONS = {
-    spring: { sun: '#f2d56b', glow: '#f8f0bf', ground: '#97bd8f', rim: '#c8e2b0', sky: ['#f3efc4', '#f4f7ef', '#d3e3f4', '#e9f0f8'] },
-    normal: { sun: '#f6c445', glow: '#fde3a0', ground: '#bddcb7', rim: '#dbefc6', sky: ['#fbdb92', '#f6b5a0', '#fbc79a', '#fcefe4'] },
-    autumn: { sun: '#e49a3c', glow: '#f8dca0', ground: '#d6a07e', rim: '#efc09a', sky: ['#f6d999', '#f4dfae', '#f8e8c8', '#fcf4e4'] },
+    spring: { sun: '#f2d56b', glow: '#f8f0bf', ground: '#8fb3cf', rim: '#cfe3f0', sky: ['#f3efc4', '#f4f7ef', '#d3e3f4', '#e9f0f8'] },
+    normal: { sun: '#f6c445', glow: '#fde3a0', ground: '#9fc4dc', rim: '#dcedf5', sky: ['#fbdb92', '#f6b5a0', '#fbc79a', '#fcefe4'] },
+    autumn: { sun: '#e49a3c', glow: '#f8dca0', ground: '#a5b9cc', rim: '#dde6ee', sky: ['#f6d999', '#f4dfae', '#f8e8c8', '#fcf4e4'] },
     // Winter: a darker sky than the page's own grey, so the lighter grass
     // reads as a hill against it rather than melting in.
-    dark: { sun: '#e9e9ec', moon: true, glow: '#4c4c53', ground: '#4b4b51', rim: '#8a8a92', sky: ['#2b2b2f', '#232326', '#1c1c1f', '#161618'] },
+    dark: { sun: '#e9e9ec', moon: true, glow: '#4c4c53', ground: '#3e4654', rim: '#8793a6', sky: ['#2b2b2f', '#232326', '#1c1c1f', '#161618'] },
   };
   const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
   const themeId = () => document.documentElement.getAttribute('data-theme') || 'normal';
@@ -93,6 +94,10 @@
   let groundAt = [];
   let grain = [];
   let tuftPhase = [];
+  let rowPhase = [];
+  // The sun, in cell coordinates: where it is, where it's heading, and how
+  // far the pointer has taken it from its resting place.
+  const sunPos = { x: 0, y: 0, tx: 0, ty: 0, hold: 0, target: 0 };
   // Ground heights for this frame: the hill with the grass swaying on top.
   let groundNow = [];
 
@@ -116,12 +121,11 @@
     stars = Array.from({ length: 26 }, () => ({ x: Math.floor(rand() * cw), y: Math.floor(rand() * ch * 0.6), p: rand() * 6.28 }));
     // The horizon: a gentle hill, highest a little left of the sun, with a
     // ragged pixel edge like a line of grass.
+    // The water line: flat, a little under two thirds of the way down.
     groundAt = [];
-    for (let x = 0; x < cw; x += 1) {
-      const u = x / cw;
-      const hill = Math.sin((u - 0.08) * Math.PI) * 0.07 + Math.sin(u * 7.3) * 0.012;
-      groundAt.push(Math.round(ch * (0.8 - hill)));
-    }
+    for (let x = 0; x < cw; x += 1) groundAt.push(Math.round(ch * 0.64));
+    // Per-row ripple phases, so the streaks don't line up row to row.
+    rowPhase = Array.from({ length: ch }, () => rand() * 6.28);
     tuftPhase = Array.from({ length: cw }, () => rand() * 6.28);
     grain = Array.from({ length: cw * ch }, () => rand());
     // The sweep's front wobbles: a smooth per-column offset.
@@ -176,30 +180,39 @@
     const pal = wipeAt(Math.floor(cw / 2), ch / 2) > 0.5 ? palB : palA;
     // The page colour, so the top of the sky can melt into it.
     const bg = hex((getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#ffffff').slice(0, 7));
-    const sx = Math.floor(cw / 2);
-    // The sun sits on the horizon under the middle of the frame, a little
-    // over half its disc showing above the hill.
-    // The grass sways: each blade's tip flickers up a pixel on its own beat,
-    // and a slow swell runs along the hill.
-    // Parallax: as the footer scrolls up into view the hill drifts down a
+    // Parallax: as the footer scrolls up into view the water drifts down a
     // little and the sun climbs, so the scene moves at its own pace against
     // the page. -0.5 with the block just below the viewport, 0 at the page's
     // foot, eased so it never jumps.
     const par = reduce ? 0 : parallax();
     const hillShift = Math.round(par * ch * 0.22);
     groundNow = groundAt.map((g, x) => {
-      const swell = Math.sin(t * 0.35 + (x / cw) * 5.5) * 0.9;
-      const blade = Math.sin(t * 1.6 + tuftPhase[x]) > 0.55 ? -1 : 0;
-      // The season's front heaves the hill up as it passes.
-      const heave = waveAt(x) * ch * 0.14;
-      return Math.round(g + swell - heave) + blade - hillShift;
+      // The season's front lifts the water as it passes; otherwise flat.
+      const heave = waveAt(x) * ch * 0.1;
+      return Math.round(g - heave) - hillShift;
     });
-    const horizon = groundAt[sx] - hillShift;
+    const horizon = groundAt[Math.floor(cw / 2)] - hillShift;
     const R = Math.max(5, Math.round(ch * 0.12));
-    // The sun bobs very slowly on the horizon, and rises with the scroll.
-    const sy = horizon - Math.round(R * 0.15 - Math.sin(t * 0.25) * 1.5) - Math.round(par * R * 3.2);
+    // The sun's resting place: over the middle, a little over half its
+    // disc above the water, bobbing very slowly, rising with the scroll.
+    const homeX = cw / 2;
+    const homeY = horizon - (R * 0.15 - Math.sin(t * 0.25) * 1.5) - par * R * 3.2;
+    // Hovering carries it after the pointer; it eases back when the
+    // pointer leaves.
+    sunPos.hold += (sunPos.target - sunPos.hold) * 0.06;
+    const aimX = homeX + (sunPos.tx - homeX) * sunPos.hold;
+    const aimY = homeY + (sunPos.ty - homeY) * sunPos.hold;
+    sunPos.x += (aimX - sunPos.x) * 0.12;
+    sunPos.y += (aimY - sunPos.y) * 0.12;
+    const sx = Math.round(sunPos.x);
+    const sy = Math.round(sunPos.y);
+    // How much of the disc is above the water (1 all, 0 set), and how low
+    // it sits: light reddens, spreads and then dies as it sets.
+    const exposure = Math.min(1, Math.max(0, (horizon - sy + R) / (2 * R)));
+    const low = 1 - Math.min(1, Math.max(0, (horizon - sy) / (R * 3)));
+    const high = Math.min(1, Math.max(0, (horizon - sy - R) / (ch * 0.45)));
     const breathe = 1 + 0.03 * Math.sin(t * 0.45);
-    const glowR = ch * 0.75 * breathe;
+    const glowR = ch * (0.6 + 0.3 * low) * breathe * (0.5 + 0.5 * exposure);
     const cx = cw / 2;
     const cy = ch / 2;
     // The dome's half-width: the text column's (600px), or the canvas's on
@@ -218,12 +231,43 @@
         const shade = (P) => {
           let c;
           if (y >= ground) {
-            // Grass: a bright rim along the top edge, deepening further
-            // down, with a speckle so it isn't a flat fill.
-            const depth = (y - ground) / Math.max(1, ch - ground);
-            const rimK = Math.max(0, 1 - (y - ground) / 3);
-            c = mix3(P.ground, P.rim, rimK * 0.7);
-            c = c.map((v) => v * (1 - 0.12 * depth) * (0.975 + 0.05 * g));
+            // Water. Rows of short bright streaks on a darker body, the
+            // streaks packed tight at the horizon and opening out towards
+            // the foreground (perspective), drifting slowly sideways. The
+            // sun lays a shimmering path straight down from where it sits:
+            // the streaks under it go warm and bright, flickering, in a
+            // column that widens with depth; a smeared image of the disc
+            // sits just under the horizon. All of it fades as the sun sets.
+            const dRow = y - ground;
+            const depth = dRow / Math.max(1, ch - ground);
+            // Streak frequency and the share of each row that's lit.
+            const freq = 0.55 - depth * 0.3;
+            const ph = rowPhase[y] || 0;
+            const drift = t * (0.25 + depth * 0.5) * (dRow % 2 ? 1 : -1);
+            const wave = Math.sin(x * freq + ph + drift) + 0.6 * Math.sin(x * freq * 2.7 - ph * 1.3 + drift * 1.4);
+            const lit = wave > 0.55 - depth * 0.35 ? 1 : 0;
+            // Row darkness: a shadowed band just under the horizon, then
+            // the body deepening a touch towards the bottom.
+            c = P.ground.map((v) => v * (0.92 + 0.08 * Math.min(1, dRow / 4)) * (1 - 0.1 * depth) * (0.985 + 0.03 * g));
+            if (lit) c = mix3(c, P.rim, 0.55 + 0.2 * (1 - depth));
+            // The sun's path.
+            const dxs = x - sunPos.x;
+            // Skinny at the horizon, fanning out towards the foreground.
+            const colW = (R * 0.18 + depth * depth * ch * 0.6 + depth * R * 0.6) * (0.7 + 0.5 * high);
+            const inCol = Math.abs(dxs) < colW;
+            if (inCol && exposure > 0) {
+              const across = 1 - Math.abs(dxs) / colW;
+              const flick = 0.5 + 0.5 * Math.sin(x * 1.7 + y * 2.3 + t * 3.1 + ph);
+              const pathK = Math.pow(across, 1.5) * exposure * (lit ? 1 : 0.45) * (0.6 + 0.4 * flick);
+              // Warmer and stronger when low; a broad soft pool when high.
+              c = mix3(c, mix3(P.sun, P.glow, 0.25 + 0.4 * (1 - low)), pathK * (0.9 + 0.1 * low));
+              // The disc's smeared reflection just under the water line.
+              const refl = Math.max(0, 1 - dRow / (R * 1.4)) * Math.max(0, 1 - Math.abs(dxs) / (R * 1.1));
+              if (refl > 0) c = mix3(c, P.sun, refl * refl * exposure * 0.8 * (0.6 + 0.4 * flick));
+            }
+            // General warmth on the water facing the sun, widest when high.
+            const face = Math.max(0, 1 - Math.abs(dxs) / (cw * (0.12 + 0.3 * high))) * exposure * (0.06 + 0.06 * high);
+            c = mix3(c, P.glow, face);
           } else {
             const dx = x - sx;
             const dy = y - sy;
@@ -248,7 +292,7 @@
               // The sun's glow, a halo that fades with distance.
               const dist = Math.hypot(dx, dy) / glowR;
               const halo = Math.max(0, 1 - dist);
-              c = mix3(c, P.glow, halo * halo * 0.7);
+              c = mix3(c, P.glow, halo * halo * 0.7 * (0.3 + 0.7 * exposure));
             }
           }
           return c;
@@ -373,9 +417,23 @@
     seasonId = next;
   }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
+  // The sun follows the pointer over the block (fine pointers only).
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce) {
+    wrap.addEventListener('pointermove', (e) => {
+      const r = wrap.getBoundingClientRect();
+      sunPos.tx = ((e.clientX - r.left) / Math.max(1, r.width)) * cw;
+      // Held between the top of the frame and a little under the water
+      // line, so it can set but not sink out of sight.
+      sunPos.ty = Math.min(groundAt[0] + ch * 0.1, Math.max(ch * 0.08, ((e.clientY - r.top) / Math.max(1, r.height)) * ch));
+      sunPos.target = 1;
+    });
+    wrap.addEventListener('pointerleave', () => { sunPos.target = 0; });
+  }
+
   window.addEventListener('resize', () => { resize(); if (!running) still(); });
 
   resize();
+  sunPos.x = cw / 2; sunPos.y = groundAt[0] - 1; sunPos.tx = sunPos.x; sunPos.ty = sunPos.y;
   still();
   wrap.classList.add('is-ready');
 
