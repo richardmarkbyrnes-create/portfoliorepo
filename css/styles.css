@@ -17630,3 +17630,19 @@ html body .site-footer-btn + .site-footer-btn::before {
 .home-about-intro.is-in-view .about-line-art-hit:hover > .about-line-art-dog {
   opacity: 0.85;
 }
+
+/* The season label while it's being retyped (main.js retypeLabel): a thin
+   blinking caret after the text, and the button holds its width so the
+   toolbar doesn't jitter as the letters come and go. */
+.nav-btn-label { min-width: 3.2em; text-align: left; }
+.nav-btn-label.is-typing::after {
+  content: "";
+  display: inline-block;
+  width: 1px;
+  height: 0.95em;
+  margin-left: 1px;
+  vertical-align: -0.12em;
+  background: currentColor;
+  animation: labelCaret 0.7s steps(1) infinite;
+}
+@keyframes labelCaret { 50% { opacity: 0; } }
