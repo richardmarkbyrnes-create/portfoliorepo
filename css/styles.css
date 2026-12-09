@@ -17382,3 +17382,52 @@ html body[data-page="project"] .top-blur {
   z-index: 2;
   text-shadow: 0 0 0.4px rgba(0, 0, 0, 0.35);
 }
+
+/* The toolbar buttons (Season, Contact, the project pages' details) take a
+   very slight grey wash on hover and while their menu is open, under the
+   settle they already have. */
+html body .nav-primary .nav-icon-btn.nav-label-btn,
+html body .nav-primary .nav-details-btn {
+  border-radius: 999px;
+  transition: background 0.18s ease, opacity 0.2s ease, scale 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  html body .nav-primary .nav-icon-btn.nav-label-btn:hover,
+  html body[data-page="project"] .nav-primary .nav-icon-btn.nav-label-btn:hover,
+  html[data-theme="dark"] body .nav-primary .nav-icon-btn.nav-label-btn:hover,
+  html[data-theme="dark"] body[data-page="project"] .nav-primary .nav-icon-btn.nav-label-btn:hover,
+  html body .nav-primary .nav-details-btn:hover {
+    background: color-mix(in srgb, var(--text) 5%, transparent);
+  }
+}
+
+html body .nav-primary .nav-icon-btn.nav-label-btn[aria-expanded="true"],
+html body[data-page="project"] .nav-primary .nav-icon-btn.nav-label-btn[aria-expanded="true"],
+html[data-theme="dark"] body .nav-primary .nav-icon-btn.nav-label-btn[aria-expanded="true"],
+html body .nav-primary .nav-details-btn[aria-expanded="true"] {
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+  opacity: 1;
+  scale: 1;
+}
+
+/* The footer's LinkedIn and Copy-my-email (home and project pages) take
+   the same slight wash on hover, with a tighter corner. */
+html body .site-footer-btn,
+html[data-theme="dark"] body .site-footer-btn {
+  border-radius: 8px;
+  transition: background 0.18s ease, opacity 0.2s ease, scale 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  html body .site-footer-btn:hover,
+  html[data-theme="dark"] body .site-footer-btn:hover {
+    background: color-mix(in srgb, var(--text) 5%, transparent);
+  }
+}
+
+/* The toolbar pills a little less round too. */
+html body .nav-primary .nav-icon-btn.nav-label-btn,
+html body .nav-primary .nav-details-btn {
+  border-radius: 10px;
+}

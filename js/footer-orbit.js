@@ -18,12 +18,24 @@
   // dark is winter), the same stops as the landscape under the hero:
   // ground, the bright rim along the horizon, then the sky from the horizon
   // up. `sun` is the disc; `glow` the sky right around it.
+  // One engraving palette: warm archival cream paper, a single deep indigo
+  // ink, a lighter slate for distant reflections and faint sky lines, an
+  // ivory sun with a stippled apricot halo. The seasons only warm or cool
+  // the halo a touch; winter is the plate printed in reverse, light ink on
+  // a night-dark paper, under a moon.
+  // The engraving palette, inked per season: cream paper and one ink, a
+  // lighter tone of it for distant reflections and faint sky lines, an
+  // ivory sun with a stippled halo. Summer is indigo on warm cream with an
+  // apricot halo; spring a forest ink on cooler paper with a blush halo;
+  // autumn an umber ink on parchment with an amber halo. Winter is the
+  // plate printed in reverse: light ink on night-dark paper, under a moon.
+  // Halfway between the old tonal palettes and the engraving's: each
+  // season's water, sky and halo sit between the two, with the old sky
+  // bands kept under the marks. Winter is the old night exactly.
   const SEASONS = {
-    spring: { sun: '#f2d56b', glow: '#f8f0bf', ground: '#8fb3cf', rim: '#cfe3f0', sky: ['#f3efc4', '#f4f7ef', '#d3e3f4', '#e9f0f8'] },
-    normal: { sun: '#f6c445', glow: '#fde3a0', ground: '#9fc4dc', rim: '#dcedf5', sky: ['#fbdb92', '#f6b5a0', '#fbc79a', '#fcefe4'] },
-    autumn: { sun: '#e49a3c', glow: '#f8dca0', ground: '#a5b9cc', rim: '#dde6ee', sky: ['#f6d999', '#f4dfae', '#f8e8c8', '#fcf4e4'] },
-    // Winter: a darker sky than the page's own grey, so the lighter grass
-    // reads as a hill against it rather than melting in.
+    spring: { sun: '#f8e9b1', glow: '#f5dac1', ground: '#5a7a96', rim: '#a8c4d2', sky: ['#f4f3da', '#f4f7f0', '#e4edf2', '#eff3f4'] },
+    normal: { sun: '#fae09e', glow: '#f7cd90', ground: '#617d9c', rim: '#acbcce', sky: ['#fae8c0', '#f8d5c7', '#fadec4', '#fbf2e9'] },
+    autumn: { sun: '#f1cb99', glow: '#f3c285', ground: '#7f7979', rim: '#c5b9af', sky: ['#f7e5be', '#f6e8c9', '#f8ecd6', '#faf2e4'] },
     dark: { sun: '#e9e9ec', moon: true, glow: '#4c4c53', ground: '#3e4654', rim: '#8793a6', sky: ['#2b2b2f', '#232326', '#1c1c1f', '#161618'] },
   };
   const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
@@ -224,75 +236,88 @@
       const row = (y & 3) * 4;
       for (let x = 0; x < cw; x += 1) {
         const i = (y * cw + x) * 4;
-        const b = BAYER[row + (x & 3)];
         const g = grain[y * cw + x];
         const ground = groundNow[x];
-        // One pixel's colour in a given palette.
+        // One pixel's colour in a given palette, as engraving marks: the
+        // paper, with ink laid down as horizontal scanlines in the sky
+        // (dense at the top, gone by mid-sky, and lifted away round the
+        // sun), horizontal hatching in the water broken by the ripples
+        // (slate for the far water, indigo near), stippled apricot round
+        // the sun, and an ivory core.
         const shade = (P) => {
-          let c;
+          const paper = P.sky[0];
+          const ink = P.ground;
+          const slate = P.rim;
+          const dxs = x - sunPos.x;
+          const dys = y - sunPos.y;
+          const dsun = Math.hypot(dxs, dys);
+          // The halo's strength here, 0-1.
+          const halo = Math.max(0, 1 - dsun / glowR);
+          const haloK = halo * halo * (0.3 + 0.7 * exposure);
+          let c = paper;
           if (y >= ground) {
-            // Water. Rows of short bright streaks on a darker body, the
-            // streaks packed tight at the horizon and opening out towards
-            // the foreground (perspective), drifting slowly sideways. The
-            // sun lays a shimmering path straight down from where it sits:
-            // the streaks under it go warm and bright, flickering, in a
-            // column that widens with depth; a smeared image of the disc
-            // sits just under the horizon. All of it fades as the sun sets.
             const dRow = y - ground;
             const depth = dRow / Math.max(1, ch - ground);
-            // Streak frequency and the share of each row that's lit.
-            const freq = 0.55 - depth * 0.3;
+            // A tonal wash of the ink under the hatching, a touch deeper
+            // towards the foreground, so the water has a body as well as
+            // lines.
+            c = mix3(P.sky[0], ink, 0.18 + depth * 0.14);
+            // Hatch rows: every second row at the horizon, opening to every
+            // fourth in the foreground.
+            const spacing = 2 + Math.floor(depth * 2.2);
+            const onRow = dRow % spacing === 0;
+            // Ripples break the lines into dashes, longer gaps further out.
+            const freq = 0.5 - depth * 0.28;
             const ph = rowPhase[y] || 0;
             const drift = t * (0.25 + depth * 0.5) * (dRow % 2 ? 1 : -1);
             const wave = Math.sin(x * freq + ph + drift) + 0.6 * Math.sin(x * freq * 2.7 - ph * 1.3 + drift * 1.4);
-            const lit = wave > 0.55 - depth * 0.35 ? 1 : 0;
-            // Row darkness: a shadowed band just under the horizon, then
-            // the body deepening a touch towards the bottom.
-            c = P.ground.map((v) => v * (0.92 + 0.08 * Math.min(1, dRow / 4)) * (1 - 0.1 * depth) * (0.985 + 0.03 * g));
-            if (lit) c = mix3(c, P.rim, 0.55 + 0.2 * (1 - depth));
-            // The sun's path.
-            const dxs = x - sunPos.x;
-            // Skinny at the horizon, fanning out towards the foreground.
+            const gap = wave > 0.9 - depth * 0.3;
+            // Heavier line weight nearer: a second row under each hatch line.
+            const heavy = depth > 0.55 && (dRow + 1) % spacing === 0 && !gap && g > 0.45;
+            // The sun's path: lines under the sun thin to specks (the water
+            // is lit), and the paper there warms to apricot.
             const colW = (R * 0.18 + depth * depth * ch * 0.6 + depth * R * 0.6) * (0.7 + 0.5 * high);
-            const inCol = Math.abs(dxs) < colW;
-            if (inCol && exposure > 0) {
-              const across = 1 - Math.abs(dxs) / colW;
-              const flick = 0.5 + 0.5 * Math.sin(x * 1.7 + y * 2.3 + t * 3.1 + ph);
-              const pathK = Math.pow(across, 1.5) * exposure * (lit ? 1 : 0.45) * (0.6 + 0.4 * flick);
-              // Warmer and stronger when low; a broad soft pool when high.
-              c = mix3(c, mix3(P.sun, P.glow, 0.25 + 0.4 * (1 - low)), pathK * (0.9 + 0.1 * low));
-              // The disc's smeared reflection just under the water line.
-              const refl = Math.max(0, 1 - dRow / (R * 1.4)) * Math.max(0, 1 - Math.abs(dxs) / (R * 1.1));
-              if (refl > 0) c = mix3(c, P.sun, refl * refl * exposure * 0.8 * (0.6 + 0.4 * flick));
+            const across = Math.max(0, 1 - Math.abs(dxs) / colW);
+            const flick = 0.5 + 0.5 * Math.sin(x * 1.7 + y * 2.3 + t * 3.1 + ph);
+            const path = Math.pow(across, 1.4) * exposure * (0.55 + 0.45 * flick);
+            if ((onRow && !gap) || heavy) {
+              // Far water in slate, near water in ink; the path thins it.
+              const lineInk = mix3(slate, ink, Math.min(1, depth * 1.6));
+              const keep = path > 0.5 ? (g > path ? 1 : 0) : 1;
+              c = keep ? mix3(c, lineInk, 0.75 - path * 0.45) : c;
             }
-            // General warmth on the water facing the sun, widest when high.
-            const face = Math.max(0, 1 - Math.abs(dxs) / (cw * (0.12 + 0.3 * high))) * exposure * (0.06 + 0.06 * high);
-            c = mix3(c, P.glow, face);
+            if (path > 0) c = mix3(c, P.glow, path * 0.35);
+            // The disc's smeared reflection just under the water line.
+            const refl = Math.max(0, 1 - dRow / (R * 1.4)) * Math.max(0, 1 - Math.abs(dxs) / (R * 1.1));
+            if (refl > 0) c = mix3(c, P.sun, refl * refl * exposure * 0.85 * (0.6 + 0.4 * flick));
           } else {
-            const dx = x - sx;
-            const dy = y - sy;
-            const inSun = dx * dx + dy * dy <= R * R;
+            const inSun = dxs * dxs + dys * dys <= R * R;
             if (inSun) {
               c = P.sun;
-              // Winter's disc is a moon: a few darker crater pixels on it.
-              if (P.moon > 0.5 && ((dx === -2 && dy === -3) || (dx === 1 && dy === -5) || (dx === 3 && dy === -2) || (dx === -4 && dy === 0))) {
+              if (P.moon > 0.5 && ((Math.round(dxs) === -2 && Math.round(dys) === -3) || (Math.round(dxs) === 1 && Math.round(dys) === -5) || (Math.round(dxs) === 3 && Math.round(dys) === -2) || (Math.round(dxs) === -4 && Math.round(dys) === 0))) {
                 c = mix3(P.sun, P.glow, 0.5);
               }
             } else {
-              // Sky bands from the horizon up to the top of the frame.
-              // The bands drift a touch, like heat over the hill.
-              const h = (ground - y) / Math.max(1, ground) + 0.02 * Math.sin(t * 0.4 + x * 0.06);
+              // Sky scanlines: every third row, weight falling from the top
+              // of the frame to nothing by three fifths of the way down.
+              const k = Math.max(0, 1 - y / Math.max(1, ground * 0.6));
+              const onRow = y % 3 === 0;
+              // Lifted away around the sun, and broken as they fade.
+              const w = k * (1 - Math.min(1, halo * 1.6)) * (g < 0.25 + k * 0.75 ? 1 : 0);
+              // The old sky bands under the lines, melting to the page up
+              // top, and a breath of slate at the top of the frame.
+              const hh = (ground - y) / Math.max(1, ground) + 0.02 * Math.sin(t * 0.4 + x * 0.06);
               const [s0, s1, s2, s3] = P.sky;
-              if (h < 0.3) c = mix3(s0, s1, h / 0.3);
-              else if (h < 0.6) c = mix3(s1, s2, (h - 0.3) / 0.3);
-              else c = mix3(s2, s3, Math.min(1, (h - 0.6) / 0.4));
-              // Higher up, the sky gives way to the page colour.
-              const up = Math.min(1, Math.max(0, (h - 0.4) / 0.6));
+              if (hh < 0.3) c = mix3(s0, s1, hh / 0.3);
+              else if (hh < 0.6) c = mix3(s1, s2, (hh - 0.3) / 0.3);
+              else c = mix3(s2, s3, Math.min(1, (hh - 0.6) / 0.4));
+              const up = Math.min(1, Math.max(0, (hh - 0.4) / 0.6));
               c = mix3(c, bg, up * up * (3 - 2 * up));
-              // The sun's glow, a halo that fades with distance.
-              const dist = Math.hypot(dx, dy) / glowR;
-              const halo = Math.max(0, 1 - dist);
-              c = mix3(c, P.glow, halo * halo * 0.7 * (0.3 + 0.7 * exposure));
+              c = mix3(c, slate, k * 0.1);
+              if (onRow && w > 0.02) c = mix3(c, slate, Math.min(1, w) * 0.6);
+              // The halo: a soft tonal glow (dithered) with stipple over it.
+              c = mix3(c, P.glow, haloK * 0.4);
+              if (g < haloK * 0.7) c = mix3(c, P.glow, 0.7);
             }
           }
           return c;
@@ -304,35 +329,29 @@
         if (wipe <= 0) c = shade(palA);
         else if (wipe >= 1) c = shade(palB);
         else c = mix3(shade(palA), shade(palB), wipe);
-        // Step each channel into LEVELS, the Bayer threshold deciding which
-        // way a cell rounds: the gradients become a cross-hatch.
-        d[i] = Math.floor((c[0] / 255) * LEVELS + b) * (255 / LEVELS);
-        d[i + 1] = Math.floor((c[1] / 255) * LEVELS + b) * (255 / LEVELS);
-        d[i + 2] = Math.floor((c[2] / 255) * LEVELS + b) * (255 / LEVELS);
-        // Coverage falls off towards the frame's edge and is dithered too, so
-        // the picture dissolves into scattered pixels rather than a soft
-        // fade. The sky is domed (an ellipse, like the hero's pill); below
-        // the middle the arc keeps going, flaring outwards on a quarter
-        // circle, so the sides sweep down and out to meet the full width at
-        // the foot of the page.
+        // The tones are still stepped through the Bayer dither (so the
+        // halo and the water's wash break into the old cross-hatch), with
+        // the engraving marks laid crisp on top.
+        const bq = BAYER[row + (x & 3)];
+        d[i] = Math.floor((c[0] / 255) * LEVELS + bq) * (255 / LEVELS);
+        d[i + 1] = Math.floor((c[1] / 255) * LEVELS + bq) * (255 / LEVELS);
+        d[i + 2] = Math.floor((c[2] / 255) * LEVELS + bq) * (255 / LEVELS);
+        // The edges dissolve into the page as before: a dome over the
+        // sky, flaring out below the middle, dithered to scattered cells.
         let nx = (x - cx) / frameHalf;
         let ny = 0;
         if (y < cy) {
           ny = (cy - y) / (ch * 0.64);
         } else {
           const k = (y - cy) / Math.max(1, ch - cy);
-          // A quarter circle carrying on from the dome's side: vertical
-          // at the middle, bending further out the lower it goes.
           nx /= 1 + flare * (1 - Math.sqrt(1 - k * k));
         }
         const e = Math.hypot(nx, ny);
-        // Below the middle the dissolve runs over a much longer band, so the
-        // grass's flared sides feather out gently rather than scatter.
         const soft = y < cy ? 0 : Math.min(1, (y - cy) / Math.max(1, ch - cy));
         const edge = 0.5 - 0.22 * soft;
         const band = 0.6 + 0.6 * soft;
         const cover = e < edge ? 1 : Math.max(0, 1 - (e - edge) / band);
-        d[i + 3] = cover * cover > b ? 255 : 0;
+        d[i + 3] = cover * cover > bq ? 255 : 0;
       }
     }
     // The falling details, drawn into the sky cells only.
