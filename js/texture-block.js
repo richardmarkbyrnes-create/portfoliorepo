@@ -491,8 +491,18 @@
     gl.uniform2f(uMouse, pointer.x, pointer.y);
     gl.uniform1f(uPull, pointer.pull);
     // Kept within the pill, and never dragged under the frame's foot.
-    gl.uniform2f(uSunPtr, Math.max(0.14, Math.min(0.86, pointer.x)), Math.max(0.22, Math.min(0.78, pointer.y)));
+    const px = Math.max(0.14, Math.min(0.86, pointer.x));
+    const py = Math.max(0.22, Math.min(0.78, pointer.y));
+    gl.uniform2f(uSunPtr, px, py);
     gl.uniform1f(uSunMix, pointer.sunMix);
+    // Where the sun is, near enough, for the magnet cursor (magnet-cursor.js):
+    // its resting place over the middle, or the pointer once it has taken it.
+    if (!noDetails) {
+      const r = canvas.getBoundingClientRect();
+      const sx = 0.5 + (px - 0.5) * pointer.sunMix;
+      const sy = 0.44 + (py - 0.44) * pointer.sunMix;
+      window.__heroSun = { x: r.left + sx * r.width, y: r.top + (1 - sy) * r.height };
+    }
   }
   // The field leans away from the pointer only where the "Play?" pill shows
   // (the band the Snake game sits in), and stops once a game is running, so

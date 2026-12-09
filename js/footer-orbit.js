@@ -197,7 +197,8 @@
     // the page. -0.5 with the block just below the viewport, 0 at the page's
     // foot, eased so it never jumps.
     const par = reduce ? 0 : parallax();
-    const hillShift = Math.round(par * ch * 0.22);
+    // The parallax only moves the sun now; the water stays put.
+    const hillShift = 0;
     groundNow = groundAt.map((g, x) => {
       // The season's front lifts the water as it passes; otherwise flat.
       const heave = waveAt(x) * ch * 0.1;
@@ -208,7 +209,7 @@
     // The sun's resting place: over the middle, a little over half its
     // disc above the water, bobbing very slowly, rising with the scroll.
     const homeX = cw / 2;
-    const homeY = horizon - (R * 0.15 - Math.sin(t * 0.25) * 1.5) - par * R * 3.2;
+    const homeY = horizon - (R * 0.15 - Math.sin(t * 0.25) * 1.5) - par * R * 4.2;
     // Hovering carries it after the pointer; it eases back when the
     // pointer leaves.
     sunPos.hold += (sunPos.target - sunPos.hold) * 0.06;
@@ -218,6 +219,11 @@
     sunPos.y += (aimY - sunPos.y) * 0.12;
     const sx = Math.round(sunPos.x);
     const sy = Math.round(sunPos.y);
+    // For the magnet cursor (magnet-cursor.js): the sun in page coordinates.
+    {
+      const r = canvas.getBoundingClientRect();
+      window.__footerSun = { x: r.left + (sunPos.x / cw) * r.width, y: r.top + (sunPos.y / ch) * r.height };
+    }
     // How much of the disc is above the water (1 all, 0 set), and how low
     // it sits: light reddens, spreads and then dies as it sets.
     const exposure = Math.min(1, Math.max(0, (horizon - sy + R) / (2 * R)));
