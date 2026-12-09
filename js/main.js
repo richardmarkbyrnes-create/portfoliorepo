@@ -15,10 +15,11 @@ function applyTheme(themeId) {
     button.classList.toggle('is-active', isActive);
     button.setAttribute(button.getAttribute('role') === 'menuitemradio' ? 'aria-checked' : 'aria-selected', isActive ? 'true' : 'false');
   });
-  // The season's name beside the toggle icon.
+  // The season's name beside the toggle icon, retyped: the old name is
+  // deleted a character at a time, then the new one typed in.
   const label = document.getElementById('theme-toggle-label');
   const match = THEMES.find((theme) => theme.id === themeId);
-  if (label && match) label.textContent = match.label;
+  if (label && match) retypeLabel(label, match.label);
   // Light text scheme for the three light seasons, dark for winter.
   document.documentElement.style.colorScheme = themeId === 'dark' ? 'dark' : 'light';
   // The head script pins the page colour inline before first paint; keep it
@@ -27,6 +28,36 @@ function applyTheme(themeId) {
   if (bg) document.documentElement.style.backgroundColor = bg;
 
   updateFooterTheme();
+}
+
+// Types a new word into the label the way a cursor would: backspace the
+// current one, then type the next, with a little unevenness to the keys.
+// A fresh call part-way through takes over from wherever the last got to.
+let retypeToken = 0;
+function retypeLabel(label, next) {
+  if (label.textContent === next) return;
+  if (prefersReducedMotion()) { label.textContent = next; return; }
+  const token = ++retypeToken;
+  label.classList.add('is-typing');
+  const step = (fn, ms) => setTimeout(() => { if (token === retypeToken) fn(); }, ms);
+  const erase = () => {
+    const cur = label.textContent;
+    if (cur.length) {
+      label.textContent = cur.slice(0, -1);
+      step(erase, 28 + Math.random() * 22);
+    } else {
+      step(() => type(0), 120);
+    }
+  };
+  const type = (i) => {
+    if (i < next.length) {
+      label.textContent = next.slice(0, i + 1);
+      step(() => type(i + 1), 48 + Math.random() * 40);
+    } else {
+      step(() => label.classList.remove('is-typing'), 350);
+    }
+  };
+  erase();
 }
 
 function cycleTheme() {
