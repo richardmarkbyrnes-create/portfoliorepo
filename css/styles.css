@@ -17424,7 +17424,7 @@ html body .nav-primary .nav-details-btn {
   html[data-theme="dark"] body .nav-primary .nav-icon-btn.nav-label-btn:hover,
   html[data-theme="dark"] body[data-page="project"] .nav-primary .nav-icon-btn.nav-label-btn:hover,
   html body .nav-primary .nav-details-btn:hover {
-    background: color-mix(in srgb, var(--text) 9%, transparent);
+    background: color-mix(in srgb, var(--text) 6%, transparent);
   }
 }
 
@@ -17432,7 +17432,7 @@ html body .nav-primary .nav-icon-btn.nav-label-btn[aria-expanded="true"],
 html body[data-page="project"] .nav-primary .nav-icon-btn.nav-label-btn[aria-expanded="true"],
 html[data-theme="dark"] body .nav-primary .nav-icon-btn.nav-label-btn[aria-expanded="true"],
 html body .nav-primary .nav-details-btn[aria-expanded="true"] {
-  background: color-mix(in srgb, var(--text) 11%, transparent);
+  background: color-mix(in srgb, var(--text) 7%, transparent);
 }
 /* (The hover settle still applies while the menu is open, until the
    pointer leaves; the open state only holds the wash.) */
@@ -17448,7 +17448,7 @@ html[data-theme="dark"] body .site-footer-btn {
 @media (hover: hover) {
   html body .site-footer-btn:hover,
   html[data-theme="dark"] body .site-footer-btn:hover {
-    background: color-mix(in srgb, var(--text) 9%, transparent);
+    background: color-mix(in srgb, var(--text) 6%, transparent);
   }
 }
 
@@ -17468,7 +17468,7 @@ html body .nav-primary .nav-details-btn {
   html body[data-page="project"] .nav-primary .nav-contact:hover .nav-icon-btn.nav-label-btn,
   html[data-theme="dark"] body .nav-primary .nav-theme:hover .nav-icon-btn.nav-label-btn,
   html[data-theme="dark"] body .nav-primary .nav-contact:hover .nav-icon-btn.nav-label-btn {
-    background: color-mix(in srgb, var(--text) 11%, transparent);
+    background: color-mix(in srgb, var(--text) 7%, transparent);
   }
 }
 
