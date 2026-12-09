@@ -340,7 +340,7 @@
     // its lit streaks as the rim, then the four sky bands. Winter is the
     // footer's night.
     spring: { label: 'Spring', colors: ['#5a7a96', '#a8c4d2', '#f4f3da', '#f4f7f0', '#e4edf2', '#eff3f4'], dark: ['#3e4654', '#8793a6', '#2b2b2f', '#232326', '#1c1c1f', '#161618'] },
-    summer: { label: 'Summer', colors: ['#617d9c', '#acbcce', '#fae8c0', '#f8d5c7', '#fadec4', '#fbf2e9'], dark: ['#3e4654', '#8793a6', '#2b2b2f', '#232326', '#1c1c1f', '#161618'] },
+    summer: { label: 'Summer', colors: ['#95b3d0', '#d2e2ee', '#fae8c0', '#f8d5c7', '#fadec4', '#fbf2e9'], dark: ['#3e4654', '#8793a6', '#2b2b2f', '#232326', '#1c1c1f', '#161618'] },
     autumn: { label: 'Autumn', colors: ['#7f7979', '#c5b9af', '#f7e5be', '#f6e8c9', '#f8ecd6', '#faf2e4'], dark: ['#3e4654', '#8793a6', '#2b2b2f', '#232326', '#1c1c1f', '#161618'] },
     winter: { label: 'Winter', colors: ['#a6a6aa', '#cfcfd3', '#e9e9ec', '#fcfcfd'], dark: ['#3e4654', '#8793a6', '#2b2b2f', '#232326', '#1c1c1f', '#161618'] },
   };
