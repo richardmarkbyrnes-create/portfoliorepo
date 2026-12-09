@@ -25,7 +25,7 @@
        can't see until the scripts run; this starts it downloading straight
        away. Keep in step with images[0] in projects.js. -->
   <link rel="preload" href="/images/canvas-insights-hero.webp?v=3" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="/css/styles.css?v=1945">
+  <link rel="stylesheet" href="/css/styles.css?v=1948">
 </head>
 <body data-page="project" data-project="customer-insights">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -123,11 +123,21 @@
   <script src="/js/projects.js?v=95"></script>
   <script src="/js/ascii-text-scramble.js?v=5"></script>
   <script src="/js/project-nav.js?v=148"></script>
-  <script src="/js/main.js?v=251"></script>
+  <script src="/js/main.js?v=252"></script>
   <script type="module" src="/js/canvas-figure.js?v=5"></script>
   <div class="pc-next-glow" aria-hidden="true"></div>
 
   <!-- Progressive blur: eight masked backdrop-filter layers along the bottom edge. -->
+  <div class="progressive-blur top-blur-stack" aria-hidden="true">
+    <div class="layer blur-1"></div>
+    <div class="layer blur-2"></div>
+    <div class="layer blur-3"></div>
+    <div class="layer blur-4"></div>
+    <div class="layer blur-5"></div>
+    <div class="layer blur-6"></div>
+    <div class="layer blur-7"></div>
+    <div class="layer blur-8"></div>
+  </div>
   <div class="progressive-blur bottom-blur" aria-hidden="true">
     <div class="layer blur-1"></div>
     <div class="layer blur-2"></div>

@@ -773,6 +773,9 @@ function initBottomBlurVisibility() {
     const footerUp = footer ? footer.getBoundingClientRect().top < window.innerHeight : false;
     const atBottom = isHome && (footerUp || maxScroll - window.scrollY < 160);
     document.body.classList.toggle('bottom-blur-visible', !atTop && !tooShort && !atBottom);
+    // The top stack is the mirror: off while the page rests at its top, on
+    // once it has scrolled, never on a page too short to scroll.
+    document.body.classList.toggle('top-blur-visible', !tooShort && window.scrollY >= 40);
     ticking = false;
   }
 
