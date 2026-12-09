@@ -40,6 +40,9 @@
     // Entrance, 0 -> 1 over the first moments on screen: the land rises into
     // place and the layers come in one after another, bottom to top.
     uniform float intro;
+    // The sun's colour, set per season (a white moon in winter).
+    uniform vec3 sunCol;
+    uniform float moon;
 
     float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
     float noise(vec2 p) {
@@ -85,7 +88,11 @@
     }
 
     void main() {
-      vec2 uv = gl_FragCoord.xy / res;
+      // Everything is worked out once per dither cell (the fragment snapped
+      // to its cell's centre), so each cell comes out one flat pixel, as
+      // the footer landscape's do, rather than a gradient under a pattern.
+      vec2 fc = (floor(gl_FragCoord.xy / ditherCell) + 0.5) * ditherCell;
+      vec2 uv = fc / res;
       float aspect = res.x / res.y;
       // The cursor: a soft swell that lifts the ground and pushes the sky
       // aside around the pointer, eased in and out (pull).
@@ -144,12 +151,37 @@
       vec3 col = shade(h, body, c0, c1, c2, c3, c4, c5);
       if (wipe > 0.0) col = mix(col, shade(h, body, n0, n1c, n2c, n3, n4c, n5c), wipe);
 
+      // The sun (a full moon in winter), low over the middle of the frame and
+      // half hidden by the hill, as at the foot of the page. It sits on the
+      // ground line as it is at the centre column, so the hill can rise
+      // over it and sink away from it as the land moves; it drifts a touch
+      // on its own and bobs very slowly. Its glow warms the sky around it.
+      float n1c0 = fbm(vec2(0.5 * aspect * 0.55 + s, s * 0.6)) - 0.44;
+      float n2c0 = fbm(vec2(0.5 * aspect * 1.1 - s * 1.3, 7.0 + s * 0.4)) - 0.44;
+      float bendc = sin(0.5 * (2.2 + sin(t * 0.05) * 1.2) + t * 0.08 + 1.5) * (0.2 + 0.16 * sin(t * 0.07 + 0.7));
+      float swingc = n1c0 * 0.9 + n2c0 * 0.12 + bendc;
+      swingc = swingc / (1.0 + abs(swingc) / 0.16);
+      float groundc = 0.42 + swingc - (1.0 - rise) * 0.35;
+      vec2 sunAt = vec2(0.5 + sin(t * 0.02) * 0.04, groundc + 0.02 + sin(t * 0.05) * 0.01);
+      float sunR = 0.085;
+      vec2 ds = (uv - sunAt) * vec2(aspect, 1.0);
+      float dsun = length(ds);
+      // Only in the sky (above the ground at this column).
+      float sky = step(0.0, h0);
+      float glow = exp(-dsun * dsun * 9.0) * mix(0.55, 0.22, moon) * sky;
+      col = mix(col, sunCol, glow);
+      // The disc fades out over its rim rather than ending on an edge:
+      // solid to about two thirds of its radius, then softening to nothing
+      // a little past it. A full moon in winter, the same shape.
+      float disc = (1.0 - smoothstep(sunR * 0.62, sunR * 1.12, dsun)) * sky;
+      col = mix(col, sunCol, disc);
+
 
       // Film grain, re-seeded every frame so it fizzes like the reference.
       // Eased off as the colour gets lighter, so the pale sky stays clean
       // white instead of reading grey under a layer of speckle.
       float lum = dot(col, vec3(0.299, 0.587, 0.114));
-      float g = hash(gl_FragCoord.xy + fract(t) * 91.7) - 0.5;
+      float g = hash(fc + fract(t) * 91.7) - 0.5;
       col += g * grain * mix(1.0, 0.25, smoothstep(0.55, 0.95, lum));
 
       // Ordered dither: the colour is stepped into a few levels per channel,
@@ -157,7 +189,7 @@
       // gradients break into a fine retro cross-hatch. Cells are a few device
       // pixels across so the pattern reads at a glance.
       float levels = 7.0;
-      vec2 cell = gl_FragCoord.xy / ditherCell;
+      vec2 cell = fc / ditherCell;
       col = floor(col * levels + bayer4(cell)) / levels;
       // Staggered by height: the ground shows first, then the rim, then each
       // band of sky in turn up to the top.
@@ -202,6 +234,15 @@
   const uN = [u('n0'), u('n1c'), u('n2c'), u('n3'), u('n4c'), u('n5c')];
   const uProg = u('prog');
   const uDir = u('dir');
+  const uSunCol = u('sunCol');
+  const uMoon = u('moon');
+  // The sun's colour per season (the moon in winter), light and dark.
+  const SUNS = {
+    spring: { light: '#f2d56b', dark: '#e9e3b8' },
+    summer: { light: '#f6c445', dark: '#f0c25a' },
+    autumn: { light: '#e49a3c', dark: '#e0a65a' },
+    winter: { light: '#ffffff', dark: '#e9e9ec' },
+  };
 
   // Four seasons, each four colours from the bottom of the landscape to the
   // top of the sky. Summer is the default.
@@ -234,7 +275,9 @@
     autumn: { label: 'Autumn', colors: ['#d6a07e', '#efc09a', '#f6d999', '#fcf4e4'], dark: ['#7d4629', '#c98042', '#94713a', '#2b221a'] },
     // Winter (the dark theme) in black and white: grey ground, a pale rim,
     // a deeper grey sky fading to near the page at the top.
-    winter: { label: 'Winter', colors: ['#a6a6aa', '#cfcfd3', '#e9e9ec', '#fcfcfd'], dark: ['#58585d', '#b0b0b6', '#434347', '#1e1e20'] },
+    // Winter's dark palette is the footer landscape's: the same grey hill
+    // and rim, the sky going from a dark grey down to near the page.
+    winter: { label: 'Winter', colors: ['#a6a6aa', '#cfcfd3', '#e9e9ec', '#fcfcfd'], dark: ['#3e3e44', '#8a8a92', '#232327', '#1b1b1e', '#161618', '#141416'] },
   };
   const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
   const isDark = () => document.documentElement.getAttribute('data-theme') === 'dark';
@@ -262,7 +305,15 @@
       gl.uniform3fv(uN[i], c);
     });
     gl.uniform1f(uProg, 1);
-    gl.uniform1f(uGrain, isDark() ? 0.09 : 0.12);
+    // No film grain (the footer landscape has none; its fizz set the two apart).
+    gl.uniform1f(uGrain, 0.0);
+    setSun();
+  }
+  function setSun() {
+    const name = seasonFromTheme();
+    const sun = SUNS[name] || SUNS.summer;
+    gl.uniform3fv(uSunCol, hex(isDark() ? sun.dark : sun.light));
+    gl.uniform1f(uMoon, name === 'winter' ? 1 : 0);
   }
   setUniforms(current);
   gl.uniform1f(uDir, 1);
@@ -324,6 +375,7 @@
     if (next === season) { fadeTo(paletteFor(season)); return; }
     const dirn = ORDER.indexOf(next) >= ORDER.indexOf(season) ? 1 : -1;
     season = next;
+    setSun();
     sweepTo(paletteFor(next), dirn);
     particles.show(next);
   })
