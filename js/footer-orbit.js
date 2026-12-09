@@ -34,7 +34,7 @@
   // bands kept under the marks. Winter is the old night exactly.
   const SEASONS = {
     spring: { sun: '#f8e9b1', glow: '#f5dac1', ground: '#5a7a96', rim: '#a8c4d2', sky: ['#f4f3da', '#f4f7f0', '#e4edf2', '#eff3f4'] },
-    normal: { sun: '#fae09e', glow: '#f7cd90', ground: '#617d9c', rim: '#acbcce', sky: ['#fae8c0', '#f8d5c7', '#fadec4', '#fbf2e9'] },
+    normal: { sun: '#fae09e', glow: '#f7cd90', ground: '#95b3d0', rim: '#d2e2ee', sky: ['#fae8c0', '#f8d5c7', '#fadec4', '#fbf2e9'] },
     autumn: { sun: '#f1cb99', glow: '#f3c285', ground: '#7f7979', rim: '#c5b9af', sky: ['#f7e5be', '#f6e8c9', '#f8ecd6', '#faf2e4'] },
     dark: { sun: '#e9e9ec', moon: true, glow: '#4c4c53', ground: '#3e4654', rim: '#8793a6', sky: ['#2b2b2f', '#232326', '#1c1c1f', '#161618'] },
   };
