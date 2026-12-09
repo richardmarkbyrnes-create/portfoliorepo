@@ -47,6 +47,8 @@
     // taken over from the sun's own resting place.
     uniform vec2 sunPtr;
     uniform float sunMix;
+    // The disc's own colour (the footer plate's, per season).
+    uniform vec3 discCol;
 
     float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
     float noise(vec2 p) {
@@ -212,8 +214,47 @@
       // The disc fades out over its rim rather than ending on an edge:
       // solid to about two thirds of its radius, then softening to nothing
       // a little past it. A full moon in winter, the same shape.
-      float disc = (1.0 - smoothstep(sunR * 0.62, sunR * 1.12, dsun)) * sky;
-      col = mix(col, sunCol, disc);
+      // A slight white bloom behind the disc: strongest at its rim, gone
+      // by about two and a half radii, softer at night.
+      float bloom = (1.0 - smoothstep(sunR * 0.9, sunR * 2.6, dsun)) * sky * (0.3 + 0.7 * exposure);
+      col = mix(col, vec3(1.0), bloom * mix(0.45, 0.22, moon));
+      // A solid disc with a crisp edge (the dither squares it off into
+      // pixels), in the footer plate's sun colour for the season.
+      float disc = (1.0 - smoothstep(sunR * 0.96, sunR * 1.02, dsun)) * sky;
+      col = mix(col, discCol, disc);
+
+      // Engraving marks over the tones, on the dither's own cell rows.
+      float cellRow = floor(fc.y / ditherCell);
+      float cellCol = floor(fc.x / ditherCell);
+      vec3 inkCol = mix(c0, n0, wipe);
+      vec3 slateCol = mix(c1, n1c, wipe);
+      // Sky: scanlines every third row, dense at the top of the frame and
+      // gone by mid-sky, lifted away round the sun, breaking as they fade.
+      float skyK = smoothstep(0.15, 0.9, (uv.y - ground) / max(0.001, 1.0 - ground));
+      float lineRow = step(mod(cellRow, 3.0), 0.5);
+      float lineBreak = step(1.0 - skyK * 0.9, hash(vec2(cellCol * 0.37, cellRow * 1.3)));
+      float skyLine = lineRow * skyK * (1.0 - min(1.0, glow * 3.0)) * lineBreak * sky;
+      col = mix(col, slateCol, skyLine * 0.45);
+      // The halo as stipple over its dithered glow: dots whose chance
+      // rises towards the sun, as on the footer plate.
+      // The footer plate's stipple: a halo falling off linearly over
+      // about half the frame's height, squared, with each cell lit by
+      // chance in proportion. Sparse and even, dense only right at the
+      // disc.
+      float haloLin = max(0.0, 1.0 - dsun / 0.42);
+      float stipK = haloLin * haloLin * (0.3 + 0.7 * exposure);
+      float stip = step(hash(vec2(cellCol * 0.71 + 3.0, cellRow * 0.59 + 11.0)), stipK * mix(0.7, 0.5, moon)) * sky * (1.0 - disc);
+      // In the sun's colour by day; at night the footer's dim grey glow
+      // rather than the moon's white, so the dots sit back in the sky.
+      vec3 stipCol = mix(sunCol, vec3(0.3, 0.3, 0.33), moon);
+      col = mix(col, stipCol, stip * 0.7);
+      // Land: horizontal hatching every other row, heavier down the slope,
+      // broken by the land's own unevenness; a little lighter where the
+      // sun's light falls.
+      float landRow = step(mod(cellRow, 2.0), 0.5);
+      float landBreak = step(0.25, hash(vec2(cellCol * 0.53 + 7.0, cellRow * 0.91)));
+      float hatch = landRow * landBreak * (1.0 - sky) * (0.35 + 0.45 * smoothstep(0.0, 0.35, -h0));
+      col = mix(col, inkCol * 0.8, hatch * 0.5 * (1.0 - groundLit * 0.8));
 
 
       // Film grain, re-seeded every frame so it fizzes like the reference.
@@ -277,48 +318,31 @@
   const uMoon = u('moon');
   const uSunPtr = u('sunPtr');
   const uSunMix = u('sunMix');
+  const uDiscCol = u('discCol');
+  // The disc per season, the footer's: pale gold by day, the moon's
+  // off-white at night.
+  const DISCS = { spring: '#f8e9b1', summer: '#fae09e', autumn: '#f1cb99', winter: '#f1cb99' };
   // The sun's colour per season (the moon in winter), light and dark.
+  // The halo's colour per season (the disc itself is ivory, in the shader).
+  // The halo per season, the footer's: blush-peach in spring, peach in
+  // summer, amber in autumn, the dim grey of moonlight in winter.
   const SUNS = {
-    spring: { light: '#f2d56b', dark: '#e9e3b8' },
-    summer: { light: '#f6c445', dark: '#f0c25a' },
-    autumn: { light: '#e49a3c', dark: '#e0a65a' },
-    winter: { light: '#ffffff', dark: '#e9e9ec' },
+    spring: { light: '#f5dac1', dark: '#4c4c53' },
+    summer: { light: '#f7cd90', dark: '#4c4c53' },
+    autumn: { light: '#f3c285', dark: '#4c4c53' },
+    winter: { light: '#ffffff', dark: '#4c4c53' },
   };
 
   // Four seasons, each four colours from the bottom of the landscape to the
   // top of the sky. Summer is the default.
   const SEASONS = {
-    // Pastel, light versions: each landscape in soft tints rather than full
-    // colour. Summer's sky is a sunset: yellow, light orange and pink bands.
-    //
-    // Dark theme gets its own palettes rather than dimmed copies (which went
-    // muddy grey, with a pale sky glowing like a lamp): the same landscape at
-    // dusk. The ground keeps its colour, and the sky deepens from a dusky
-    // tint up into something close to the page, so it sinks into the dark.
-    // Spring: fresh greens under a soft blue sky. Summer: greens under a warm
-    // sky, a peachy orange blush fading to pale apricot.
-    // Spring: a crisp morning thaw. Fresh greens, then a whisper of pale
-    // primrose and white dew at the horizon before the soft blue sky.
-    spring: {
-      label: 'Spring',
-      colors: ['#97bd8f', '#c8e2b0', '#f3efc4', '#f4f7ef', '#d3e3f4', '#f6f9fd'],
-      dark: ['#48734c', '#8cbb72', '#46678f', '#1f2734'],
-    },
-    // Summer's sky is a warm sunset in bands: golden mango at the horizon,
-    // sunset coral, then juicy peach fading to a warm pale top. All warm
-    // neighbours on the colour wheel, so they blend (no cool lilac or blue,
-    // which read as spring).
-    summer: {
-      label: 'Summer',
-      colors: ['#bddcb7', '#dbefc6', '#fbdb92', '#f6b5a0', '#fbc79a', '#fcefe4'],
-      dark: ['#4f7d55', '#94c482', '#8f7a45', '#8a5e48', '#7a4f5e', '#2a2127'],
-    },
-    autumn: { label: 'Autumn', colors: ['#d6a07e', '#efc09a', '#f6d999', '#fcf4e4'], dark: ['#7d4629', '#c98042', '#94713a', '#2b221a'] },
-    // Winter (the dark theme) in black and white: grey ground, a pale rim,
-    // a deeper grey sky fading to near the page at the top.
-    // Winter's dark palette is the footer landscape's: the same grey hill
-    // and rim, the sky going from a dark grey down to near the page.
-    winter: { label: 'Winter', colors: ['#a6a6aa', '#cfcfd3', '#e9e9ec', '#fcfcfd'], dark: ['#3e3e44', '#8a8a92', '#232327', '#1b1b1e', '#161618', '#141416'] },
+    // The footer plate's palettes, stop for stop: the water as the ground,
+    // its lit streaks as the rim, then the four sky bands. Winter is the
+    // footer's night.
+    spring: { label: 'Spring', colors: ['#5a7a96', '#a8c4d2', '#f4f3da', '#f4f7f0', '#e4edf2', '#eff3f4'], dark: ['#3e4654', '#8793a6', '#2b2b2f', '#232326', '#1c1c1f', '#161618'] },
+    summer: { label: 'Summer', colors: ['#617d9c', '#acbcce', '#fae8c0', '#f8d5c7', '#fadec4', '#fbf2e9'], dark: ['#3e4654', '#8793a6', '#2b2b2f', '#232326', '#1c1c1f', '#161618'] },
+    autumn: { label: 'Autumn', colors: ['#7f7979', '#c5b9af', '#f7e5be', '#f6e8c9', '#f8ecd6', '#faf2e4'], dark: ['#3e4654', '#8793a6', '#2b2b2f', '#232326', '#1c1c1f', '#161618'] },
+    winter: { label: 'Winter', colors: ['#a6a6aa', '#cfcfd3', '#e9e9ec', '#fcfcfd'], dark: ['#3e4654', '#8793a6', '#2b2b2f', '#232326', '#1c1c1f', '#161618'] },
   };
   const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
   const isDark = () => document.documentElement.getAttribute('data-theme') === 'dark';
@@ -354,6 +378,7 @@
     const name = seasonFromTheme();
     const sun = SUNS[name] || SUNS.summer;
     gl.uniform3fv(uSunCol, hex(isDark() ? sun.dark : sun.light));
+    gl.uniform3fv(uDiscCol, hex(isDark() ? '#e9e9ec' : (DISCS[name] || DISCS.summer)));
     gl.uniform1f(uMoon, name === 'winter' ? 1 : 0);
   }
   setUniforms(current);
