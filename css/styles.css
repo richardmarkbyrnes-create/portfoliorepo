@@ -17673,3 +17673,16 @@ html body[data-page="home"] .work-section-label {
   letter-spacing: 0.04em;
   color: color-mix(in srgb, var(--text-light) 75%, transparent);
 }
+
+/* No rules between rows in Work, Play and Experience: the dashed line each
+   project row draws over its top goes, and the hr between Experience rows
+   is kept in the flow (zero height, its margins intact) so the spacing
+   doesn't move. The rule under each section label stays. */
+body[data-page="home"] .work-column--interactive .work-list .work-row:not(.work-group:first-child > .work-row:first-child) {
+  background-image: none;
+}
+
+body[data-page="home"] .work-column--contrib .work-group-rule {
+  background: none;
+  border: 0;
+}
