@@ -222,6 +222,20 @@
       // pixels), in the footer plate's sun colour for the season.
       float disc = (1.0 - smoothstep(sunR * 0.96, sunR * 1.02, dsun)) * sky;
       col = mix(col, discCol, disc);
+      // Winter's disc is a moon: a few soft maria (darker patches) and a
+      // scatter of small craters, drawn into the disc. The patches are
+      // low-frequency noise over the disc; the craters small rings where
+      // a finer noise peaks. Both shade the ivory with the sky's grey.
+      if (moon > 0.5 && disc > 0.0) {
+        vec2 mp = (uv - sunAt) / sunR;
+        float maria = smoothstep(0.45, 0.75, fbm(mp * 1.6 + vec2(3.1, 7.4)));
+        float cr = noise(mp * 6.0 + vec2(11.0, 5.0));
+        float crater = smoothstep(0.78, 0.86, cr) - smoothstep(0.86, 0.94, cr) * 0.6;
+        // A little limb shading towards the edge.
+        float limb = smoothstep(0.6, 1.0, length(mp)) * 0.25;
+        vec3 shade = mix(discCol, sunCol, 0.8);
+        col = mix(col, shade, disc * (maria * 0.4 + crater * 0.5 + limb * 1.2));
+      }
 
       // Engraving marks over the tones, on the dither's own cell rows.
       float cellRow = floor(fc.y / ditherCell);
