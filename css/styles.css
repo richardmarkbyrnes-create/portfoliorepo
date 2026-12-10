@@ -17686,3 +17686,8 @@ body[data-page="home"] .work-column--contrib .work-group-rule {
   background: none;
   border: 0;
 }
+
+/* The About me label's rule sits a little closer to the paragraphs. */
+body[data-page="home"] .work-column--about:not(.work-column--contrib) .work-column-rule {
+  margin-bottom: 28px;
+}

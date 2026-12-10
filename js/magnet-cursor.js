@@ -7,6 +7,53 @@
 (() => {
   if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // A drawn cursor only works when it can keep up with the mouse. There's
+  // no signal for low power mode or battery saver, but their effect shows
+  // up as a slower frame rate (and often a near-empty battery), so the
+  // cursor steps aside to the native one when it sees that, and stays
+  // aside for the rest of the page. The head script's class is dropped
+  // too, which brings the native pointer back everywhere.
+  function fallBack() {
+    document.documentElement.classList.remove('has-site-cursor');
+    const el = document.querySelector('.site-cursor');
+    if (el) el.remove();
+    const veil = document.getElementById('cursor-veil');
+    if (veil) veil.remove();
+    window.__siteCursorOff = true;
+  }
+  if (reduce) { fallBack(); return; }
+  if (navigator.getBattery) {
+    navigator.getBattery().then((b) => {
+      const check = () => { if (!b.charging && b.level <= 0.2) fallBack(); };
+      check();
+      b.addEventListener('levelchange', check);
+      b.addEventListener('chargingchange', check);
+    }).catch(() => {});
+  }
+  // Frame pacing: a short sample now and then. A healthy display gives
+  // ~16ms frames (or ~8ms); low power mode on a Mac holds at 60Hz but
+  // throttles the browser so frames stretch towards 30ms and beyond.
+  function sampleFrames(done) {
+    const gaps = [];
+    let last = 0;
+    const tick = (now) => {
+      if (last) gaps.push(now - last);
+      last = now;
+      if (gaps.length < 40) requestAnimationFrame(tick);
+      else { gaps.sort((a, b) => a - b); done(gaps[Math.floor(gaps.length / 2)]); }
+    };
+    requestAnimationFrame(tick);
+  }
+  let slowStrikes = 0;
+  const watch = () => {
+    if (window.__siteCursorOff || document.hidden) { setTimeout(watch, 8000); return; }
+    sampleFrames((median) => {
+      slowStrikes = median > 24 ? slowStrikes + 1 : 0;
+      if (slowStrikes >= 2) fallBack();
+      else setTimeout(watch, 8000);
+    });
+  };
+  setTimeout(watch, 1500);
   const hero = document.querySelector('.home-texture:not(.home-texture--footer)');
   const footer = document.querySelector('.footer-orbit');
 
@@ -50,6 +97,9 @@
   function classify(target) {
     if (!target || !(target instanceof Element)) return setMode('arrow');
     if (target.closest(TEXTY)) { el.classList.add('is-hidden'); return; }
+    // Over the drawings that raise a polaroid (the portrait and the dogs),
+    // the print is the pointer: the cursor steps aside.
+    if (target.closest('.about-line-art-hit')) { el.classList.add('is-hidden'); return; }
     el.classList.remove('is-hidden');
     if (hero && hero.contains(target)) return setMode('grab', hero);
     if (footer && footer.contains(target)) return setMode('grab', footer);
@@ -86,7 +136,7 @@
     // Only the real mouse: the project pages drive their figures with
     // synthetic pointer events on scroll (hairline-scroll.js), and those
     // must not carry the cursor off with them.
-    if (!e.isTrusted) return;
+    if (!e.isTrusted || window.__siteCursorOff) return;
     px = e.clientX; py = e.clientY;
     if (!shown) { hx = px; hy = py; shown = true; el.classList.add('is-visible'); }
     classify(e.target);
