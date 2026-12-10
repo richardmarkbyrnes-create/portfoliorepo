@@ -17528,6 +17528,20 @@ html.has-site-cursor *:not(input):not(textarea):not([contenteditable="true"]) {
 .site-cursor[data-mode="arrow"] .site-cursor-arrow { display: block; }
 .site-cursor.is-down .site-cursor-face { scale: 0.9; }
 
+/* ── Dividers between the paired buttons ────────────────────────────────
+   A light vertical rule between Season and Contact in the toolbar, and
+   between LinkedIn and Email me in the footers, that fades out while
+   either of its neighbours is hovered. */
+html body .nav-primary .nav-inner .nav-divider {
+  display: block;
+  width: 1px;
+  height: 16px;
+  margin: 0 2px;
+  background: color-mix(in srgb, var(--text) 18%, transparent);
+  opacity: 1;
+  transition: opacity 0.18s ease;
+}
+
 @media (hover: hover) {
   html body .nav-primary .nav-inner:has(.nav-label-btn:hover) .nav-divider {
     opacity: 0;
