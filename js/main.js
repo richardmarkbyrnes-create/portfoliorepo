@@ -449,6 +449,11 @@ function initDogPhotoPopovers() {
       video.preload = 'auto';
       video.load();
     });
+    // The portrait's still photo waits for the same moment.
+    document.querySelectorAll('.dog-photo-popover img[data-src]').forEach((img) => {
+      img.src = img.dataset.src;
+      img.removeAttribute('data-src');
+    });
   });
 }
 

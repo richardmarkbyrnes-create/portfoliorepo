@@ -14224,21 +14224,21 @@ body[data-page="home"] .work-column.site-footer { margin-top: 96px; }
    scene). */
 html body .pc-detail.pc-detail--scene {
   background-color: var(--surface);
-  background-image: url('../images/scene-summer.webp?v=3');
+  background-image: url('../images/scene-summer.webp?v=4');
   background-size: cover;
   background-position: center;
 }
 
 html[data-theme="spring"] body .pc-detail.pc-detail--scene {
-  background-image: url('../images/scene-spring.webp?v=3');
+  background-image: url('../images/scene-spring.webp?v=4');
 }
 
 html[data-theme="autumn"] body .pc-detail.pc-detail--scene {
-  background-image: url('../images/scene-autumn.webp?v=3');
+  background-image: url('../images/scene-autumn.webp?v=4');
 }
 
 html[data-theme="dark"] body .pc-detail.pc-detail--scene {
-  background-image: url('../images/scene-winter.webp?v=3');
+  background-image: url('../images/scene-winter.webp?v=4');
 }
 
 /* Ask Insights hero: the season's landscape fills the frame and the demo
@@ -14246,14 +14246,14 @@ html[data-theme="dark"] body .pc-detail.pc-detail--scene {
 html body .pc-image--loop.pc-image--scene {
   aspect-ratio: 2000 / 1165;
   background-color: var(--surface);
-  background-image: url('../images/scene-summer.webp?v=3');
+  background-image: url('../images/scene-summer.webp?v=4');
   background-size: cover;
   background-position: center;
 }
 
-html[data-theme="spring"] body .pc-image--loop.pc-image--scene { background-image: url('../images/scene-spring.webp?v=3'); }
-html[data-theme="autumn"] body .pc-image--loop.pc-image--scene { background-image: url('../images/scene-autumn.webp?v=3'); }
-html[data-theme="dark"] body .pc-image--loop.pc-image--scene { background-image: url('../images/scene-winter.webp?v=3'); }
+html[data-theme="spring"] body .pc-image--loop.pc-image--scene { background-image: url('../images/scene-spring.webp?v=4'); }
+html[data-theme="autumn"] body .pc-image--loop.pc-image--scene { background-image: url('../images/scene-autumn.webp?v=4'); }
+html[data-theme="dark"] body .pc-image--loop.pc-image--scene { background-image: url('../images/scene-winter.webp?v=4'); }
 
 html body .pc-image--loop.pc-image--scene .pc-hero-video {
   position: absolute;
@@ -15101,7 +15101,7 @@ html body .pc-vision-shot::before {
   position: absolute;
   inset: 0;
   z-index: 0;
-  background-image: url('../images/scene-summer.webp?v=3');
+  background-image: url('../images/scene-summer.webp?v=4');
   background-size: cover;
   background-position: center;
   filter: grayscale(1);
@@ -15113,9 +15113,9 @@ html body .pc-vision-shot img {
   width: 100%;
   height: auto;
 }
-html[data-theme="spring"] body .pc-vision-shot::before { background-image: url('../images/scene-spring.webp?v=3'); }
-html[data-theme="autumn"] body .pc-vision-shot::before { background-image: url('../images/scene-autumn.webp?v=3'); }
-html[data-theme="dark"] body .pc-vision-shot::before { background-image: url('../images/scene-winter.webp?v=3'); }
+html[data-theme="spring"] body .pc-vision-shot::before { background-image: url('../images/scene-spring.webp?v=4'); }
+html[data-theme="autumn"] body .pc-vision-shot::before { background-image: url('../images/scene-autumn.webp?v=4'); }
+html[data-theme="dark"] body .pc-vision-shot::before { background-image: url('../images/scene-winter.webp?v=4'); }
 html[data-theme="dark"] body .pc-vision-shot { box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.3); }
 @media (max-width: 640px) {
   .pc-vision { width: 100%; }
@@ -16192,13 +16192,13 @@ body[data-page="project"] .pc-next-pill--card:not(.is-docked) .pc-next-thumb--b 
 /* The cut-out shots get the season's landscape behind them in the stack,
    as the detail shots do on the page, so none reads as a blank card. */
 .pc-next-thumb {
-  background-image: url('../images/scene-summer.webp?v=3');
+  background-image: url('../images/scene-thumb-summer.webp');
   background-size: cover;
   background-position: center;
 }
-html[data-theme="spring"] .pc-next-thumb { background-image: url('../images/scene-spring.webp?v=3'); }
-html[data-theme="autumn"] .pc-next-thumb { background-image: url('../images/scene-autumn.webp?v=3'); }
-html[data-theme="dark"] .pc-next-thumb { background-image: url('../images/scene-winter.webp?v=3'); }
+html[data-theme="spring"] .pc-next-thumb { background-image: url('../images/scene-thumb-spring.webp'); }
+html[data-theme="autumn"] .pc-next-thumb { background-image: url('../images/scene-thumb-autumn.webp'); }
+html[data-theme="dark"] .pc-next-thumb { background-image: url('../images/scene-thumb-winter.webp'); }
 
 /* A little more head-room in the slot so the turned front card stays inside. */
 .pc-next-pill--card .pc-next-thumbs { height: 54px; }
