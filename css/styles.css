@@ -17671,3 +17671,38 @@ html body .site-footer-line-muted,
 html body .site-footer-line-solid {
   letter-spacing: -0.07em;
 }
+
+/* ── Locale badge (home, above the greeting) ────────────────────────────
+   "Ams, NL  9°C  01:36": place, live temperature and local time, a small
+   line in the light ink sitting just over the hero's headline. */
+.locale-badge {
+  display: none;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 18px;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-light);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+body[data-page="home"] .locale-badge { display: flex; }
+.locale-badge.is-live { opacity: 1; }
+.locale-badge-temp { display: none; }
+.locale-badge.has-temp .locale-badge-temp { display: inline; }
+.locale-badge-colon { animation: localeColon 1s steps(1) infinite; }
+@keyframes localeColon { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .locale-badge-colon { animation: none; } }
+
+/* The home page's section labels in block caps, tracked open. */
+html body[data-page="home"] .work-section-label,
+html body[data-page="home"] .work-column--experience .work-section-label,
+html body[data-page="home"] .work-column--contrib .work-section-label {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 12px;
+}
