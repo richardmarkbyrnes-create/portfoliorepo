@@ -923,8 +923,14 @@ function initQuoteReveal(el) {
           const order = [list[1] || list[0], list[0]];
           nextPill.querySelectorAll('.pc-next-thumb img').forEach((img, i) => {
             const src = order[i];
-            if (src) img.src = `/${src.replace(/^\//, '')}`;
-            else img.closest('.pc-next-thumb')?.remove();
+            if (!src) { img.closest('.pc-next-thumb')?.remove(); return; }
+            // The pill's thumbnails are 34px: a 160px copy from images/thumbs
+            // (the full shot was hundreds of KB each), falling back to the
+            // full image if a thumb is missing.
+            const clean = src.replace(/^\//, '').split('?')[0];
+            const name = clean.split('/').pop().replace(/\.[a-z0-9]+$/i, '');
+            img.src = `/images/thumbs/${name}.webp`;
+            img.onerror = () => { img.onerror = null; img.src = `/${src.replace(/^\//, '')}`; };
           });
           // Lets CSS tint the bottom wash in the colour of the project the pill
           // leads to.
