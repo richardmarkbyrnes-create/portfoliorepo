@@ -17703,3 +17703,18 @@ html body[data-page="project"] .pc-quote {
   max-width: min(450px, 100%);
 }
 
+
+/* Project pages read a touch large at 100%; the article is scaled to what
+   90% browser zoom gives (type, media and spacing together). A transform
+   rather than `zoom`, which repaints the hero's frame at the wrong size in
+   Chrome; project-nav.js pulls the next content up over the 10% of layout
+   height the transform leaves empty. The toolbar, back button and docked
+   pill sit outside the article and keep their size. */
+@media (min-width: 769px) {
+  html body[data-page="project"] .pc-page {
+    --pc-scale: 0.9;
+    transform: scale(var(--pc-scale));
+    transform-origin: 50% 0;
+    margin-bottom: var(--pc-scale-gap, 0px);
+  }
+}

@@ -139,6 +139,22 @@ function initQuoteReveal(el) {
     lb.classList.add('is-open');
   }
 
+  // The article is drawn at 90% (CSS --pc-scale, desktop only); a transform
+  // leaves its full layout height in the flow, so the gap below is folded
+  // back in as a negative bottom margin, kept up to date as the page reflows.
+  function initArticleScale() {
+    const page = document.querySelector('body[data-page="project"] .pc-page');
+    if (!page || typeof ResizeObserver === 'undefined') return;
+    const apply = () => {
+      const scale = parseFloat(getComputedStyle(page).getPropertyValue('--pc-scale'));
+      if (!scale || scale >= 1) { page.style.removeProperty('--pc-scale-gap'); return; }
+      page.style.setProperty('--pc-scale-gap', `${-page.offsetHeight * (1 - scale)}px`);
+    };
+    new ResizeObserver(apply).observe(page);
+    window.addEventListener('resize', apply);
+    apply();
+  }
+
   function navigateWithFade(href, { leaveProject = false } = {}) {
     if (prefersReducedMotion()) {
       window.location.href = href;
@@ -1091,6 +1107,7 @@ function initQuoteReveal(el) {
   initWorkLinks();
   initHomeReturn();
   initProjectPage();
+  initArticleScale();
   initHairlineStipple();
 })();
 
@@ -1102,15 +1119,33 @@ function initQuoteReveal(el) {
   if (document.body.dataset.project !== 'ask-ai') return;
   const hero = document.querySelector('.pc-image--scene');
   if (!hero) return;
-  const fit = () => {
+  const article = hero.closest('.pc-page');
+  const docOffset = (el) => {
     let x = 0;
     let y = 0;
-    for (let n = hero; n; n = n.offsetParent) { x += n.offsetLeft; y += n.offsetTop; }
+    for (let n = el; n; n = n.offsetParent) { x += n.offsetLeft; y += n.offsetTop; }
+    return { x, y };
+  };
+  const fit = () => {
+    let { x, y } = docOffset(hero);
+    let w = hero.offsetWidth;
+    let h = hero.offsetHeight;
+    // The article is drawn scaled about its top centre (CSS --pc-scale), so
+    // the hole is mapped through the same scale from the layout box.
+    const scale = article ? parseFloat(getComputedStyle(article).getPropertyValue('--pc-scale')) || 1 : 1;
+    if (scale !== 1) {
+      const a = docOffset(article);
+      const cx = a.x + article.offsetWidth / 2;
+      x = cx + (x - cx) * scale;
+      y = a.y + (y - a.y) * scale;
+      w *= scale;
+      h *= scale;
+    }
     const b = document.body.style;
     b.setProperty('--hero-x', `${x}px`);
     b.setProperty('--hero-y', `${y}px`);
-    b.setProperty('--hero-w', `${hero.offsetWidth}px`);
-    b.setProperty('--hero-h', `${hero.offsetHeight}px`);
+    b.setProperty('--hero-w', `${w}px`);
+    b.setProperty('--hero-h', `${h}px`);
   };
   // The hole opens once the hero's own entrance (fade, rise and blur) has
   // played, so a clean rectangle never shows on the page before the frame.
