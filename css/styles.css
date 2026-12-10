@@ -17487,36 +17487,46 @@ html[data-theme] body .home-texture:not(.home-texture--footer)::after {
   cursor: none;
 }
 
-/* The grabbing-hand cursor (magnet-cursor.js): a fixed layer that follows
-   the pointer over the illustrations, its fingers turned towards the sun.
-   The native pointer is hidden there. */
-.magnet-cursor {
+/* ── The site cursor (magnet-cursor.js) ─────────────────────────────────
+   A drawn cursor that eases after the mouse: an arrow, a pointing hand
+   over anything clickable, the grabbing hand over the landscapes. The
+   native pointer is hidden everywhere except text fields. */
+html.has-site-cursor,
+html.has-site-cursor *:not(input):not(textarea):not([contenteditable="true"]) {
+  cursor: none !important;
+}
+
+.site-cursor {
   position: fixed;
   top: 0;
   left: 0;
-  width: 32px;
-  height: 32px;
   z-index: 700;
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.12s ease;
   will-change: transform;
 }
-.magnet-cursor svg { display: block; width: 32px; height: 32px; }
-.magnet-cursor.is-visible { opacity: 1; }
+.site-cursor.is-visible { opacity: 1; }
+.site-cursor.is-hidden { opacity: 0; }
 
-/* ── Dividers between the paired buttons ────────────────────────────────
-   A light vertical rule between Season and Contact in the toolbar, and
-   between LinkedIn and Copy my email in the footers, that fades out while
-   either of its neighbours is hovered. */
-html body .nav-primary .nav-inner .nav-divider {
-  display: block;
-  width: 1px;
-  height: 16px;
-  margin: 0 2px;
-  background: color-mix(in srgb, var(--text) 18%, transparent);
-  transition: opacity 0.18s ease;
+.site-cursor-face {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: none;
+  transition: scale 0.15s ease;
 }
+.site-cursor-face svg { display: block; }
+/* The arrow's hotspot is its tip, at the top-left; the hands are centred
+   so the grab can turn about its middle. */
+.site-cursor-arrow { translate: -4px -3px; }
+.site-cursor-pointer { translate: -9px -3px; }
+.site-cursor-grab { translate: -50% -50%; }
+.site-cursor[data-mode="pointer"] .site-cursor-pointer,
+.site-cursor[data-mode="grab"] .site-cursor-grab,
+.site-cursor:not([data-mode]) .site-cursor-arrow,
+.site-cursor[data-mode="arrow"] .site-cursor-arrow { display: block; }
+.site-cursor.is-down .site-cursor-face { scale: 0.9; }
 
 @media (hover: hover) {
   html body .nav-primary .nav-inner:has(.nav-label-btn:hover) .nav-divider {

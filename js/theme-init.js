@@ -29,6 +29,20 @@
 
   applyStoredTheme();
 
+  // The drawn cursor (magnet-cursor.js) hides the native one; flag it here
+  // in the head so the native pointer never flashes between pages.
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.documentElement.classList.add('has-site-cursor');
+    // A throwaway layer over the whole page from the very first paint, so
+    // the first thing under the pointer already has `cursor: none`: the
+    // browser otherwise keeps its own arrow from the last page until the
+    // mouse moves. magnet-cursor.js lifts it once it has drawn its cursor.
+    var veil = document.createElement('div');
+    veil.id = 'cursor-veil';
+    veil.style.cssText = 'position:fixed;inset:0;z-index:2147483647;cursor:none;background:transparent;pointer-events:auto;';
+    document.documentElement.appendChild(veil);
+  }
+
   // The hero's muted-word settle is a first-impression flourish, so it runs once
   // per session — not every time you come back to the homepage from a project.
   // Flagged here in the head so the class lands before first paint and the words
