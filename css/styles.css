@@ -17594,7 +17594,7 @@ html body .site-footer-btn + .site-footer-btn::before {
 @keyframes labelCaret { 50% { opacity: 0; } }
 
 /* ── Bespoke Serif, tight ─────────────────────────────────────────────────
-   Every serif setting at -0.07em tracking (weights as they were). */
+   Every serif setting at -0.05em tracking (weights as they were). */
 html body .about-greeting h1,
 html body .about-greeting-title,
 html body .about-section h2,
@@ -17615,7 +17615,7 @@ html body .site-footer-email,
 html body .site-footer-line,
 html body .site-footer-line-muted,
 html body .site-footer-line-solid {
-  letter-spacing: -0.07em;
+  letter-spacing: -0.05em;
 }
 
 /* ── Locale badge (home, above the greeting) ────────────────────────────
@@ -17690,4 +17690,9 @@ body[data-page="home"] .work-column--contrib .work-group-rule {
 /* The About me label's rule sits a little closer to the paragraphs. */
 body[data-page="home"] .work-column--about:not(.work-column--contrib) .work-column-rule {
   margin-bottom: 28px;
+}
+
+/* Project page quotes a size up. */
+html body[data-page="project"] .pc-quote-text {
+  font-size: clamp(19px, 2.6vw, 26px);
 }
