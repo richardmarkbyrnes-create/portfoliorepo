@@ -17646,3 +17646,28 @@ html body .site-footer-btn + .site-footer-btn::before {
   animation: labelCaret 0.7s steps(1) infinite;
 }
 @keyframes labelCaret { 50% { opacity: 0; } }
+
+/* ── Bespoke Serif, tight ─────────────────────────────────────────────────
+   Every serif setting at -0.07em tracking (weights as they were). */
+html body .about-greeting h1,
+html body .about-greeting-title,
+html body .about-section h2,
+html body .flick-play,
+html body .flick-wordmark,
+html body .hero-name,
+html body .hero-title,
+html body .hero-title-muted,
+html body .hero-title-solid,
+html body .pc-lead,
+html body .pc-lead-muted,
+html body .pc-quote-text,
+html body .pc-sketch-caption,
+html body .pc-stat-value,
+html body .project-detail-intro,
+html body .resume-header h1,
+html body .site-footer-email,
+html body .site-footer-line,
+html body .site-footer-line-muted,
+html body .site-footer-line-solid {
+  letter-spacing: -0.07em;
+}
