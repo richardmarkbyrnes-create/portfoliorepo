@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" href="/fonts/BespokeSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Adamina&family=Caveat:wght@400&family=Inter:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=1986">
+  <link rel="stylesheet" href="css/styles.css?v=1992">
 </head>
 <body data-page="home">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -33,6 +33,13 @@
         <div class="home-content-shell">
           <div class="hero-title-wrap">
             <div class="hero-title hero-title--home">
+              <!-- Where I am, the weather there and the local time, live
+                   (main.js initLocaleBadge). -->
+              <div class="locale-badge animate-in" id="locale-badge" aria-label="Amsterdam, Netherlands: local weather and time">
+              <span class="locale-badge-place">Ams, NL</span>
+              <span class="locale-badge-temp" id="locale-temp" aria-live="off"></span>
+              <span class="locale-badge-time" id="locale-time"><span class="locale-badge-h">--</span><span class="locale-badge-colon">:</span><span class="locale-badge-m">--</span></span>
+              </div>
               <h1 class="hero-head animate-in">
                 <span class="hero-name">Heyo, I&rsquo;m Richard<br><span class="hero-title-muted">Product designer at Miro</span></span>
               </h1>
@@ -49,7 +56,7 @@
 
       <section class="work-column work-column--experience work-column--interactive" aria-labelledby="work-heading">
         <div class="work-column-inner">
-          <h2 class="work-section-label animate-in animate-in-delay-3" id="work-heading">Selected work</h2>
+          <h2 class="work-section-label animate-in animate-in-delay-3" id="work-heading">Work</h2>
           <hr class="work-column-rule animate-in" style="animation-delay: calc(var(--fade-step, 0.115s) * 4); opacity: 0" aria-hidden="true">
           <div class="work-list">
             <div class="work-group animate-in" style="animation-delay: calc(var(--fade-step, 0.115s) * 4); opacity: 0">
@@ -271,7 +278,7 @@
   <script src="js/ascii-text-scramble.js?v=5"></script>
   <script src="js/projects.js?v=95"></script>
   <script src="js/project-nav.js?v=148"></script>
-  <script src="js/main.js?v=255"></script>
+  <script src="js/main.js?v=257"></script>
   <script src="js/texture-block.js?v=88"></script>
   <script src="js/footer-orbit.js?v=35"></script>
   <script src="js/magnet-cursor.js?v=4"></script>

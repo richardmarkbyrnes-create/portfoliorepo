@@ -1131,6 +1131,7 @@ function initHeroWeather() {
   }
   if (cached && Date.now() - cached.at < WEATHER_CACHE_MS) {
     apply(cached);
+    document.dispatchEvent(new CustomEvent('amsterdam-weather', { detail: cached }));
     return;
   }
 
@@ -1141,6 +1142,7 @@ function initHeroWeather() {
       if (typeof code !== 'number') return;
       const reading = { word: weatherWordFromCode(code), temp: data.current.temperature_2m ?? null };
       apply(reading);
+      document.dispatchEvent(new CustomEvent('amsterdam-weather', { detail: reading }));
       try {
         sessionStorage.setItem(WEATHER_CACHE_KEY, JSON.stringify({ ...reading, at: Date.now() }));
       } catch (error) {
@@ -1150,6 +1152,54 @@ function initHeroWeather() {
     // Offline or rate-limited: the markup's "sunny" stands, and the tip shows the time alone.
     .catch(() => {});
 }
+
+// Top-left badge: Amsterdam's temperature (from the hero's weather reading)
+// and the local time there, ticking each minute with a blinking colon.
+function initLocaleBadge() {
+  const badge = document.getElementById('locale-badge');
+  if (!badge) return;
+  const temp = document.getElementById('locale-temp');
+  const hh = badge.querySelector('.locale-badge-h');
+  const mm = badge.querySelector('.locale-badge-m');
+  const setTemp = (reading) => {
+    if (!temp || typeof reading?.temp !== 'number') return;
+    temp.textContent = `${Math.round(reading.temp)}°C`;
+    badge.classList.add('has-temp');
+  };
+  let cached = null;
+  try { cached = JSON.parse(sessionStorage.getItem(WEATHER_CACHE_KEY) || 'null'); } catch (e) { cached = null; }
+  if (cached && Date.now() - cached.at < WEATHER_CACHE_MS) {
+    setTemp(cached);
+  } else {
+    // Its own reading (the hero's weather word that used to fetch it is
+    // gone), cached the same way.
+    fetch(WEATHER_URL)
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((data) => {
+        const reading = { word: weatherWordFromCode(data?.current?.weather_code), temp: data?.current?.temperature_2m ?? null };
+        setTemp(reading);
+        try { sessionStorage.setItem(WEATHER_CACHE_KEY, JSON.stringify({ ...reading, at: Date.now() })); } catch (e) { /* storage blocked */ }
+      })
+      .catch(() => {}); // offline: the badge shows place and time alone
+  }
+  document.addEventListener('amsterdam-weather', (e) => setTemp(e.detail));
+  const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Amsterdam', hour: '2-digit', minute: '2-digit', hour12: false });
+  const tick = () => {
+    const parts = fmt.formatToParts(new Date());
+    const h = parts.find((p) => p.type === 'hour')?.value ?? '--';
+    const m = parts.find((p) => p.type === 'minute')?.value ?? '--';
+    if (hh) hh.textContent = h;
+    if (mm) mm.textContent = m;
+    badge.classList.add('is-live');
+  };
+  tick();
+  // Re-tick on the minute, then every minute.
+  const msToMinute = 60000 - (Date.now() % 60000);
+  setTimeout(() => { tick(); setInterval(tick, 60000); }, msToMinute + 50);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
+}
+
+initLocaleBadge();
 
 // Videos can ask for their own playback speed (data-rate="0.85" plays at
 // 85%); set on load and kept when the browser resets it on a new source.
