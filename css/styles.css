@@ -18316,19 +18316,19 @@ html body[data-page="project"] .pc-page .pc-sketch-caption .pc-lead-muted {
   margin-left: 0.25em;
 }
 html body[data-page="project"] .pc-page .pc-sketch-caption {
-  width: 92cqi;
+  width: 84cqi;
 }
 html body[data-page="project"] .pc-page .pc-sketch .pc-sketch-caption,
 html body[data-page="project"] .pc-page .pc-diagram .pc-sketch-caption,
 html body[data-page="project"] .pc-page .pc-sketch--textonly.pc-sketch .pc-sketch-caption {
-  width: 92cqi;
+  width: 84cqi;
   margin-left: calc((100% - 100cqi) / 2);
 }
 html body[data-page="project"] .pc-page .pc-eyebrow {
   width: 100%;
 }
 html body[data-page="project"] .pc-page .pc-desc {
-  width: 92%;
+  width: 84%;
   margin-left: 0;
   margin-right: auto;
 }
@@ -18353,4 +18353,54 @@ html[data-theme="dark"] body[data-project="ask-ai"] .pc-locked .pc-locked-shot {
 }
 html[data-theme="dark"] body[data-project="ask-ai"] .pc-talk .site-footer-line-muted {
   color: color-mix(in srgb, var(--text) 78%, transparent);
+}
+
+/* A section with a label only (Outcome on Ask Insights): no heading under
+   the rule, so the label's own gap is dropped and the body follows. */
+html body[data-page="project"] .pc-page .pc-sketch-caption--label .pc-eyebrow {
+  margin-bottom: 0;
+}
+
+/* Details panel: no texture of its own. The page grain already lies over
+   it, and the second layer was reading as a darker panel than the page. */
+.pc-details-card::after,
+[data-theme="dark"] .pc-details-card::after {
+  display: none;
+}
+.pc-details-card,
+[data-theme="dark"] .pc-details-card {
+  background: var(--bg);
+}
+html body[data-page="project"] .pc-page .pc-sketch:has(.pc-sketch-caption--label) {
+  margin-bottom: 0;
+}
+
+/* The narrowed text blocks sit centred on the column rather than flush
+   left. */
+html body[data-page="project"] .pc-page .pc-sketch-caption {
+  margin-left: auto;
+  margin-right: auto;
+}
+html body[data-page="project"] .pc-page .pc-sketch .pc-sketch-caption,
+html body[data-page="project"] .pc-page .pc-diagram .pc-sketch-caption,
+html body[data-page="project"] .pc-page .pc-sketch--textonly.pc-sketch .pc-sketch-caption {
+  margin-left: calc((100% - 84cqi) / 2);
+  margin-right: 0;
+}
+html body[data-page="project"] .pc-page .pc-desc {
+  margin-left: auto;
+  margin-right: auto;
+}
+@media (max-width: 640px) {
+  html body[data-page="project"] .pc-page .pc-sketch .pc-sketch-caption,
+  html body[data-page="project"] .pc-page .pc-diagram .pc-sketch-caption,
+  html body[data-page="project"] .pc-page .pc-sketch--textonly.pc-sketch .pc-sketch-caption {
+    margin-left: 0;
+  }
+}
+
+/* Ask Insights: the quote's rule now follows the Outcome paragraph, so it
+   takes the same breathing room above as below. */
+body[data-project="ask-ai"] .pc-desc + .pc-rule {
+  margin-top: 64px;
 }
