@@ -456,6 +456,17 @@
   // same hours.
   window.AmsClock = { dayPhase, labelAt };
   const mixHex = (a, b, k) => hex(a).map((v, i) => v + (hex(b)[i] - v) * k);
+  // How far into the day's orange hours a point on the road is: 1 at
+  // eight in the morning or ten at night, fading to 0 by ten in the
+  // morning and eight in the evening (two hours either end of the 08-22
+  // day), eased.
+  function edgeAt(p) {
+    const span = 120 / (DAY_END - DAY_START);
+    const k = Math.max(0, Math.min(1, Math.min(p, 1 - p) / span));
+    // Holds strong through most of the two hours, then lets go.
+    return Math.pow(1 - k, 0.6);
+  }
+  window.AmsClock.edgeAt = edgeAt;
   let phase = dayPhase();
   // The road across the frame: a shallow arc, from just behind the hill
   // on the left to just behind it on the right, highest in the middle.
@@ -477,8 +488,9 @@
       gl.uniform3fv(uSunCol, hex(sun.dark));
       gl.uniform3fv(uDiscCol, hex('#e9e9ec'));
       gl.uniform1f(uMoon, 1);
-      gl.uniform3fv(uTint, hex('#111114'));
-      gl.uniform1f(uTintAmt, phase.night ? 0 : 0.0);
+      // Its dusk is a deeper, ember orange over the dark sky.
+      gl.uniform3fv(uTint, hex('#c4703f'));
+      setHourTint(phase.p);
     } else if (phase.night) {
       // After dark in the light seasons: a moon in a cooler, dimmer sky,
       // dimmest around the middle of the night.
@@ -494,9 +506,16 @@
       gl.uniform3fv(uDiscCol, mixHex(DISCS[name] || DISCS.summer, '#f5bc74', edge * 0.4));
       gl.uniform1f(uMoon, winter ? 1 : 0);
       gl.uniform3fv(uTint, hex('#f0b188'));
-      gl.uniform1f(uTintAmt, 0.07 * edge);
+      setHourTint(phase.p);
     }
     window.__heroClock = phase.label;
+  }
+  // The sky's orange wash for where the sun is on its road (the clock's
+  // place, or wherever the pointer has pulled it): strongest in the first
+  // and last two hours of the day, none through the middle, none at night.
+  function setHourTint(p) {
+    if (phase.night && !isDark()) return;
+    gl.uniform1f(uTintAmt, (isDark() ? 0.3 : 0.38) * edgeAt(p));
   }
   // Re-read the clock every half minute (the sun creeps on by itself).
   setInterval(() => { phase = dayPhase(); setSun(); }, 30000);
@@ -628,6 +647,7 @@
       // sun at that height on its road (nearest point of the arc).
       if (pointer.sunMix < 0.03) {
         window.__heroClock = phase.label;
+        setHourTint(phase.p);
       } else {
         let best = 0; let bestD = Infinity;
         for (let i = 0; i <= 80; i += 1) {
@@ -639,6 +659,7 @@
           if (d < bestD) { bestD = d; best = p; }
         }
         window.__heroClock = labelAt(best, phase.night);
+        setHourTint(best);
       }
     }
   }

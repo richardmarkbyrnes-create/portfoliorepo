@@ -115,6 +115,9 @@
   let phase = window.AmsClock ? window.AmsClock.dayPhase() : null;
   let phaseAt = performance.now();
   let lowK = 0;
+  // And how far into the day's orange hours the sun is (last frame): the
+  // sky warms towards orange in the first and last two hours.
+  let edgeK = 0;
   // Ground heights for this frame: the hill with the grass swaying on top.
   let groundNow = [];
 
@@ -176,10 +179,24 @@
     // The lower the sun sits, the more it and its light go orange; after
     // dark in the light seasons the disc is a moon in moonlight greys.
     const hourPal = (P) => {
-      if (P.moon > 0.5) return P;
+      const e = edgeK;
+      if (P.moon > 0.5) {
+        // Winter: the moon stays, but its sky takes an ember orange at the
+        // ends of the day.
+        return {
+          ...P,
+          glow: mix3(P.glow, [150, 86, 50], e * 0.5),
+          sky: P.sky.map((c, j) => mix3(c, [150, 84, 46], e * (0.42 - j * 0.08))),
+        };
+      }
       if (phase && phase.night) return { ...P, sun: [238, 240, 244], glow: mix3(P.glow, [182, 187, 203], 0.75) };
       const k = lowK * lowK;
-      return { ...P, sun: mix3(P.sun, [242, 150, 88], k * 0.5), glow: mix3(P.glow, [240, 160, 104], k * 0.4) };
+      return {
+        ...P,
+        sun: mix3(P.sun, [242, 150, 88], k * 0.5),
+        glow: mix3(P.glow, [240, 156, 96], Math.min(1, k * 0.4 + e * 0.6)),
+        sky: P.sky.map((c, j) => mix3(c, [243, 168, 104], e * (0.5 - j * 0.09))),
+      };
     };
     const palA = hourPal(sweep ? sweep.from : current);
     const palB = hourPal(sweep ? sweep.to : current);
@@ -251,6 +268,7 @@
     if (phase && window.AmsClock) {
       if (sunPos.hold < 0.03) {
         window.__footerClock = phase.label;
+        edgeK = (phase.night && current.moon < 0.5) ? 0 : (window.AmsClock.edgeAt ? window.AmsClock.edgeAt(phase.p) : 0);
       } else {
         let best = 0; let bestD = Infinity;
         for (let i = 0; i <= 80; i += 1) {
@@ -261,6 +279,7 @@
           if (d < bestD) { bestD = d; best = p; }
         }
         window.__footerClock = window.AmsClock.labelAt(best, phase.night);
+        edgeK = (phase.night && current.moon < 0.5) ? 0 : (window.AmsClock.edgeAt ? window.AmsClock.edgeAt(best) : 0);
       }
     }
     // For the magnet cursor (magnet-cursor.js): the sun in page coordinates.
