@@ -217,8 +217,9 @@
     0 0 0 1px rgba(255, 255, 255, 0.04);
   --location-polaroid-caption-amsterdam: #c7c5cb;
   --location-polaroid-caption-limerick: #b8bdc3;
-  --selection-bg: #f1f1f2;
-  --selection-color: #151516;
+  /* Winter: a white highlight with the text inverted to the page's dark. */
+  --selection-bg: #ffffff;
+  --selection-color: #141416;
 }
 
 [data-theme="pastel-blue"] {
@@ -17745,4 +17746,18 @@ html body[data-page="project"] .pc-quote {
 .site-cursor-time.is-visible {
   opacity: 1;
   translate: 0 0;
+}
+
+/* Winter: every selected run, including links and tinted spans that set
+   their own colour, inverts to dark-on-white. */
+html[data-theme="dark"] ::selection,
+html[data-theme="dark"] *::selection {
+  background-color: #ffffff;
+  color: #141416;
+  -webkit-text-fill-color: #141416;
+}
+html[data-theme="dark"] ::-moz-selection,
+html[data-theme="dark"] *::-moz-selection {
+  background-color: #ffffff;
+  color: #141416;
 }
