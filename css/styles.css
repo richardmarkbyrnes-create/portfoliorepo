@@ -17895,3 +17895,335 @@ body[data-project="ask-ai"].has-hero-hole::before {
   -webkit-mask: none;
   mask: none;
 }
+
+/* ── Ask Insights: the locked tail ─────────────────────────────────────
+   The vision section is gone; one concept shot sits at the foot of the
+   page, blurring and fading out towards the bottom, and the sign-off card
+   lands over it, like a section behind a door. Two copies of the shot: a
+   sharp one that fades, and a blurred one masked in over its lower half. */
+body[data-project="ask-ai"] .pc-locked {
+  position: relative;
+  width: calc(164% * var(--pc-media, 1));
+  max-width: calc(100vw - 64px);
+  align-self: center;
+  margin: 120px 0 0;
+  aspect-ratio: 2842 / 1856;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 30%, rgba(0, 0, 0, 0.75) 55%, rgba(0, 0, 0, 0.4) 80%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 30%, rgba(0, 0, 0, 0.75) 55%, rgba(0, 0, 0, 0.4) 80%, transparent 100%);
+}
+body[data-project="ask-ai"] .pc-locked .pc-locked-shot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  transform: none;
+}
+body[data-project="ask-ai"] .pc-locked .pc-locked-shot--blur {
+  filter: blur(14px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 10%, rgba(0, 0, 0, 0.6) 45%, #000 70%);
+  mask-image: linear-gradient(to bottom, transparent 10%, rgba(0, 0, 0, 0.6) 45%, #000 70%);
+  /* The blur bleeds past the frame; clip it back to the frame's box. */
+  clip-path: inset(0 round 18px);
+}
+/* The sign-off card comes up over the fading shot. */
+body[data-project="ask-ai"] .pc-talk {
+  position: relative;
+  z-index: 2;
+  margin-top: -22vw;
+}
+@media (min-width: 1200px) {
+  body[data-project="ask-ai"] .pc-talk { margin-top: -270px; }
+}
+@media (max-width: 768px) {
+  body[data-project="ask-ai"] .pc-locked { width: 100%; margin-top: 72px; }
+  body[data-project="ask-ai"] .pc-talk { margin-top: -30vw; }
+}
+
+/* A line under the sign-off heading on the project pages. */
+body[data-page="project"] .pc-talk .pc-talk-sub {
+  margin: 14px auto 32px;
+  max-width: 22em;
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  text-align: center;
+  color: color-mix(in srgb, var(--text-body) 70%, transparent);
+}
+body[data-page="project"] .pc-talk .site-footer-line {
+  margin-bottom: 0;
+}
+
+/* The sign-off card as frosted glass, lifted a little off the page: a
+   translucent fill with the page blurred behind it (the concept shot on
+   Ask Insights shows through softly), a hairline edge and a soft shadow. */
+body[data-page="project"] .pc-talk .site-footer-inner {
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  -webkit-backdrop-filter: blur(22px) saturate(1.1);
+  backdrop-filter: blur(22px) saturate(1.1);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--text) 6%, transparent),
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 12px 32px -12px rgba(0, 0, 0, 0.12),
+    0 28px 60px -24px rgba(0, 0, 0, 0.14);
+}
+html[data-theme="dark"] body[data-page="project"] .pc-talk .site-footer-inner {
+  background: color-mix(in srgb, var(--bg) 66%, transparent);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.07),
+    0 1px 2px rgba(0, 0, 0, 0.4),
+    0 12px 32px -12px rgba(0, 0, 0, 0.5),
+    0 28px 60px -24px rgba(0, 0, 0, 0.55);
+}
+
+/* Glassier still: a thinner fill so the page shows through, a faint white
+   sheen across the top edge, and a brighter hairline, like a sheet of
+   frosted glass laid over the shot. */
+body[data-page="project"] .pc-talk .site-footer-inner {
+  background:
+    linear-gradient(165deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.06) 38%, rgba(255, 255, 255, 0) 70%),
+    color-mix(in srgb, var(--bg) 28%, transparent);
+  -webkit-backdrop-filter: blur(10px) saturate(1.15);
+  backdrop-filter: blur(10px) saturate(1.15);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 0 0 1px color-mix(in srgb, var(--text) 7%, transparent),
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 12px 32px -12px rgba(0, 0, 0, 0.12),
+    0 28px 60px -24px rgba(0, 0, 0, 0.14);
+}
+html[data-theme="dark"] body[data-page="project"] .pc-talk .site-footer-inner {
+  background:
+    linear-gradient(165deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 38%, rgba(255, 255, 255, 0) 70%),
+    color-mix(in srgb, var(--bg) 30%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 1px 2px rgba(0, 0, 0, 0.4),
+    0 12px 32px -12px rgba(0, 0, 0, 0.5),
+    0 28px 60px -24px rgba(0, 0, 0, 0.55);
+}
+
+/* The card melts away at its foot: the wrapper takes room for the shadow
+   on every side, then a mask fades everything in it (fill, hairline and
+   shadow alike) to nothing over the lower part. */
+body[data-page="project"] .pc-talk {
+  width: min(776px, calc(100vw - 40px));
+  padding: 0 48px 88px;
+  box-sizing: border-box;
+  /* Fully gone a little above the card's own bottom edge (the wrapper's
+     88px of bottom padding), so no edge or shadow line is left. */
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 184px), rgba(0, 0, 0, 0.5) calc(100% - 138px), transparent calc(100% - 92px));
+  mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 184px), rgba(0, 0, 0, 0.5) calc(100% - 138px), transparent calc(100% - 92px));
+}
+@media (max-width: 640px) {
+  body[data-page="project"] .pc-talk { padding: 0 20px 72px; }
+}
+
+/* Room under the buttons for the card to fade out in, and the buttons
+   themselves stay inside the solid part of the mask. */
+body[data-page="project"] .pc-talk .site-footer-inner {
+  padding-bottom: 96px;
+}
+body[data-page="project"] .pc-talk .site-footer-actions {
+  margin-bottom: 0;
+}
+
+/* ── Sign-off card, reworked ───────────────────────────────────────────
+   Masking the wrapper to fade the card also turned off the frosted blur
+   (a masked ancestor becomes the backdrop's root, so there's nothing
+   behind to blur) and faded the text and buttons with it. The glass is
+   now its own layer under the content (::before) carrying the fill, the
+   backdrop blur, the hairline and its own fade mask; a soft shadow sits on
+   a second layer (::after) with the same fade. The content on top is left
+   alone. */
+body[data-page="project"] .pc-talk,
+html[data-theme="dark"] body[data-page="project"] .pc-talk {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+body[data-page="project"] .pc-talk .site-footer-inner,
+html[data-theme="dark"] body[data-page="project"] .pc-talk .site-footer-inner {
+  position: relative;
+  isolation: isolate;
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+body[data-page="project"] .pc-talk .site-footer-inner > * {
+  position: relative;
+  z-index: 2;
+}
+body[data-page="project"] .pc-talk .site-footer-inner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    linear-gradient(165deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.06) 38%, rgba(255, 255, 255, 0) 70%),
+    color-mix(in srgb, var(--bg) 28%, transparent);
+  -webkit-backdrop-filter: blur(10px) saturate(1.15);
+  backdrop-filter: blur(10px) saturate(1.15);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 0 0 1px color-mix(in srgb, var(--text) 7%, transparent);
+  /* Solid down past the buttons, gone before the card's own bottom edge. */
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 96px), rgba(0, 0, 0, 0.5) calc(100% - 50px), transparent calc(100% - 6px));
+  mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 96px), rgba(0, 0, 0, 0.5) calc(100% - 50px), transparent calc(100% - 6px));
+}
+body[data-page="project"] .pc-talk .site-footer-inner::after {
+  content: "";
+  position: absolute;
+  inset: -36px;
+  z-index: -1;
+  border-radius: 60px;
+  pointer-events: none;
+  background: rgba(0, 0, 0, 0.05);
+  filter: blur(28px);
+  transform: translateY(22px) scale(0.86, 0.84);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 130px), transparent calc(100% - 40px));
+  mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 130px), transparent calc(100% - 40px));
+}
+html[data-theme="dark"] body[data-page="project"] .pc-talk .site-footer-inner::before {
+  background:
+    linear-gradient(165deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 38%, rgba(255, 255, 255, 0) 70%),
+    color-mix(in srgb, var(--bg) 30%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+html[data-theme="dark"] body[data-page="project"] .pc-talk .site-footer-inner::after {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* Frosted glass reverted: the sign-off card is the plain soft grey card
+   again, its grey fading out towards the foot, no blur or shadow. The
+   subtext and the Ask Insights tail stay. */
+body[data-page="project"] .pc-talk,
+html[data-theme="dark"] body[data-page="project"] .pc-talk {
+  width: min(680px, calc(100vw - 40px));
+  padding: 0;
+}
+body[data-page="project"] .pc-talk .site-footer-inner,
+html[data-theme="dark"] body[data-page="project"] .pc-talk .site-footer-inner {
+  padding-bottom: 52px;
+}
+body[data-page="project"] .pc-talk .site-footer-actions {
+  margin-bottom: 56px;
+}
+body[data-page="project"] .pc-talk .site-footer-inner::before,
+html[data-theme="dark"] body[data-page="project"] .pc-talk .site-footer-inner::before {
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--text) 2.5%, transparent), transparent);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+html[data-theme="dark"] body[data-page="project"] .pc-talk .site-footer-inner::before {
+  background: linear-gradient(to bottom, color-mix(in srgb, #ffffff 3%, transparent), transparent);
+}
+body[data-page="project"] .pc-talk .site-footer-inner::after,
+html[data-theme="dark"] body[data-page="project"] .pc-talk .site-footer-inner::after {
+  display: none;
+}
+@media (max-width: 640px) {
+  body[data-page="project"] .pc-talk { padding: 0; }
+  body[data-page="project"] .pc-talk .site-footer-inner { padding-bottom: 40px; }
+}
+
+/* No card behind the sign-off at all on Ask Insights: the concept shot
+   itself goes progressively out of focus under the text (sharp copy
+   fading out as the blurred copy fades in), and the whole thing melts to
+   the page lower down. */
+body[data-project="ask-ai"] .pc-talk .site-footer-inner::before {
+  display: none;
+}
+body[data-project="ask-ai"] .pc-locked {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 45%, rgba(0, 0, 0, 0.7) 65%, rgba(0, 0, 0, 0.3) 85%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 45%, rgba(0, 0, 0, 0.7) 65%, rgba(0, 0, 0, 0.3) 85%, transparent 100%);
+}
+body[data-project="ask-ai"] .pc-locked .pc-locked-shot:not(.pc-locked-shot--blur) {
+  -webkit-mask-image: linear-gradient(to bottom, #000 18%, rgba(0, 0, 0, 0.5) 32%, transparent 48%);
+  mask-image: linear-gradient(to bottom, #000 18%, rgba(0, 0, 0, 0.5) 32%, transparent 48%);
+}
+body[data-project="ask-ai"] .pc-locked .pc-locked-shot--blur {
+  filter: blur(18px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 14%, rgba(0, 0, 0, 0.6) 30%, #000 46%);
+  mask-image: linear-gradient(to bottom, transparent 14%, rgba(0, 0, 0, 0.6) 30%, #000 46%);
+}
+
+/* Project sign-off buttons read as buttons at rest: the home footer's
+   hover wash (6% grey, 12px corners) is their resting state, a shade
+   deeper on hover, and the hairline between them goes. */
+html body[data-page="project"] .pc-talk .site-footer-btn,
+html[data-theme="dark"] body[data-page="project"] .pc-talk .site-footer-btn {
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+  border-radius: 12px;
+}
+@media (hover: hover) {
+  html body[data-page="project"] .pc-talk .site-footer-btn:hover,
+  html[data-theme="dark"] body[data-page="project"] .pc-talk .site-footer-btn:hover {
+    background: color-mix(in srgb, var(--text) 9%, transparent);
+    opacity: 1;
+  }
+}
+html body[data-page="project"] .pc-talk .site-footer-btn + .site-footer-btn::before {
+  display: none;
+}
+
+/* Next-project pill: a right chevron that slides out at its trailing
+   edge once the page has been scrolled to its very end. */
+body[data-page="project"] .pc-next-pill--card .pc-next-chev {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 0;
+  height: 20px;
+  margin-right: 0;
+  opacity: 0;
+  overflow: hidden;
+  color: var(--text-light);
+  translate: -6px 0;
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), margin 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, translate 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+body[data-page="project"] .pc-next-pill--card .pc-next-chev svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+body[data-page="project"] .pc-next-pill--card.is-at-end .pc-next-chev {
+  width: 20px;
+  margin-left: 10px;
+  margin-right: -16px;
+  opacity: 1;
+  translate: 0 0;
+}
+body[data-page="project"] .pc-next-pill--card.is-at-end:hover .pc-next-chev {
+  translate: 3px 0;
+  color: var(--text);
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="project"] .pc-next-pill--card .pc-next-chev { transition: none; }
+}
+
+/* Sign-off: the subtext lighter, and a faint rule between it and the
+   buttons. */
+body[data-page="project"] .pc-talk .pc-talk-sub {
+  font-weight: 300;
+  color: color-mix(in srgb, var(--text-body) 62%, transparent);
+  margin-bottom: 0;
+}
+body[data-page="project"] .pc-talk .pc-talk-sub::after {
+  content: "";
+  display: block;
+  /* As wide as the pair of buttons under it. */
+  width: 210px;
+  max-width: 100%;
+  height: 1px;
+  margin: 26px auto 26px;
+  background: color-mix(in srgb, var(--text) 14%, transparent);
+}

@@ -878,7 +878,7 @@ function initQuoteReveal(el) {
         let hintTimer = null;
         // Ask Insights runs longer (the folded Vision work deck sits under the
         // quote), so its pill shows up sooner in the scroll.
-        const revealDistance = document.body.dataset.project === 'ask-ai' ? 1500 : 760;
+        const revealDistance = document.body.dataset.project === 'ask-ai' ? 900 : 420;
         const revealNext = () => {
           const nearBottom = window.innerHeight + window.scrollY
             >= document.documentElement.scrollHeight - revealDistance;
@@ -980,11 +980,13 @@ function initQuoteReveal(el) {
         // Dock the pill to the bottom of the screen once the user scrolls into the
         // last 20% of the page (CSS handles the magnetic slide-in). Ask Insights
         // is a long page, so its pill docks much sooner, from 40% down.
-        const dockAt = document.body.dataset.project === 'ask-ai' ? 0.4 : 0.8;
+        const dockAt = document.body.dataset.project === 'ask-ai' ? 0.6 : 0.9;
         const updatePillDock = () => {
           const bottom = window.scrollY + window.innerHeight;
           const height = document.documentElement.scrollHeight;
           nextPill.classList.toggle('is-docked', bottom >= height * dockAt);
+          // Right at the foot of the page a chevron slides out on the pill.
+          nextPill.classList.toggle('is-at-end', bottom >= height - 24);
         };
         window.addEventListener('scroll', updatePillDock, { passive: true });
         window.addEventListener('resize', updatePillDock);
