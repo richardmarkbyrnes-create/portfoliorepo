@@ -488,9 +488,9 @@
       gl.uniform3fv(uSunCol, hex(sun.dark));
       gl.uniform3fv(uDiscCol, hex('#e9e9ec'));
       gl.uniform1f(uMoon, 1);
-      // Its dusk is a deeper, ember orange over the dark sky.
-      gl.uniform3fv(uTint, hex('#c4703f'));
-      setHourTint(phase.p);
+      // No hour wash in winter: the dark sky stays as it is.
+      gl.uniform3fv(uTint, hex('#111114'));
+      gl.uniform1f(uTintAmt, 0);
     } else if (phase.night) {
       // After dark in the light seasons: a moon in a cooler, dimmer sky,
       // dimmest around the middle of the night.
@@ -514,8 +514,8 @@
   // place, or wherever the pointer has pulled it): strongest in the first
   // and last two hours of the day, none through the middle, none at night.
   function setHourTint(p) {
-    if (phase.night && !isDark()) return;
-    gl.uniform1f(uTintAmt, (isDark() ? 0.3 : 0.38) * edgeAt(p));
+    if (phase.night || isDark()) return;
+    gl.uniform1f(uTintAmt, 0.38 * edgeAt(p));
   }
   // Re-read the clock every half minute (the sun creeps on by itself).
   setInterval(() => { phase = dayPhase(); setSun(); }, 30000);
