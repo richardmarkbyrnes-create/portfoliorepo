@@ -18227,3 +18227,130 @@ body[data-page="project"] .pc-talk .pc-talk-sub::after {
   margin: 26px auto 26px;
   background: color-mix(in srgb, var(--text) 14%, transparent);
 }
+
+/* ── Project text sections, in the home page's dress ──────────────────
+   Each Problem / Solution / Learning block takes the home page's section
+   header: a 12px block-caps label with a mono number at the far right,
+   a dashed rule under it, and the heading and body text left-aligned at
+   the full column width, the body in the About me paragraph's size and
+   tone. */
+body[data-page="project"] .pc-page {
+  counter-reset: pcsec;
+}
+html body[data-page="project"] .pc-sketch-caption {
+  text-align: left;
+  max-width: none;
+  width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+}
+/* Inside a figure (86% of the column) the caption is widened back out to
+   the full column. */
+body[data-page="project"] .pc-page {
+  container-type: inline-size;
+}
+html body[data-page="project"] .pc-page .pc-sketch .pc-sketch-caption,
+html body[data-page="project"] .pc-page .pc-diagram .pc-sketch-caption,
+html body[data-page="project"] .pc-page .pc-sketch--textonly.pc-sketch .pc-sketch-caption {
+  width: 100cqi;
+  max-width: none;
+  margin-left: calc((100% - 100cqi) / 2);
+  margin-right: 0;
+}
+html body[data-page="project"] .pc-eyebrow {
+  counter-increment: pcsec;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0 0 28px;
+  padding: 0 0 32px;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  background-image: repeating-linear-gradient(to right,
+    color-mix(in srgb, var(--text) var(--work-rule-mix, 5%), transparent) 0 3px,
+    transparent 3px 9px);
+  background-size: 100% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+}
+html body[data-page="project"] .pc-eyebrow::after {
+  content: attr(data-num);
+  font-family: ui-monospace, 'SF Mono', Menlo, 'JetBrains Mono', Consolas, monospace;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: color-mix(in srgb, var(--text-light) 75%, transparent);
+}
+/* The body text: full column, the About me paragraph's measure and tone. */
+html body[data-page="project"] .pc-desc {
+  max-width: none;
+  width: 100%;
+  margin-top: 28px;
+  font-size: 14px;
+  line-height: 1.65;
+  letter-spacing: -0.015em;
+  color: var(--text-light);
+  text-align: justify;
+}
+@media (max-width: 640px) {
+  html body[data-page="project"] .pc-page .pc-sketch-caption,
+  html body[data-page="project"] .pc-page .pc-sketch .pc-sketch-caption,
+  html body[data-page="project"] .pc-page .pc-diagram .pc-sketch-caption,
+  html body[data-page="project"] .pc-page .pc-sketch--textonly.pc-sketch .pc-sketch-caption {
+    width: 100%;
+    margin-left: 0;
+  }
+}
+
+/* The italic sub-line runs on from the heading on the same line, and the
+   text blocks are a touch narrower than the column (92%) while the label
+   row and its rule still span the full column. */
+html body[data-page="project"] .pc-page .pc-sketch-caption .pc-lead-muted {
+  display: inline;
+  margin-left: 0.25em;
+}
+html body[data-page="project"] .pc-page .pc-sketch-caption {
+  width: 92cqi;
+}
+html body[data-page="project"] .pc-page .pc-sketch .pc-sketch-caption,
+html body[data-page="project"] .pc-page .pc-diagram .pc-sketch-caption,
+html body[data-page="project"] .pc-page .pc-sketch--textonly.pc-sketch .pc-sketch-caption {
+  width: 92cqi;
+  margin-left: calc((100% - 100cqi) / 2);
+}
+html body[data-page="project"] .pc-page .pc-eyebrow {
+  width: 100cqi;
+}
+html body[data-page="project"] .pc-page .pc-desc {
+  width: 92%;
+  margin-left: 0;
+  margin-right: auto;
+}
+@media (max-width: 640px) {
+  html body[data-page="project"] .pc-page .pc-sketch-caption,
+  html body[data-page="project"] .pc-page .pc-sketch .pc-sketch-caption,
+  html body[data-page="project"] .pc-page .pc-diagram .pc-sketch-caption,
+  html body[data-page="project"] .pc-page .pc-sketch--textonly.pc-sketch .pc-sketch-caption,
+  html body[data-page="project"] .pc-page .pc-eyebrow,
+  html body[data-page="project"] .pc-page .pc-desc {
+    width: 100%;
+    margin-left: 0;
+  }
+}
+
+/* Winter: the shot behind the Ask Insights sign-off is mostly white UI,
+   so it's dimmed well down and the sign-off's muted line lifted, to keep
+   "Want a deeper dive?" readable over it. */
+html[data-theme="dark"] body[data-project="ask-ai"] .pc-locked .pc-locked-shot {
+  /* On the shots, not the wrapper: its entrance animation holds opacity. */
+  opacity: 0.38;
+}
+html[data-theme="dark"] body[data-project="ask-ai"] .pc-talk .site-footer-line-muted {
+  color: color-mix(in srgb, var(--text) 78%, transparent);
+}
