@@ -1206,15 +1206,16 @@ function initLocaleBadge() {
 
 initLocaleBadge();
 
-// The greeting says hello a few ways before settling: Heyo, Hola, 你好,
-// then Hoi (the page's own word, so that's what shows without script). Each word swaps in with a short lift and unblur, and the span
+// The greeting starts on Hoi (the page's own word) and says hello a few
+// more ways, Hola, 你好, before settling on Heyo. Each word swaps in with a short lift and unblur, and the span
 // is given each word's measured width (transitioned, CSS) so the rest of
 // the line slides over to fit rather than jumping.
 function initHeroGreeting() {
   const hi = document.querySelector('.hero-hi');
-  if (!hi || prefersReducedMotion()) return;
-  const words = ['Heyo', 'Hola', '你好', 'Hoi'];
-  const finalWord = hi.textContent;
+  if (!hi) return;
+  const words = ['Hola', '你好', 'Heyo'];
+  const finalWord = words[words.length - 1];
+  if (prefersReducedMotion()) { hi.textContent = finalWord; return; }
   // Measure each word in the same type.
   const probe = hi.cloneNode(false);
   probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;width:auto;min-width:0;transition:none';
