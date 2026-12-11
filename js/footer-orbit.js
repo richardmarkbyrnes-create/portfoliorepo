@@ -180,15 +180,8 @@
     // dark in the light seasons the disc is a moon in moonlight greys.
     const hourPal = (P) => {
       const e = edgeK;
-      if (P.moon > 0.5) {
-        // Winter: the moon stays, but its sky takes an ember orange at the
-        // ends of the day.
-        return {
-          ...P,
-          glow: mix3(P.glow, [150, 86, 50], e * 0.5),
-          sky: P.sky.map((c, j) => mix3(c, [150, 84, 46], e * (0.42 - j * 0.08))),
-        };
-      }
+      // Winter is left as it is: no hour wash over the dark sky.
+      if (P.moon > 0.5) return P;
       if (phase && phase.night) return { ...P, sun: [238, 240, 244], glow: mix3(P.glow, [182, 187, 203], 0.75) };
       const k = lowK * lowK;
       return {
