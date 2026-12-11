@@ -110,6 +110,11 @@
   // The sun, in cell coordinates: where it is, where it's heading, and how
   // far the pointer has taken it from its resting place.
   const sunPos = { x: 0, y: 0, tx: 0, ty: 0, hold: 0, target: 0 };
+  // The time of day (texture-block.js's clock), re-read now and then, and
+  // how low the sun sat last frame (0 high, 1 on the water) for its colour.
+  let phase = window.AmsClock ? window.AmsClock.dayPhase() : null;
+  let phaseAt = performance.now();
+  let lowK = 0;
   // Ground heights for this frame: the hill with the grass swaying on top.
   let groundNow = [];
 
@@ -168,8 +173,16 @@
       if (k >= 1) { current = sweep.to; sweep = null; prog = 1; }
     }
     const front = -0.15 + 1.45 * prog;
-    const palA = sweep ? sweep.from : current;
-    const palB = sweep ? sweep.to : current;
+    // The lower the sun sits, the more it and its light go orange; after
+    // dark in the light seasons the disc is a moon in moonlight greys.
+    const hourPal = (P) => {
+      if (P.moon > 0.5) return P;
+      if (phase && phase.night) return { ...P, sun: [238, 240, 244], glow: mix3(P.glow, [182, 187, 203], 0.75) };
+      const k = lowK * lowK;
+      return { ...P, sun: mix3(P.sun, [242, 150, 88], k * 0.5), glow: mix3(P.glow, [240, 160, 104], k * 0.4) };
+    };
+    const palA = hourPal(sweep ? sweep.from : current);
+    const palB = hourPal(sweep ? sweep.to : current);
     // How far the new season has got at column x (0 old, 1 new), and the
     // swell at the front, 0-1.
     const wipeAt = (x, y) => {
@@ -208,8 +221,19 @@
     const R = Math.max(5, Math.round(ch * 0.12));
     // The sun's resting place: over the middle, a little over half its
     // disc above the water, bobbing very slowly, rising with the scroll.
-    const homeX = cw / 2;
-    const homeY = horizon - (R * 0.15 - Math.sin(t * 0.25) * 1.5) - par * R * 4.2;
+    // It keeps Amsterdam's hours (the clock shared by texture-block.js):
+    // up on the left at sunrise, highest over the middle at noon, down on
+    // the right at sunset, and the moon on the same road by night.
+    if (window.AmsClock && performance.now() - phaseAt > 30000) { phase = window.AmsClock.dayPhase(); phaseAt = performance.now(); }
+    const arcTop = ch * 0.42 + R * 0.6;
+    // Across the middle of the frame only: the canvas runs the page's
+    // width but the picture is the dome over the text column, and the
+    // edges fade to the page.
+    const domeHalf = Math.min(cw * 0.5, 300 / CELL);
+    const arcX = (p) => cw / 2 + (p - 0.5) * domeHalf * 1.1;
+    const arcY = (p) => horizon + R * 0.6 - Math.sin(p * Math.PI) * arcTop;
+    const homeX = phase ? arcX(phase.p) : cw / 2;
+    const homeY = (phase ? arcY(phase.p) : horizon - R * 0.15) + Math.sin(t * 0.25) * 1.5 - par * R * 4.2;
     // Hovering carries it after the pointer; it eases back when the
     // pointer leaves.
     sunPos.hold += (sunPos.target - sunPos.hold) * 0.06;
@@ -219,6 +243,26 @@
     sunPos.y += (aimY - sunPos.y) * 0.12;
     const sx = Math.round(sunPos.x);
     const sy = Math.round(sunPos.y);
+    // The clock pill (magnet-cursor.js) reads the hour off the sun: the
+    // real time while it rests, and once it's been pulled, the time it
+    // would be with the sun at that height on its road (the nearest point
+    // of the arc, so dragging it up runs towards noon and down towards
+    // dawn or dusk, whichever side it's on).
+    if (phase && window.AmsClock) {
+      if (sunPos.hold < 0.03) {
+        window.__footerClock = phase.label;
+      } else {
+        let best = 0; let bestD = Infinity;
+        for (let i = 0; i <= 80; i += 1) {
+          const p = i / 80;
+          const ddx = (arcX(p) - sunPos.x) / cw;
+          const ddy = (arcY(p) - sunPos.y) / ch;
+          const d = ddx * ddx + ddy * ddy;
+          if (d < bestD) { bestD = d; best = p; }
+        }
+        window.__footerClock = window.AmsClock.labelAt(best, phase.night);
+      }
+    }
     // For the magnet cursor (magnet-cursor.js): the sun in page coordinates.
     {
       const r = canvas.getBoundingClientRect();
@@ -229,6 +273,7 @@
     const exposure = Math.min(1, Math.max(0, (horizon - sy + R) / (2 * R)));
     const low = 1 - Math.min(1, Math.max(0, (horizon - sy) / (R * 3)));
     const high = Math.min(1, Math.max(0, (horizon - sy - R) / (ch * 0.45)));
+    lowK = 1 - high;
     const breathe = 1 + 0.03 * Math.sin(t * 0.45);
     const glowR = ch * (0.6 + 0.3 * low) * breathe * (0.5 + 0.5 * exposure);
     const cx = cw / 2;

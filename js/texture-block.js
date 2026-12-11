@@ -49,6 +49,13 @@
     uniform float sunMix;
     // The disc's own colour (the footer plate's, per season).
     uniform vec3 discCol;
+    // The sun's resting place by the clock in Amsterdam: x across the frame
+    // (east to west) and its lift above the ground line there, negative once
+    // it has set. And a wash over the whole field for the hour: warm at the
+    // ends of the day, cool and dim at night.
+    uniform vec2 sunHome;
+    uniform vec3 tint;
+    uniform float tintAmt;
 
     float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
     float noise(vec2 p) {
@@ -163,13 +170,18 @@
       // over it and sink away from it as the land moves; it drifts a touch
       // on its own and bobs very slowly. Its glow warms the sky around it.
       // The sun's resting place: over the middle, just clear of the hill.
-      float n1c0 = fbm(vec2(0.5 * aspect * 0.55 + s, s * 0.6)) - 0.44;
-      float n2c0 = fbm(vec2(0.5 * aspect * 1.1 - s * 1.3, 7.0 + s * 0.4)) - 0.44;
-      float bendc = sin(0.5 * (2.2 + sin(t * 0.05) * 1.2) + t * 0.08 + 1.5) * (0.2 + 0.16 * sin(t * 0.07 + 0.7));
-      float swingc = n1c0 * 0.9 + n2c0 * 0.12 + bendc;
+      // Where it rests follows the time of day (sunHome, from the page's
+      // clock): rising on the left in the morning, high over the middle at
+      // noon, sinking on the right towards evening; the moon the same by night.
+      float hx = sunHome.x;
+      float n1c0 = fbm(vec2(hx * aspect * 0.55 + s, s * 0.6)) - 0.44;
+      float n2c0 = fbm(vec2(hx * aspect * 1.1 - s * 1.3, 7.0 + s * 0.4)) - 0.44;
+      float tiltc = (hx - 0.5) * sin(ang) * 0.9;
+      float bendc = sin(hx * (2.2 + sin(t * 0.05) * 1.2) + t * 0.08 + 1.5) * (0.2 + 0.16 * sin(t * 0.07 + 0.7));
+      float swingc = n1c0 * 0.9 + n2c0 * 0.12 + tiltc + bendc;
       swingc = swingc / (1.0 + abs(swingc) / 0.16);
       float groundc = 0.42 + swingc - (1.0 - rise) * 0.35;
-      vec2 home = vec2(0.5 + sin(t * 0.02) * 0.04, groundc + 0.02 + sin(t * 0.05) * 0.01);
+      vec2 home = vec2(hx + sin(t * 0.02) * 0.015, groundc + sunHome.y + sin(t * 0.05) * 0.008);
       // Hovering carries it off after the pointer.
       vec2 sunAt = mix(home, sunPtr, sunMix);
       float sunR = 0.085;
@@ -186,9 +198,16 @@
       // How low it sits: light reddens and spreads along the ground as it
       // nears the horizon, and fades as it sets.
       float low = 1.0 - smoothstep(0.0, 0.25, sunAt.y - groundS);
+      // The lower it hangs, the more the sun and its light lean to orange
+      // (not the moon).
+      float lowK = low * low * (1.0 - moon);
+      vec3 sunCol = mix(sunCol, vec3(0.95, 0.62, 0.38), lowK * 0.4);
+      vec3 discCol = mix(discCol, vec3(0.96, 0.74, 0.44), lowK * 0.45);
       vec2 ds = (uv - sunAt) * vec2(aspect, 1.0);
       float dsun = length(ds);
       float sky = step(0.0, h0);
+      // The hour's wash: over the sky mostly, a little on the land.
+      col = mix(col, tint, tintAmt * mix(0.45, 1.0, sky));
       // Sky glow: a halo round the disc, bigger and warmer when low.
       float glow = exp(-dsun * dsun * mix(9.0, 5.0, low)) * mix(0.55, 0.22, moon) * (0.35 + 0.65 * exposure) * sky;
       col = mix(col, sunCol, glow);
@@ -333,6 +352,9 @@
   const uSunPtr = u('sunPtr');
   const uSunMix = u('sunMix');
   const uDiscCol = u('discCol');
+  const uSunHome = u('sunHome');
+  const uTint = u('tint');
+  const uTintAmt = u('tintAmt');
   // The disc per season, the footer's: pale gold by day, the moon's
   // off-white at night.
   const DISCS = { spring: '#f8e9b1', summer: '#fae09e', autumn: '#f1cb99', winter: '#f1cb99' };
@@ -388,13 +410,96 @@
     gl.uniform1f(uGrain, 0.0);
     setSun();
   }
+  // ── The clock in Amsterdam ──────────────────────────────────────────
+  // The sun's resting place follows the real time of day there, over a
+  // fixed day of 08:00 to 22:00: it comes up on the left at eight, stands
+  // highest over the middle at three, and goes down on the right at ten.
+  // Through the night (ten to eight) the moon takes the same road.
+  const AMS = { tz: 'Europe/Amsterdam' };
+  const DAY_START = 8 * 60;
+  const DAY_END = 22 * 60;
+  const clockFmt = new Intl.DateTimeFormat('en-GB', { timeZone: AMS.tz, hour: '2-digit', minute: '2-digit', hour12: false });
+  function amsNow(date = new Date()) {
+    const parts = Object.fromEntries(clockFmt.formatToParts(date).map((p) => [p.type, p.value]));
+    const hour = parseInt(parts.hour, 10) % 24;
+    const minutes = hour * 60 + parseInt(parts.minute, 10);
+    return { minutes, label: `${String(hour).padStart(2, '0')}:${parts.minute}` };
+  }
+  function sunTimes() {
+    return { rise: DAY_START, set: DAY_END };
+  }
+  // Where along its road the disc is (0 rising, 1 setting), whether it's
+  // the moon's turn, and the clock reading.
+  function dayPhase() {
+    const now = amsNow();
+    const { rise, set } = sunTimes();
+    let p; let night;
+    if (now.minutes >= rise && now.minutes <= set) {
+      p = (now.minutes - rise) / Math.max(1, set - rise);
+      night = false;
+    } else {
+      const since = now.minutes > set ? now.minutes - set : now.minutes + 1440 - set;
+      p = since / Math.max(1, 1440 - (set - rise));
+      night = true;
+    }
+    return { p: Math.max(0, Math.min(1, p)), night, label: now.label };
+  }
+  // The clock reading for a point along the road (0 rising, 1 setting),
+  // by day or by night: what time it would be with the sun there.
+  function labelAt(p, night) {
+    const { rise, set } = sunTimes();
+    const m = night ? set + p * (1440 - (set - rise)) : rise + p * (set - rise);
+    const mm = ((Math.round(m) % 1440) + 1440) % 1440;
+    return `${String(Math.floor(mm / 60)).padStart(2, '0')}:${String(mm % 60).padStart(2, '0')}`;
+  }
+  // Shared with the footer landscape (footer-orbit.js), which keeps the
+  // same hours.
+  window.AmsClock = { dayPhase, labelAt };
+  const mixHex = (a, b, k) => hex(a).map((v, i) => v + (hex(b)[i] - v) * k);
+  let phase = dayPhase();
+  // The road across the frame: a shallow arc, from just behind the hill
+  // on the left to just behind it on the right, highest in the middle.
+  function homeFor(ph) {
+    const x = 0.16 + ph.p * 0.68;
+    const lift = -0.13 + Math.sin(ph.p * Math.PI) * 0.46;
+    return { x, lift };
+  }
   function setSun() {
     const name = seasonFromTheme();
     const sun = SUNS[name] || SUNS.summer;
-    gl.uniform3fv(uSunCol, hex(isDark() ? sun.dark : sun.light));
-    gl.uniform3fv(uDiscCol, hex(isDark() ? '#e9e9ec' : (DISCS[name] || DISCS.summer)));
-    gl.uniform1f(uMoon, name === 'winter' ? 1 : 0);
+    const home = homeFor(phase);
+    gl.uniform2f(uSunHome, home.x, home.lift);
+    const winter = name === 'winter';
+    // How near the ends of the day: 1 at sunrise or sunset, 0 at noon.
+    const edge = Math.pow(1 - Math.sin(phase.p * Math.PI), 1.5);
+    if (isDark()) {
+      // Winter: the moon all day, in its own greys.
+      gl.uniform3fv(uSunCol, hex(sun.dark));
+      gl.uniform3fv(uDiscCol, hex('#e9e9ec'));
+      gl.uniform1f(uMoon, 1);
+      gl.uniform3fv(uTint, hex('#111114'));
+      gl.uniform1f(uTintAmt, phase.night ? 0 : 0.0);
+    } else if (phase.night) {
+      // After dark in the light seasons: a moon in a cooler, dimmer sky,
+      // dimmest around the middle of the night.
+      gl.uniform3fv(uSunCol, hex('#b6bbcb'));
+      gl.uniform3fv(uDiscCol, hex('#eef0f4'));
+      gl.uniform1f(uMoon, 1);
+      gl.uniform3fv(uTint, hex('#6f778f'));
+      gl.uniform1f(uTintAmt, 0.1 + 0.08 * Math.sin(phase.p * Math.PI));
+    } else {
+      // Daylight: the season's sun, blushing towards orange and casting a
+      // warm wash when it's low, clean and pale at midday.
+      gl.uniform3fv(uSunCol, mixHex(sun.light, '#f2a878', edge * 0.3));
+      gl.uniform3fv(uDiscCol, mixHex(DISCS[name] || DISCS.summer, '#f5bc74', edge * 0.4));
+      gl.uniform1f(uMoon, winter ? 1 : 0);
+      gl.uniform3fv(uTint, hex('#f0b188'));
+      gl.uniform1f(uTintAmt, 0.07 * edge);
+    }
+    window.__heroClock = phase.label;
   }
+  // Re-read the clock every half minute (the sun creeps on by itself).
+  setInterval(() => { phase = dayPhase(); setSun(); }, 30000);
   setUniforms(current);
   gl.uniform1f(uDir, 1);
 
@@ -513,9 +618,28 @@
     // its resting place over the middle, or the pointer once it has taken it.
     if (!noDetails) {
       const r = canvas.getBoundingClientRect();
-      const sx = 0.5 + (px - 0.5) * pointer.sunMix;
-      const sy = 0.44 + (py - 0.44) * pointer.sunMix;
+      const home = homeFor(phase);
+      const hyv = 0.42 + home.lift;
+      const sx = home.x + (px - home.x) * pointer.sunMix;
+      const sy = hyv + (py - hyv) * pointer.sunMix;
       window.__heroSun = { x: r.left + sx * r.width, y: r.top + (1 - sy) * r.height };
+      // The clock pill reads the hour off the sun: the real time while it
+      // rests, and once the pointer has it, the time it would be with the
+      // sun at that height on its road (nearest point of the arc).
+      if (pointer.sunMix < 0.03) {
+        window.__heroClock = phase.label;
+      } else {
+        let best = 0; let bestD = Infinity;
+        for (let i = 0; i <= 80; i += 1) {
+          const p = i / 80;
+          const h = homeFor({ p });
+          const ddx = h.x - sx;
+          const ddy = (0.42 + h.lift) - sy;
+          const d = ddx * ddx + ddy * ddy;
+          if (d < bestD) { bestD = d; best = p; }
+        }
+        window.__heroClock = labelAt(best, phase.night);
+      }
     }
   }
   // The field leans away from the pointer only where the "Play?" pill shows

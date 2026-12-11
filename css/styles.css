@@ -17718,3 +17718,31 @@ html body[data-page="project"] .pc-quote {
     margin-bottom: var(--pc-scale-gap, 0px);
   }
 }
+
+/* ── Clock pill beside the grab, over the hero landscape ───────────────
+   The time in Amsterdam, which sets where the hero's sun (or moon) rests.
+   Sits off the hand's lower right and doesn't turn with it. */
+.site-cursor-time {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 700;
+  pointer-events: none;
+  padding: 3px 8px 3px;
+  border-radius: 999px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  line-height: 14px;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--bg);
+  background: var(--text);
+  opacity: 0;
+  translate: 0 -2px;
+  transition: opacity 0.16s ease, translate 0.16s ease;
+  will-change: transform;
+}
+.site-cursor-time.is-visible {
+  opacity: 1;
+  translate: 0 0;
+}

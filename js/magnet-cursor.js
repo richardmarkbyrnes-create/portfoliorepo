@@ -63,6 +63,17 @@
   el.innerHTML = `<span class="site-cursor-face site-cursor-arrow"><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='26' height='26'><path d='M5.5 3.2l13.2 11.1h-6.9l4.1 8.3-2.8 1.3-4-8.4-4.6 4.9z' fill='#fff' stroke='#111' stroke-width='1.5' stroke-linejoin='round'/></svg></span><span class="site-cursor-face site-cursor-pointer"><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='30' height='30'><path d='M9.4 2.6c-.9 0-1.6.7-1.6 1.6v8.3l-1.5-1.9c-.6-.8-1.7-.9-2.4-.3-.7.6-.8 1.6-.3 2.3l3.6 5.3c1 1.5 2.7 2.4 4.5 2.4h3.2c2.6 0 4.7-2.1 4.7-4.7v-4.4c0-.9-.7-1.6-1.6-1.6s-1.6.7-1.6 1.6v-.6c0-.9-.7-1.6-1.6-1.6s-1.6.7-1.6 1.6v-.9c0-.9-.7-1.6-1.6-1.6S11 8.9 11 9.8V4.2c0-.9-.7-1.6-1.6-1.6z' fill='#fff' stroke='#111' stroke-width='1.4' stroke-linejoin='round'/></svg></span><span class="site-cursor-face site-cursor-grab"><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='32' height='32'><path d='M6.2 8.6c-.9-.3-1.9.3-1.9 1.3 0 .4.1.7.3 1l1.9 2.8c.2.4.3.8.3 1.2v1.6c0 2.3 1.9 4.2 4.2 4.2h4.4c2.3 0 4.2-1.9 4.2-4.2v-5.2c0-.9-.7-1.6-1.6-1.6s-1.6.7-1.6 1.6V9.9c0-.9-.7-1.6-1.6-1.6s-1.6.7-1.6 1.6V9.2c0-.9-.7-1.6-1.6-1.6s-1.6.7-1.6 1.6v.9c0-.9-.7-1.6-1.6-1.6s-1.6.7-1.6 1.6v1.1l-1.4-2.3c-.1-.2-.2-.3-.3-.3z' fill='#fff' stroke='#111' stroke-width='1.3' stroke-linejoin='round'/><path d='M10.3 13.2v3.1M12.9 13.2v3.1M15.5 13.2v3.1' stroke='#111' stroke-width='1.2' stroke-linecap='round'/></svg></span>`;
   el.dataset.mode = 'arrow';
   document.body.appendChild(el);
+  // Over the hero landscape the grab carries a small pill with the time in
+  // Amsterdam, the clock its sun is set by (texture-block.js publishes the
+  // reading; the pill keeps its own in case the shader isn't running).
+  const clock = document.createElement('div');
+  clock.className = 'site-cursor-time';
+  clock.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(clock);
+  const clockFmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Amsterdam', hour: '2-digit', minute: '2-digit', hour12: false });
+  const readClock = () => (over === footer ? window.__footerClock : window.__heroClock) || clockFmt.format(new Date());
+  function tickClock() { clock.textContent = readClock(); }
+  setInterval(tickClock, 15000);
   document.documentElement.classList.add('has-site-cursor');
 
   const CLICKABLE = 'a, button, [role="button"], [role="menuitem"], [role="menuitemradio"], label, select, summary, [tabindex]:not([tabindex="-1"]), .work-row-main';
@@ -75,6 +86,7 @@
   let hx = 0; let hy = 0;                  // where the cursor is drawn
   let mode = 'arrow';
   let over = null;                         // which landscape, for the grab
+  tickClock();
   let angle = BASE;
   let raf = 0;
   let shown = false;
@@ -92,7 +104,7 @@
     if (next === mode) return;
     mode = next;
     el.dataset.mode = mode;
-    if (mode !== 'grab') angle = BASE;
+    if (mode !== 'grab') { angle = BASE; clock.classList.remove('is-visible'); }
   }
   function classify(target) {
     if (!target || !(target instanceof Element)) return setMode('arrow');
@@ -127,6 +139,14 @@
       rot = angle - BASE;
     }
     el.style.transform = `translate(${hx}px, ${hy}px) rotate(${rot}deg)`;
+    const showClock = mode === 'grab' && !!over && !el.classList.contains('is-hidden') && shown;
+    clock.classList.toggle('is-visible', showClock);
+    if (showClock) {
+      clock.style.transform = `translate(${hx + 20}px, ${hy + 14}px)`;
+      // Over the footer the reading follows the sun as it's pulled.
+      const txt = readClock();
+      if (clock.textContent !== txt) clock.textContent = txt;
+    }
     const settled = Math.abs(px - hx) < 0.2 && Math.abs(py - hy) < 0.2 && mode !== 'grab';
     raf = settled ? 0 : requestAnimationFrame(frame);
   }
@@ -144,7 +164,7 @@
   }, { passive: true });
   document.addEventListener('pointerdown', () => el.classList.add('is-down'));
   document.addEventListener('pointerup', () => el.classList.remove('is-down'));
-  document.addEventListener('pointerleave', () => { shown = false; el.classList.remove('is-visible'); });
+  document.addEventListener('pointerleave', () => { shown = false; el.classList.remove('is-visible'); clock.classList.remove('is-visible'); });
   document.documentElement.addEventListener('mouseleave', () => { shown = false; el.classList.remove('is-visible'); });
   window.addEventListener('blur', () => { shown = false; el.classList.remove('is-visible'); });
 })();
