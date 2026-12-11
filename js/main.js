@@ -1206,6 +1206,39 @@ function initLocaleBadge() {
 
 initLocaleBadge();
 
+// The greeting says hello a few ways before settling: Heyo, Hola, 你好,
+// then Hoi (the page's own word, so that's what shows without script). Each word swaps in with a short lift and unblur, and the span
+// is given each word's measured width (transitioned, CSS) so the rest of
+// the line slides over to fit rather than jumping.
+function initHeroGreeting() {
+  const hi = document.querySelector('.hero-hi');
+  if (!hi || prefersReducedMotion()) return;
+  const words = ['Heyo', 'Hola', '你好', 'Hoi'];
+  const finalWord = hi.textContent;
+  // Measure each word in the same type.
+  const probe = hi.cloneNode(false);
+  probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;width:auto;min-width:0;transition:none';
+  hi.parentElement.appendChild(probe);
+  const widths = words.map((w) => { probe.textContent = w; return probe.getBoundingClientRect().width; });
+  probe.remove();
+  hi.style.width = `${hi.getBoundingClientRect().width}px`;
+  const STEP = 420;
+  const START = 650; // after the title has faded in
+  words.forEach((word, i) => {
+    window.setTimeout(() => {
+      hi.textContent = word;
+      hi.style.width = `${widths[i]}px`;
+      hi.classList.remove('is-swapping');
+      void hi.offsetWidth;
+      hi.classList.add('is-swapping');
+      if (word === finalWord) {
+        hi.addEventListener('animationend', () => { hi.classList.remove('is-swapping'); hi.style.width = ''; }, { once: true });
+      }
+    }, START + i * STEP);
+  });
+}
+initHeroGreeting();
+
 // Videos can ask for their own playback speed (data-rate="0.85" plays at
 // 85%); set on load and kept when the browser resets it on a new source.
 function initVideoRates() {

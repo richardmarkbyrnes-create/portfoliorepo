@@ -17761,3 +17761,43 @@ html[data-theme="dark"] *::-moz-selection {
   background-color: #ffffff;
   color: #141416;
 }
+
+/* Project hero a size up: 163% of the column becomes 178%, the looping
+   video hero 180% becomes 196% (scaled the same on wide screens). */
+@media (min-width: 769px) {
+  html body[data-page="project"] .pc-image--main {
+    width: calc(178% * var(--pc-media, 1));
+    max-width: calc(100vw - 64px);
+  }
+  html body[data-page="project"] .pc-image--main.pc-image--loop {
+    width: calc(196% * var(--pc-media, 1));
+  }
+}
+
+/* The hero greeting's hello cycling through languages on load (main.js):
+   each word lifts in from a little below, unblurring. */
+.hero-hi {
+  display: inline-block;
+  vertical-align: baseline;
+  white-space: nowrap;
+  /* main.js sets each word's width; the line slides to fit. */
+  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hero-hi.is-swapping {
+  animation: heroHiSwap 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes heroHiSwap {
+  from {
+    opacity: 0;
+    transform: translateY(0.28em);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-hi.is-swapping { animation: none; }
+}
