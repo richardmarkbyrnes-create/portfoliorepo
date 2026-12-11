@@ -1110,6 +1110,11 @@ function initQuoteReveal(el) {
   initHomeReturn();
   initProjectPage();
   initArticleScale();
+  // Section numbers for the Problem / Solution / Learning labels (CSS
+  // shows them at the right of each label, like the home page's).
+  document.querySelectorAll('.pc-page .pc-eyebrow').forEach((el, i) => {
+    el.dataset.num = String(i + 1).padStart(2, '0');
+  });
   initHairlineStipple();
 })();
 
