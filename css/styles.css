@@ -18325,7 +18325,7 @@ html body[data-page="project"] .pc-page .pc-sketch--textonly.pc-sketch .pc-sketc
   margin-left: calc((100% - 100cqi) / 2);
 }
 html body[data-page="project"] .pc-page .pc-eyebrow {
-  width: 100cqi;
+  width: 100%;
 }
 html body[data-page="project"] .pc-page .pc-desc {
   width: 92%;
