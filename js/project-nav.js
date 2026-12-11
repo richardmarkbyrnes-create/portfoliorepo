@@ -1116,7 +1116,10 @@ function initQuoteReveal(el) {
 // animated grain instead (CSS). The hole follows the frame's document box,
 // measured from layout offsets so the entrance transform can't skew it.
 (() => {
-  if (document.body.dataset.project !== 'ask-ai') return;
+  // Retired: swapping the page grain for the frame's own at the end of the
+  // entrance read as a flash of grain over the footage. The hero now sits
+  // under the page grain like every other project's media.
+  if (document.body.dataset.project !== 'ask-ai' || true) return;
   const hero = document.querySelector('.pc-image--scene');
   if (!hero) return;
   const article = hero.closest('.pc-page');

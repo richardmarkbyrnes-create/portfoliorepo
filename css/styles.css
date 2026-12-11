@@ -17883,3 +17883,15 @@ html[data-theme="dark"] .home-texture::before { opacity: 0.6; }
 @media (prefers-reduced-motion: reduce) {
   .home-texture::before { transition: none; }
 }
+
+/* Ask Insights hero: no grain of its own (the page grain covers it like
+   every other project's media), and no cut-out in the page grain, so
+   nothing changes over the footage once the entrance has played. */
+html body .pc-image--loop.pc-image--scene::after {
+  display: none;
+  animation: none;
+}
+body[data-project="ask-ai"].has-hero-hole::before {
+  -webkit-mask: none;
+  mask: none;
+}
