@@ -123,10 +123,10 @@
       float n1 = fbm(vec2(p.x * 0.55 + s, s * 0.6)) - 0.44;
       float n2 = fbm(vec2(p.x * 1.1 - s * 1.3, 7.0 + s * 0.4)) - 0.44;
       float ang = sin(t * 0.045) * 1.1 + sin(t * 0.11 + 2.0) * 0.35;
-      float tilt = (uv.x - 0.5) * sin(ang) * 0.9;
+      float tilt = (uv.x - 0.5) * sin(ang) * 0.6;
       // A slow, wandering bend: broad dips and humps across the width, whose
       // depth swells and shrinks, so it sometimes scoops into a deep U.
-      float bend = sin(uv.x * (2.2 + sin(t * 0.05) * 1.2) + t * 0.08 + 1.5) * (0.2 + 0.16 * sin(t * 0.07 + 0.7));
+      float bend = sin(uv.x * (2.2 + sin(t * 0.05) * 1.2) + t * 0.08 + 1.5) * (0.13 + 0.1 * sin(t * 0.07 + 0.7));
       // The season sweep's front, along the direction of travel, with a
       // ragged, slightly diagonal edge. A swell rides along with it, so the
       // landscape heaves as the new season passes through.
@@ -138,12 +138,14 @@
       float rise = 1.0 - pow(1.0 - clamp(intro / 0.7, 0.0, 1.0), 3.0);
       // The landform's swing from its middle height, softly limited so it
       // can't climb or sink out of the frame: unchanged near the middle,
-      // easing off towards +/-0.16 and never reaching it. The visible pill
-      // spans y 0.2-0.8, so the ground stays between ~0.32 and ~0.64 and
+      // easing off towards +/-0.11 and never reaching it (was 0.16; the
+      // tilt and bend are scaled back with it, so the land breathes rather
+      // than heaves). The visible pill spans y 0.2-0.8, so the ground stays
+      // between ~0.33 and ~0.55 and
       // every view keeps both land and sky (left alone, the waves lined up
       // and filled the frame with one colour about a third of the time).
       float swing = n1 * 0.9 + n2 * 0.12 + tilt + bend;
-      swing = swing / (1.0 + abs(swing) / 0.16);
+      swing = swing / (1.0 + abs(swing) / 0.11);
       // Centred a little low (0.42 rather than the middle), so the sky
       // gets the larger share of the frame.
       float ground = 0.42 + swing + near * 0.42 + wave * 0.16 - (1.0 - rise) * 0.35;
@@ -176,10 +178,10 @@
       float hx = sunHome.x;
       float n1c0 = fbm(vec2(hx * aspect * 0.55 + s, s * 0.6)) - 0.44;
       float n2c0 = fbm(vec2(hx * aspect * 1.1 - s * 1.3, 7.0 + s * 0.4)) - 0.44;
-      float tiltc = (hx - 0.5) * sin(ang) * 0.9;
-      float bendc = sin(hx * (2.2 + sin(t * 0.05) * 1.2) + t * 0.08 + 1.5) * (0.2 + 0.16 * sin(t * 0.07 + 0.7));
+      float tiltc = (hx - 0.5) * sin(ang) * 0.6;
+      float bendc = sin(hx * (2.2 + sin(t * 0.05) * 1.2) + t * 0.08 + 1.5) * (0.13 + 0.1 * sin(t * 0.07 + 0.7));
       float swingc = n1c0 * 0.9 + n2c0 * 0.12 + tiltc + bendc;
-      swingc = swingc / (1.0 + abs(swingc) / 0.16);
+      swingc = swingc / (1.0 + abs(swingc) / 0.11);
       float groundc = 0.42 + swingc - (1.0 - rise) * 0.35;
       vec2 home = vec2(hx + sin(t * 0.02) * 0.015, groundc + sunHome.y + sin(t * 0.05) * 0.008);
       // Hovering carries it off after the pointer.
@@ -188,10 +190,10 @@
       // The hill's height under the sun, so we know how much of it shows.
       float n1s = fbm(vec2(sunAt.x * aspect * 0.55 + s, s * 0.6)) - 0.44;
       float n2s = fbm(vec2(sunAt.x * aspect * 1.1 - s * 1.3, 7.0 + s * 0.4)) - 0.44;
-      float tilts = (sunAt.x - 0.5) * sin(ang) * 0.9;
-      float bends = sin(sunAt.x * (2.2 + sin(t * 0.05) * 1.2) + t * 0.08 + 1.5) * (0.2 + 0.16 * sin(t * 0.07 + 0.7));
+      float tilts = (sunAt.x - 0.5) * sin(ang) * 0.6;
+      float bends = sin(sunAt.x * (2.2 + sin(t * 0.05) * 1.2) + t * 0.08 + 1.5) * (0.13 + 0.1 * sin(t * 0.07 + 0.7));
       float swings = n1s * 0.9 + n2s * 0.12 + tilts + bends;
-      swings = swings / (1.0 + abs(swings) / 0.16);
+      swings = swings / (1.0 + abs(swings) / 0.11);
       float groundS = 0.42 + swings - (1.0 - rise) * 0.35;
       // 1 with the whole disc above the hill, 0 once it has sunk behind it.
       float exposure = smoothstep(-sunR, sunR, sunAt.y - groundS);
