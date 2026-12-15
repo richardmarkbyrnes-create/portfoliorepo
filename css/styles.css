@@ -64,7 +64,7 @@
   /* White mount around framed photos; goes dark-grey on the dark canvas. */
   --frame-border: #ffffff;
   --border-white: 3px solid var(--border-color);
-  --serif: 'Bespoke Serif', Georgia, serif;
+  --serif: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --adamina: 'Adamina', Georgia, serif;
   --hand: 'Caveat', 'Bespoke Serif', cursive;
@@ -1844,7 +1844,7 @@ body[data-page="about"] {
 
 .home-about-intro .about-hero-title {
   margin: 0;
-  font-size: 38px;
+  font-size: 42px;
 }
 
 .about-interest-icons {
@@ -3158,7 +3158,7 @@ body[data-page="home"] .page {
 
 .hero-name {
   font-family: var(--serif);
-  font-size: clamp(29px, 3.6vw, 39px);
+  font-size: clamp(32px, 4.2vw, 40px);
   line-height: 1.1;
   letter-spacing: -0.04em;
   color: var(--text);
@@ -8943,12 +8943,12 @@ html.line-art-seen .home-about-intro.animate-on-scroll-root .about-line-art-dog-
 
   /* Keep the homepage hero title on two lines at mobile widths */
   .hero-name {
-    font-size: 30px;
+    font-size: 34px;
   }
 
   /* Shrink the about ("Sustained by my love for…") title so it fits on mobile */
   .home-about-intro .about-hero-title {
-    font-size: 34px;
+    font-size: 36px;
   }
 
   /* The three lines are hard-broken for desktop; at mobile widths each one is
@@ -9160,7 +9160,7 @@ html.line-art-seen .home-about-intro.animate-on-scroll-root .about-line-art-dog-
      it belongs to — a bare .about-hero-title loses to it, and an em value
      here would resolve against the reduced base above and land near 12px. */
   body[data-page="home"] .home-about-intro .about-hero-title {
-    font-size: 38px;
+    font-size: 42px;
   }
 
   body[data-page="home"] .work-row {
@@ -17585,8 +17585,8 @@ html body .site-footer-btn + .site-footer-btn::before {
 }
 @keyframes labelCaret { 50% { opacity: 0; } }
 
-/* ── Bespoke Serif, tight ─────────────────────────────────────────────────
-   Every serif setting at -0.05em tracking (weights as they were). */
+/* ── Display font (Inter Variable), tight & medium weight ──────────────────
+   Every display setting at -0.04em tracking and 500 weight. */
 html body .about-greeting h1,
 html body .about-greeting-title,
 html body .about-section h2,
@@ -17607,7 +17607,8 @@ html body .site-footer-email,
 html body .site-footer-line,
 html body .site-footer-line-muted,
 html body .site-footer-line-solid {
-  letter-spacing: -0.05em;
+  letter-spacing: -0.04em;
+  font-weight: 500;
 }
 
 /* ── Locale badge (home, above the greeting) ────────────────────────────
@@ -17645,10 +17646,10 @@ html body[data-page="home"] .work-column--contrib .work-section-label {
   font-size: 12px;
 }
 
-/* The hero greeting at a fixed 35px on desktop (phones keep their own). */
+/* The hero greeting at a fixed 40px on desktop (phones keep their own). */
 @media (min-width: 769px) {
   html body[data-page="home"] .hero-name {
-    font-size: 35px;
+    font-size: 40px;
   }
 }
 
