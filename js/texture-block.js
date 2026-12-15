@@ -493,17 +493,9 @@
       // No hour wash in winter: the dark sky stays as it is.
       gl.uniform3fv(uTint, hex('#111114'));
       gl.uniform1f(uTintAmt, 0);
-    } else if (phase.night) {
-      // After dark in the light seasons: a moon in a cooler, dimmer sky,
-      // dimmest around the middle of the night.
-      gl.uniform3fv(uSunCol, hex('#b6bbcb'));
-      gl.uniform3fv(uDiscCol, hex('#eef0f4'));
-      gl.uniform1f(uMoon, 1);
-      gl.uniform3fv(uTint, hex('#6f778f'));
-      gl.uniform1f(uTintAmt, 0.1 + 0.08 * Math.sin(phase.p * Math.PI));
     } else {
-      // Daylight: the season's sun, blushing towards orange and casting a
-      // warm wash when it's low, clean and pale at midday.
+      // Light seasons always keep the sun (even at night), blushing towards
+      // orange and casting a warm wash when it's low, clean and pale at midday.
       gl.uniform3fv(uSunCol, mixHex(sun.light, '#f2a878', edge * 0.3));
       gl.uniform3fv(uDiscCol, mixHex(DISCS[name] || DISCS.summer, '#f5bc74', edge * 0.4));
       gl.uniform1f(uMoon, winter ? 1 : 0);
@@ -514,9 +506,9 @@
   }
   // The sky's orange wash for where the sun is on its road (the clock's
   // place, or wherever the pointer has pulled it): strongest in the first
-  // and last two hours of the day, none through the middle, none at night.
+  // and last two hours of the arc, none through the middle, none in winter.
   function setHourTint(p) {
-    if (phase.night || isDark()) return;
+    if (isDark()) return;
     gl.uniform1f(uTintAmt, 0.38 * edgeAt(p));
   }
   // Re-read the clock every half minute (the sun creeps on by itself).

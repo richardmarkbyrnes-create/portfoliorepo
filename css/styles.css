@@ -3739,8 +3739,8 @@ body[data-page="home"] .work-column--interactive .work-list .work-row:not(.work-
   display: none;
 }
 
-/* Each project leads with an icon for what it is, in a small white tile
-   like the Experience rows' company marks, drawn in the project's own ink. */
+/* Each project leads with a dotted icon for what it is, drawn in the
+   project's own ink without a frame or drop shadow. */
 /* (The grid for the icon column is set further down, after the rule that
    collapses the row to one column.) */
 .work-icon {
@@ -3748,22 +3748,13 @@ body[data-page="home"] .work-column--interactive .work-list .work-row:not(.work-
   place-items: center;
   width: 24px;
   height: 24px;
-  border-radius: 6px;
-  background: #fff;
-  border: 1px solid #fff;
-  box-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.06),
-    0 4px 10px -4px rgba(0, 0, 0, 0.14);
+  background: none;
+  border: none;
+  box-shadow: none;
   color: var(--row-ink, var(--text));
 }
 
 .work-icon svg { display: block; width: 16px; height: 16px; }
-
-html[data-theme="dark"] .work-icon {
-  background: #2a2a2d;
-  border-color: #2a2a2d;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 2px 6px rgba(0, 0, 0, 0.45);
-}
 
 /* The rows read plain: no dashed underline. */
 .work-column--interactive .work-list .work-col--project {

@@ -176,13 +176,12 @@
       if (k >= 1) { current = sweep.to; sweep = null; prog = 1; }
     }
     const front = -0.15 + 1.45 * prog;
-    // The lower the sun sits, the more it and its light go orange; after
-    // dark in the light seasons the disc is a moon in moonlight greys.
+    // The lower the sun sits, the more it and its light go orange; light
+    // seasons always keep the sun even at night (only winter shows the moon).
     const hourPal = (P) => {
       const e = edgeK;
       // Winter is left as it is: no hour wash over the dark sky.
       if (P.moon > 0.5) return P;
-      if (phase && phase.night) return { ...P, sun: [238, 240, 244], glow: mix3(P.glow, [182, 187, 203], 0.75) };
       const k = lowK * lowK;
       return {
         ...P,
@@ -261,7 +260,7 @@
     if (phase && window.AmsClock) {
       if (sunPos.hold < 0.03) {
         window.__footerClock = phase.label;
-        edgeK = (phase.night && current.moon < 0.5) ? 0 : (window.AmsClock.edgeAt ? window.AmsClock.edgeAt(phase.p) : 0);
+        edgeK = window.AmsClock.edgeAt ? window.AmsClock.edgeAt(phase.p) : 0;
       } else {
         let best = 0; let bestD = Infinity;
         for (let i = 0; i <= 80; i += 1) {
@@ -272,7 +271,7 @@
           if (d < bestD) { bestD = d; best = p; }
         }
         window.__footerClock = window.AmsClock.labelAt(best, phase.night);
-        edgeK = (phase.night && current.moon < 0.5) ? 0 : (window.AmsClock.edgeAt ? window.AmsClock.edgeAt(best) : 0);
+        edgeK = window.AmsClock.edgeAt ? window.AmsClock.edgeAt(best) : 0;
       }
     }
     // For the magnet cursor (magnet-cursor.js): the sun in page coordinates.
