@@ -711,8 +711,15 @@
     particles.step(dt, now / 1000);
     raf = requestAnimationFrame(loop);
   }
+  const motionPaused = () => document.documentElement.classList.contains('motion-paused');
+  let drewStill = false;
   function play() {
     if (running || reduce) return;
+    // Motion paused: one frame so the landscape still shows, then hold.
+    if (motionPaused()) {
+      if (!drewStill) { drewStill = true; easePointer(0.016); draw(OFFSET); }
+      return;
+    }
     running = true;
     if (!start) start = performance.now();
     if (!introStart) {
@@ -725,6 +732,7 @@
     lastNow = 0;
     cancelAnimationFrame(raf);
   }
+  (window.__landscapes = window.__landscapes || []).push({ play, pause });
 
   // Faint seasonal details on a second canvas over the field: snow drifting
   // down in winter, leaves tumbling in autumn and blossom petals fluttering

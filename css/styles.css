@@ -19,25 +19,29 @@
 }
 
 :root,
+/* Summer (the default): a very soft blue-tinted page, inks a gentle
+   blue-slate. The other seasons override the colour tokens below; the
+   layout, font and sizing tokens here are shared by every theme. */
+html:not([data-theme]),
 [data-theme="normal"] {
-  /* The paper is pure white; the inks are one cool slate family (~212° hue).
-     Saturation tapers as the greys lighten — the 20% that reads as slate at
-     display weight reads as plainly blue by the time it is a 55% subtext. */
-  --bg: #ffffff;
-  --note-halo: rgba(255, 255, 255, 0.95);
-  --text: #333f4d;
-  --text-body: #2b3542;
-  --text-muted: #586676;
-  --text-subtle: #3e4c5c;
-  --text-light: #818c98;
-  --text-nav: #3e4c5c;
+  --bg: #f7f9fb;
+  --note-halo: rgba(247, 249, 251, 0.95);
+  --text: #2f3f4f;
+  --text-body: #273543;
+  --text-muted: #4f6478;
+  --text-subtle: #3a4d60;
+  --text-light: #7c8fa2;
+  /* Secondary text at caption sizes: --text-light darkened until it clears
+     4.5:1 on the page; --text-light itself stays for the 36px headlines. */
+  --text-secondary: #5f7386;
+  --text-nav: #3a4d60;
   --text-detail: #040506;
-  --text-resume-header: #445161;
-  --surface: #ffffff;
-  --surface-muted: #ffffff;
+  --text-resume-header: #3f5468;
+  --surface: #f9fbfd;
+  --surface-muted: #f9fbfd;
   --border-color: #ffffff;
-  --nav-bg: rgba(251, 250, 247, 0.62);
-  --theme-popover-bg: rgba(251, 250, 247, 0.48);
+  --nav-bg: rgba(247, 249, 251, 0.62);
+  --theme-popover-bg: rgba(247, 249, 251, 0.48);
   --nav-glass-border: rgba(253, 252, 248, 0.55);
   /* One ink per project, sampled from that project's hero wash. Shared by the work
      rows on the home page and the chrome on the project pages, so the two agree. */
@@ -48,17 +52,17 @@
   --ink-green: #3b7c68;
   --ink-orange: #b0602a;
   --nav-shadow: 0 2px 12px rgba(0, 0, 0, 0.07), 0 1px 2px rgba(0, 0, 0, 0.04);
-  --nav-active-bg: rgba(251, 250, 247, 0.5);
+  --nav-active-bg: rgba(247, 249, 251, 0.5);
   --nav-active-shadow: 0 2px 10px rgba(0, 0, 0, 0.076), 0 1px 6px rgba(0, 0, 0, 0.048);
   --nav-hover-bg: rgba(0, 0, 0, 0.03);
-  --nav-text-active: #0c0f13;
-  --nav-text-inactive: #758291;
+  --nav-text-active: #121b23;
+  --nav-text-inactive: #728699;
   --nav-pill-home: transparent;
   --nav-pill-about: transparent;
   --nav-pill-resume: transparent;
-  --hero-glow: rgba(251, 250, 247, 0.5);
+  --hero-glow: rgba(247, 249, 251, 0.5);
   --texture-opacity: 1;
-  --switcher-bg: rgba(251, 250, 247, 0.72);
+  --switcher-bg: rgba(247, 249, 251, 0.72);
   --switcher-hover: rgba(0, 0, 0, 0.05);
   --white: #ffffff;
   /* White mount around framed photos; goes dark-grey on the dark canvas. */
@@ -73,7 +77,7 @@
   --content-wide: 924px;
   --content-text: 435px;
   --about-content: 390px;
-  --line-art-stroke: #3b3935;
+  --line-art-stroke: #36495b;
   --content-resume: 480px;
   --resume-paper: #ffffff;
   --resume-paper-border: rgba(0, 0, 0, 0.1);
@@ -111,25 +115,26 @@
    spring, a warm brown for autumn); summer wears the plain light theme.
    (The texture palettes are set separately, in texture-block.js.) */
 [data-theme="spring"] {
-  --bg: #f8f9f4;
-  --note-halo: rgba(248, 249, 244, 0.95);
-  --text: #34463a;
-  --text-body: #2c3c31;
-  --text-muted: #566a5b;
-  --text-subtle: #3d5243;
-  --text-light: #7f9183;
-  --text-nav: #3d5243;
-  --text-resume-header: #435848;
-  --surface: #fbfcf6;
-  --surface-muted: #fbfcf6;
-  --nav-bg: rgba(248, 249, 244, 0.62);
-  --theme-popover-bg: rgba(248, 249, 244, 0.48);
-  --nav-active-bg: rgba(248, 249, 244, 0.5);
-  --nav-text-active: #16201a;
-  --nav-text-inactive: #758a7b;
-  --hero-glow: rgba(248, 249, 244, 0.5);
-  --switcher-bg: rgba(248, 249, 244, 0.72);
-  --line-art-stroke: #3a4a3d;
+  --bg: #ffffff;
+  --note-halo: rgba(255, 255, 255, 0.95);
+  --text: #333f4d;
+  --text-body: #2b3542;
+  --text-muted: #586676;
+  --text-subtle: #3e4c5c;
+  --text-light: #818c98;
+  --text-secondary: #6b7683;
+  --text-nav: #3e4c5c;
+  --text-resume-header: #445161;
+  --surface: #ffffff;
+  --surface-muted: #ffffff;
+  --nav-bg: rgba(251, 250, 247, 0.62);
+  --theme-popover-bg: rgba(251, 250, 247, 0.48);
+  --nav-active-bg: rgba(251, 250, 247, 0.5);
+  --nav-text-active: #0c0f13;
+  --nav-text-inactive: #758291;
+  --hero-glow: rgba(251, 250, 247, 0.5);
+  --switcher-bg: rgba(251, 250, 247, 0.72);
+  --line-art-stroke: #3b3935;
 }
 
 [data-theme="autumn"] {
@@ -141,6 +146,7 @@
   --text-muted: #8a5a3c;
   --text-subtle: #67422c;
   --text-light: #a98366;
+  --text-secondary: #8b694e;
   --text-nav: #67422c;
   --text-resume-header: #6d4830;
   --surface: #fdfaf4;
@@ -166,6 +172,7 @@
   --text-muted: #a2a3a5;
   --text-subtle: #8d8e90;
   --text-light: #727375;
+  --text-secondary: #898a8c;
   --text-nav: #b0b1b3;
   --text-detail: #e1e1e3;
   --text-resume-header: #c8c9cb;
@@ -395,7 +402,15 @@
 }
 
 html {
-  font-size: 15px;
+  /* Role tokens for the non-text uses of the ink tokens, so a text-contrast
+     change never drags a border or fill with it. */
+  --border-subtle: var(--text-light);
+  --separator: var(--text);
+  --fill-solid: var(--text);
+  --fill-solid-strong: var(--text-body);
+  /* 15px base, written as a percentage so the reader's browser font size
+     still applies. */
+  font-size: 93.75%;
   scroll-behavior: auto;
   scroll-padding-top: 12px;
   scroll-padding-bottom: calc(var(--nav-offset) + var(--nav-height) + 12px);
@@ -1297,12 +1312,13 @@ html[data-theme="dark"] .theme-swatch {
   scale: 0.97;
   transform-origin: top right;
   filter: blur(4px);
+  /* Exit: 150ms. The open state's 250ms enter is set below the menus. */
   transition:
-    opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-    translate 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    scale 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.24s ease,
-    visibility 0s linear 0.28s;
+    opacity 0.15s cubic-bezier(0.2, 0, 0, 1),
+    translate 0.15s cubic-bezier(0.2, 0, 0, 1),
+    scale 0.15s cubic-bezier(0.2, 0, 0, 1),
+    filter 0.15s cubic-bezier(0.2, 0, 0, 1),
+    visibility 0s linear 0.15s;
 }
 
 .nav-contact.is-open .nav-contact-menu {
@@ -1370,7 +1386,6 @@ html[data-theme="dark"] .theme-swatch {
   white-space: nowrap;
   color: var(--nav-text-active);
   cursor: default;
-  user-select: none;
 }
 
 .nav-contact-avatar {
@@ -1415,7 +1430,6 @@ html[data-theme="dark"] .theme-swatch {
 .nav-contact-item:focus-visible {
   background: var(--nav-hover-bg);
   color: var(--nav-text-active);
-  outline: none;
 }
 
 /* Email me: the envelope and a tick share one slot. A successful copy swaps
@@ -1476,14 +1490,12 @@ html[data-theme="dark"] .theme-swatch {
 .nav-contact-divider {
   opacity: 0;
   translate: 0 -4px;
-  filter: blur(4px);
   transition:
     background-color 0.2s ease,
     color 0.2s ease,
-    opacity 0.18s ease,
-    translate 0.18s ease,
-    scale 0.18s ease,
-    filter 0.18s ease;
+    opacity 0.15s cubic-bezier(0.2, 0, 0, 1),
+    translate 0.15s cubic-bezier(0.2, 0, 0, 1),
+    scale 0.15s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .nav-contact-divider {
@@ -1498,14 +1510,12 @@ html[data-theme="dark"] .theme-swatch {
   opacity: 1;
   translate: 0 0;
   scale: 1;
-  filter: none;
   transition:
     background-color 0.2s ease,
     color 0.2s ease,
-    opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1) var(--item-delay, 0s),
-    translate 0.36s cubic-bezier(0.22, 1, 0.36, 1) var(--item-delay, 0s),
-    scale 0.45s cubic-bezier(0.22, 1, 0.36, 1) var(--item-delay, 0s),
-    filter 0.36s cubic-bezier(0.22, 1, 0.36, 1) var(--item-delay, 0s);
+    opacity 0.25s cubic-bezier(0.2, 0, 0, 1) var(--item-delay, 0s),
+    translate 0.25s cubic-bezier(0.2, 0, 0, 1) var(--item-delay, 0s),
+    scale 0.25s cubic-bezier(0.2, 0, 0, 1) var(--item-delay, 0s);
 }
 
 @media (hover: hover) {
@@ -1518,23 +1528,19 @@ html[data-theme="dark"] .theme-swatch {
     opacity: 1;
     translate: 0 0;
     scale: 1;
-    filter: none;
     transition:
       background-color 0.2s ease,
       color 0.2s ease,
-      opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1) var(--item-delay, 0s),
-      translate 0.36s cubic-bezier(0.22, 1, 0.36, 1) var(--item-delay, 0s),
-      scale 0.45s cubic-bezier(0.22, 1, 0.36, 1) var(--item-delay, 0s),
-      filter 0.36s cubic-bezier(0.22, 1, 0.36, 1) var(--item-delay, 0s);
+      opacity 0.25s cubic-bezier(0.2, 0, 0, 1) var(--item-delay, 0s),
+      translate 0.25s cubic-bezier(0.2, 0, 0, 1) var(--item-delay, 0s),
+      scale 0.25s cubic-bezier(0.2, 0, 0, 1) var(--item-delay, 0s);
   }
 }
 
 /* Children in order: header, divider, LinkedIn, Resume, Email me. */
-.nav-contact-panel > :nth-child(1) { --item-delay: 0.05s; }
-.nav-contact-panel > :nth-child(2) { --item-delay: 0.11s; }
-.nav-contact-panel > :nth-child(3) { --item-delay: 0.17s; }
-.nav-contact-panel > :nth-child(4) { --item-delay: 0.23s; }
-.nav-contact-panel > :nth-child(5) { --item-delay: 0.29s; }
+.nav-contact-panel > :nth-child(1) { --item-delay: 0s; }
+.nav-contact-panel > :nth-child(2) { --item-delay: 0.05s; }
+.nav-contact-panel > :nth-child(n + 3) { --item-delay: 0.1s; }
 
 @media (prefers-reduced-motion: reduce) {
   .nav-contact-menu { transition: none; filter: none; }
@@ -1571,13 +1577,18 @@ html[data-theme="dark"] .theme-swatch {
   inset: 0;
   width: 100%;
   height: 100%;
-  transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition:
+    opacity 0.3s cubic-bezier(0.2, 0, 0, 1),
+    transform 0.3s cubic-bezier(0.2, 0, 0, 1),
+    filter 0.3s cubic-bezier(0.2, 0, 0, 1);
 }
 
-/* Four stacked icons, one per season; only the current one shows. */
+/* Four stacked icons, one per season; only the current one shows. They
+   cross-fade: scale 0.25 to 1, blur 4px to 0, no rotation. */
 .theme-toggle-icons svg {
   opacity: 0;
-  transform: rotate(-90deg) scale(0.3);
+  transform: scale(0.25);
+  filter: blur(4px);
 }
 
 html:not([data-theme]) .theme-toggle-sun,
@@ -1586,7 +1597,8 @@ html[data-theme="spring"] .theme-toggle-spring,
 html[data-theme="autumn"] .theme-toggle-autumn,
 html[data-theme="dark"] .theme-toggle-moon {
   opacity: 1;
-  transform: rotate(0deg) scale(1);
+  transform: scale(1);
+  filter: none;
 }
 
 .theme-toggle-icons.is-tapped {
@@ -1715,7 +1727,7 @@ html[data-theme="dark"] .theme-toggle-moon {
 .footer-time {
   font-size: 13px;
   font-weight: 500;
-  letter-spacing: -0.15px;
+  letter-spacing: -0.0115em;
   line-height: 1.5;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
@@ -1736,7 +1748,7 @@ html[data-theme="dark"] .theme-toggle-moon {
 
 .site-footer-rule {
   border: 0;
-  border-top: 1px solid var(--text-light);
+  border-top: 1px solid var(--border-subtle);
   opacity: 0.4;
   margin: 0 0 48px;
 }
@@ -1902,7 +1914,7 @@ body[data-page="about"] {
 .hero-title-mark {
   text-decoration: underline;
   text-decoration-style: dashed;
-  text-decoration-color: var(--text-light);
+  text-decoration-color: var(--border-subtle);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.14em;
 }
@@ -1970,7 +1982,7 @@ body[data-page="about"] {
   color: inherit;
   text-decoration: underline;
   text-decoration-style: dotted;
-  text-decoration-color: var(--text-light);
+  text-decoration-color: var(--border-subtle);
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
   transition: color 0.2s ease, text-decoration-color 0.2s ease;
@@ -2068,7 +2080,7 @@ body[data-page="about"] {
 }
 
 .hobby-tab:focus-visible {
-  outline: 1px solid var(--text-light);
+  outline: 1px solid var(--border-subtle);
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -2127,7 +2139,7 @@ body[data-page="about"] {
   bottom: 0;
   width: var(--w, 0);
   height: 2px;
-  background: var(--text);
+  background: var(--fill-solid);
   translate: var(--x, 0) 0;
   opacity: 0;
   pointer-events: none;
@@ -2842,7 +2854,7 @@ body[data-page="home"] .work-column--about .hobby-tablist.has-indicator .hobby-t
 }
 
 .resume-pocket:focus-visible .resume-pocket-front {
-  outline: 2px solid color-mix(in srgb, var(--text) 30%, transparent);
+  outline: 2px solid color-mix(in srgb, var(--text) 70%, transparent);
   outline-offset: 2px;
 }
 
@@ -2891,7 +2903,7 @@ body[data-page="home"] .work-column--about .hobby-tablist.has-indicator .hobby-t
   text-align: left;
   text-decoration: underline;
   text-decoration-style: dotted;
-  text-decoration-color: var(--text-light);
+  text-decoration-color: var(--border-subtle);
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
   transition: color 0.2s ease, text-decoration-color 0.2s ease;
@@ -3434,7 +3446,7 @@ body[data-page="home"] .page {
 }
 
 .home-closing-heart.is-animating:not(.is-liked)::after {
-  border-color: var(--text);
+  border-color: var(--separator);
 }
 
 @keyframes closingHeartPop {
@@ -3785,9 +3797,6 @@ body[data-page="home"] .work-column--interactive .work-list .work-row:not(.work-
   border-radius: 8px;
   border: 1px solid transparent;
   box-sizing: border-box;
-  transition:
-    border-color 0.2s ease,
-    background-color 0.2s ease;
 }
 
 .work-column--interactive .work-row-main {
@@ -3889,25 +3898,11 @@ body[data-page="home"] .work-column--interactive .work-list .work-row:not(.work-
   opacity: 0;
 }
 
-/* Once it's arrived, the label breathes gently — a live status rather than a
-   fixed one. The fade-in runs on opacity, so the pulse waits for it to finish
-   before taking the property over. */
+/* Once it's arrived, the label holds steady (no pulse: a keyframe loop on a
+   hover state can't reverse, and popped on the way out). */
 .work-row-main--locked:hover .wip-label,
 .work-row-main--locked:focus-visible .wip-label {
   opacity: 1;
-  animation: wipPulse 2.2s ease-in-out 0.2s infinite;
-}
-
-@keyframes wipPulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.45; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .work-row-main--locked:hover .wip-label,
-  .work-row-main--locked:focus-visible .wip-label {
-    animation: none;
-  }
 }
 
 
@@ -3990,7 +3985,7 @@ body[data-page="home"] .work-column--interactive .work-list .work-row:not(.work-
   color: var(--text);
   text-decoration: underline;
   text-decoration-style: dashed;
-  text-decoration-color: var(--text-light);
+  text-decoration-color: var(--border-subtle);
   text-decoration-thickness: 1px;
   text-underline-offset: 8px;
 }
@@ -4458,14 +4453,13 @@ body[data-page="project"] .pc-next-pill {
   pointer-events: none;
   z-index: 320;
   animation: none;
-  will-change: transform;
   background: rgba(255, 255, 255, 0.74);
   backdrop-filter: blur(18px) saturate(1.25);
   -webkit-backdrop-filter: blur(18px) saturate(1.25);
   /* The dock's own transition replaces the base one, so the hover properties
      have to be listed again here or they snap instead of easing. */
   transition:
-    transform 0.6s cubic-bezier(0.22, 1.4, 0.36, 1),
+    transform 0.6s cubic-bezier(0.2, 0, 0, 1),
     opacity 0.4s ease,
     color 0.4s cubic-bezier(0.65, 0, 0.35, 1),
     background-color 0.4s cubic-bezier(0.65, 0, 0.35, 1),
@@ -6524,7 +6518,7 @@ html:not([data-theme]) .pc-divider,
   font-size: 17px;
   font-weight: 600;
   color: #fff;
-  background: hsl(var(--avatar-hue, 220), 55%, 58%);
+  background: hsl(var(--avatar-hue, 220), 45%, 32%);
 }
 
 .pc-team-caption {
@@ -7153,7 +7147,7 @@ body.page-is-leaving .project-nav-pill {
   font-weight: 600;
   letter-spacing: -0.02em;
   color: white;
-  background: var(--text-body);
+  background: var(--fill-solid-strong);
   border-radius: 999px;
   opacity: 0;
   transform: scale(0.85);
@@ -7320,7 +7314,7 @@ body.page-is-leaving .top-blur {
 }
 
 .work-column--experience .work-row-main[data-project]:focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--text) 30%, transparent);
+  outline: 2px solid color-mix(in srgb, var(--text) 70%, transparent);
   outline-offset: 2px;
 }
 
@@ -7591,10 +7585,10 @@ body.page-is-leaving .top-blur {
      curve than the blur so you see it soften and shrink before it's gone
      (the scale is on the frame, below). */
   transition:
-    opacity 0.32s cubic-bezier(0.4, 0, 0.6, 1),
-    visibility 0.32s linear,
-    filter 0.3s var(--sw-ease-out, ease-out),
-    transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    opacity 0.18s cubic-bezier(0.2, 0, 0, 1),
+    visibility 0.18s linear,
+    filter 0.18s cubic-bezier(0.2, 0, 0, 1),
+    transform 0.18s cubic-bezier(0.2, 0, 0, 1);
 }
 
 /* Portrait previews (main.js, from a project's previewAspect): narrower, so
@@ -7609,9 +7603,9 @@ body.page-is-leaving .top-blur {
   filter: blur(0);
   /* Long enough that the blur visibly resolves as the preview comes in. */
   transition:
-    opacity 0.36s var(--sw-ease, ease-in-out),
-    visibility 0.36s var(--sw-ease, ease-in-out),
-    filter 0.44s var(--sw-ease, ease-in-out),
+    opacity 0.36s var(--sw-ease-out, ease-out),
+    visibility 0.36s var(--sw-ease-out, ease-out),
+    filter 0.44s var(--sw-ease-out, ease-out),
     transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
@@ -7622,9 +7616,9 @@ body.page-is-leaving .top-blur {
    softer so it doesn't twitch.) */
 .project-preview.is-visible.is-gliding {
   transition:
-    opacity 0.36s var(--sw-ease, ease-in-out),
-    visibility 0.36s var(--sw-ease, ease-in-out),
-    filter 0.44s var(--sw-ease, ease-in-out),
+    opacity 0.36s var(--sw-ease-out, ease-out),
+    visibility 0.36s var(--sw-ease-out, ease-out),
+    filter 0.44s var(--sw-ease-out, ease-out),
     left 0.26s cubic-bezier(0.2, 0.9, 0.3, 1),
     top 0.26s cubic-bezier(0.2, 0.9, 0.3, 1),
     bottom 0.26s cubic-bezier(0.2, 0.9, 0.3, 1),
@@ -7678,7 +7672,7 @@ body.page-is-leaving .top-blur {
   transform-origin: bottom left;
   /* Scaling out (hiding): eased out over the same ~0.3s as the blur and
      fade on .project-preview. Scaling in has its own timing below. */
-  transition: transform 0.3s var(--sw-ease-out, ease-out);
+  transition: transform 0.18s cubic-bezier(0.2, 0, 0, 1);
   background-color: color-mix(in srgb, var(--text) 4%, var(--bg));
   border: 2px solid var(--preview-frame-border, #fff);
   border-radius: 14px;
@@ -7707,7 +7701,7 @@ body.page-is-leaving .top-blur {
 .project-preview.is-visible .project-preview-frame,
 .project-preview.is-below.is-visible .project-preview-frame {
   transform: translateY(0) scale(1) rotate(3deg);
-  transition: transform 0.4s var(--sw-ease, ease-in-out);
+  transition: transform 0.4s var(--sw-ease-out, ease-out);
 }
 
 /* Stack mode (the Archive row): two thumbnails, each framed like the single
@@ -8336,7 +8330,7 @@ body.page-is-leaving .top-blur {
   font-family: var(--serif);
   font-size: 19px;
   font-weight: 400;
-  letter-spacing: -0.15px;
+  letter-spacing: -0.008em;
   line-height: 1.4;
   color: var(--text-resume-header);
   margin-bottom: 4px;
@@ -8550,7 +8544,7 @@ body.page-is-leaving .top-blur {
 }
 
 .animate-in {
-  animation: fadeUp var(--fade-dur, 1.25s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: fadeUp var(--fade-dur, 1.25s) cubic-bezier(0.22, 1, 0.36, 1) both;
   overflow: visible;
 }
 
@@ -8572,11 +8566,11 @@ body.page-is-leaving .top-blur {
   --fade-step: 0.115s;
 }
 
-.animate-in-delay-1 { animation-delay: calc(var(--fade-step, 0.115s) * 1); opacity: 0; }
-.animate-in-delay-2 { animation-delay: calc(var(--fade-step, 0.115s) * 2); opacity: 0; }
-.animate-in-delay-3 { animation-delay: calc(var(--fade-step, 0.115s) * 3); opacity: 0; }
-.animate-in-delay-4 { animation-delay: calc(var(--fade-step, 0.115s) * 4); opacity: 0; }
-.animate-in-delay-5 { animation-delay: calc(var(--fade-step, 0.115s) * 5); opacity: 0; }
+.animate-in-delay-1 { animation-delay: calc(var(--fade-step, 0.115s) * 1); }
+.animate-in-delay-2 { animation-delay: calc(var(--fade-step, 0.115s) * 2); }
+.animate-in-delay-3 { animation-delay: calc(var(--fade-step, 0.115s) * 3); }
+.animate-in-delay-4 { animation-delay: calc(var(--fade-step, 0.115s) * 4); }
+.animate-in-delay-5 { animation-delay: calc(var(--fade-step, 0.115s) * 5); }
 
 /* Matches the keyframe's start exactly, or the element jumps depth the instant
    it begins. */
@@ -9096,7 +9090,7 @@ html.line-art-seen .home-about-intro.animate-on-scroll-root .about-line-art-dog-
 
 .skip-link:focus-visible {
   transform: translateY(0);
-  outline: 2px solid color-mix(in srgb, var(--text) 30%, transparent);
+  outline: 2px solid color-mix(in srgb, var(--text) 70%, transparent);
   outline-offset: 2px;
 }
 
@@ -9344,7 +9338,7 @@ body[data-page="project"].page-is-leaving .pc-back {
   border-radius: 34%;
   /* --text rather than currentColor: the nav's own colour is a muted grey, and
      two translucent layers of it came out far too faint to read as a mark. */
-  background: var(--text);
+  background: var(--fill-solid);
   transition: translate 0.34s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -9667,7 +9661,6 @@ body[data-page="home"] .home-about-intro + .work-column--about {
 .nav-theme-menu .season-option:focus-visible {
   background: var(--nav-hover-bg);
   color: var(--nav-text-active);
-  outline: none;
 }
 
 /* The current season: darker label and a small dot at the end of the row. */
@@ -9692,13 +9685,11 @@ body[data-page="home"] .home-about-intro + .work-column--about {
   opacity: 1;
   translate: 0 0;
   scale: 1;
-  filter: none;
   transition:
     background-color 0.2s ease,
     color 0.2s ease,
-    opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1) var(--item-delay, 0s),
-    translate 0.36s cubic-bezier(0.22, 1, 0.36, 1) var(--item-delay, 0s),
-    filter 0.36s cubic-bezier(0.22, 1, 0.36, 1) var(--item-delay, 0s);
+    opacity 0.25s cubic-bezier(0.2, 0, 0, 1) var(--item-delay, 0s),
+    translate 0.25s cubic-bezier(0.2, 0, 0, 1) var(--item-delay, 0s);
 }
 
 @media (hover: hover) {
@@ -9969,8 +9960,8 @@ body[data-page="home"] .work-column--interactive .work-list .work-row-desc {
      eased out, so it answers straight away instead of easing into it. */
   body[data-page="home"] .work-column--interactive .work-list .work-row-main > * {
     transition:
-      translate 0.3s var(--sw-ease-out),
-      opacity 0.26s var(--sw-ease-out);
+      translate 0.15s var(--sw-ease-out),
+      opacity 0.15s var(--sw-ease-out);
   }
 
   /* Active: title and its line step in together, on the softer
@@ -9980,16 +9971,16 @@ body[data-page="home"] .work-column--interactive .work-list .work-row-desc {
   body[data-page="home"] .work-column--interactive .work-list .work-row-main.is-active .work-row-desc {
     translate: 8px 0;
     transition:
-      translate var(--sw-time) var(--sw-ease),
-      opacity 0.3s var(--sw-ease);
+      translate 0.15s var(--sw-ease-out),
+      opacity 0.15s var(--sw-ease-out);
   }
 
   /* Every other row fades back while the pointer is in the list. */
   body[data-page="home"] .work-column--interactive .work-list.is-hovering .work-row-main[data-project]:not(.is-active) > * {
     opacity: 0.4;
     transition:
-      translate 0.3s var(--sw-ease-out),
-      opacity 0.36s var(--sw-ease);
+      translate 0.15s var(--sw-ease-out),
+      opacity 0.15s var(--sw-ease-out);
   }
 
   /* No background wash or border on hover any more. */
@@ -10174,7 +10165,7 @@ body[data-page="home"] .work-column--about .hobby-tab[aria-selected="true"] {
 }
 
 body[data-page="home"] .work-column--about .hobby-tab:focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--text) 30%, transparent);
+  outline: 2px solid color-mix(in srgb, var(--text) 70%, transparent);
   outline-offset: 2px;
   border-radius: 4px;
 }
@@ -10277,7 +10268,7 @@ body[data-page="home"] .work-column--about + .work-column--interests {
 }
 
 .interests-toggle:focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--text) 30%, transparent);
+  outline: 2px solid color-mix(in srgb, var(--text) 70%, transparent);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -10928,7 +10919,7 @@ html body[data-page="home"] .work-column--snake .snake-status {
   bottom: 4px;
   width: 2px;
   border-radius: 1px;
-  background: var(--text);
+  background: var(--fill-solid);
 }
 
 .snake-pause-icon::before { left: 5px; }
@@ -11096,58 +11087,7 @@ body[data-page="home"] .work-column--experience {
   }
 }
 
-/* ── Summer and spring swap page colours ──────────────────────────────────
-   Summer now wears a very soft blue-tinted page and blue-slate inks, and
-   spring the plain white page and cool slate inks. Each keeps its own
-   landscape, icons and accents. Placed last (and scoped through html for
-   summer) so they outrank the theme blocks at the top. */
-html:not([data-theme]),
-html[data-theme="normal"] {
-  /* Summer: a very soft blue-tinted page, inks a gentle blue-slate. */
-  --bg: #f7f9fb;
-  --note-halo: rgba(247, 249, 251, 0.95);
-  /* Inks lean a step into the season's blue, so the switch to summer reads
-     in the type as well as the page. */
-  --text: #2f3f4f;
-  --text-body: #273543;
-  --text-muted: #4f6478;
-  --text-subtle: #3a4d60;
-  --text-light: #7c8fa2;
-  --text-nav: #3a4d60;
-  --text-resume-header: #3f5468;
-  --surface: #f9fbfd;
-  --surface-muted: #f9fbfd;
-  --nav-bg: rgba(247, 249, 251, 0.62);
-  --theme-popover-bg: rgba(247, 249, 251, 0.48);
-  --nav-active-bg: rgba(247, 249, 251, 0.5);
-  --nav-text-active: #121b23;
-  --nav-text-inactive: #728699;
-  --hero-glow: rgba(247, 249, 251, 0.5);
-  --switcher-bg: rgba(247, 249, 251, 0.72);
-  --line-art-stroke: #36495b;
-}
 
-html[data-theme="spring"] {
-  --bg: #ffffff;
-  --note-halo: rgba(255, 255, 255, 0.95);
-  --text: #333f4d;
-  --text-body: #2b3542;
-  --text-muted: #586676;
-  --text-subtle: #3e4c5c;
-  --text-light: #818c98;
-  --text-nav: #3e4c5c;
-  --text-resume-header: #445161;
-  --surface: #ffffff;
-  --surface-muted: #ffffff;
-  --nav-bg: rgba(251, 250, 247, 0.62);
-  --theme-popover-bg: rgba(251, 250, 247, 0.48);
-  --nav-active-bg: rgba(251, 250, 247, 0.5);
-  --nav-text-active: #0c0f13;
-  --nav-text-inactive: #758291;
-  --hero-glow: rgba(251, 250, 247, 0.5);
-  --switcher-bg: rgba(251, 250, 247, 0.72);
-  --line-art-stroke: #3b3935;
-}
 
 /* The hero texture a little taller (16:9.5 rather than 16:8), so the sky
    has more room above the land. */
@@ -11398,7 +11338,7 @@ body.page-is-leaving .page {
 }
 
 body[data-page="project"] .pc-image--main.animate-in {
-  will-change: opacity, transform, filter;
+  will-change: auto;
 }
 
 /* Season and Contact menus a little rounder: the rows (and the raised
@@ -12887,7 +12827,6 @@ html[data-theme="dark"] .pc-back-frame {
   html body[data-page="project"] .pc-back-frame {
     inset: 10px;
     border-radius: 22px;
-    will-change: opacity, scale;
     animation: pcFrameFade 0.7s cubic-bezier(0.65, 0, 0.35, 1) 0.05s backwards;
     transition:
       opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1),
@@ -13237,7 +13176,7 @@ body[data-page="home"] .work-column--toolstack + .work-column--interests {
   display: flex;
   translate: 0 101%;
   transition: translate 0.55s cubic-bezier(0.65, 0, 0.35, 1);
-  background: var(--text);
+  background: var(--fill-solid);
 }
 
 .flick-panel {
@@ -14207,7 +14146,7 @@ body[data-page="home"] .work-column.site-footer { margin-top: 96px; }
   width: 1px;
   height: 12px;
   transform: translateY(-50%);
-  background: var(--text-light);
+  background: var(--border-subtle);
   opacity: 0.35;
 }
 
@@ -14346,7 +14285,6 @@ body[data-page="home"] .pc-back-frame--leaving {
     0 0 0 100vmax color-mix(in srgb, var(--bg) 91%, #000);
   translate: none;
   transition: none;
-  will-change: opacity, scale;
   animation: pcFrameFadeOut 0.7s cubic-bezier(0.65, 0, 0.35, 1) 0.05s both;
 }
 
@@ -14786,8 +14724,8 @@ body[data-page="project"] .pc-next-pill--card:hover {
   rotate: var(--tilt, 0deg);
   transform-origin: 50% 100%;
   transition:
-    translate 0.8s cubic-bezier(0.22, 1.3, 0.36, 1),
-    rotate 0.8s cubic-bezier(0.22, 1.3, 0.36, 1);
+    translate 0.3s cubic-bezier(0.2, 0, 0, 1),
+    rotate 0.3s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .pc-next-thumb img {
@@ -14814,7 +14752,6 @@ body[data-page="project"] .pc-next-pill--card:hover {
   bottom: -12px;
   z-index: 2;
   --tilt: 9deg;
-  transition-delay: 0.1s;
 }
 
 /* Only the shots' top edges show past the pill, so their crops sit lower in
@@ -14829,7 +14766,7 @@ body[data-page="project"] .pc-next-pill--card:not(.is-docked) .pc-next-thumb--b 
 
 .pc-next-pill--card:hover .pc-next-thumb--a { --dx: -2px; --dy: -5px; --tilt: -11deg; }
 .pc-next-pill--card:hover .pc-next-thumb--b { --dx: 2px; --dy: -4px; --tilt: 13deg; }
-.pc-next-pill--card:hover .pc-next-thumb { transition-duration: 0.45s; transition-delay: 0s; }
+.pc-next-pill--card:hover .pc-next-thumb { transition-duration: 0.45s; }
 
 /* Two lines of copy. */
 .pc-next-pill--card .pc-next-copy {
@@ -14942,7 +14879,7 @@ html[data-theme="dark"] .project-preview-stack img {
 html body[data-page="project"] .pc-next-pill--card,
 html[data-theme] body[data-page="project"] .pc-next-pill--card {
   transition:
-    transform 0.6s cubic-bezier(0.22, 1.4, 0.36, 1),
+    transform 0.6s cubic-bezier(0.2, 0, 0, 1),
     opacity 0.4s ease,
     color 0.4s cubic-bezier(0.65, 0, 0.35, 1),
     background-color 0.4s cubic-bezier(0.65, 0, 0.35, 1),
@@ -15174,7 +15111,7 @@ html[data-theme="dark"] body .pc-vision-shot { box-shadow: 0 1px 3px rgba(0, 0, 
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: var(--text-body);
+  background: var(--fill-solid-strong);
   color: var(--bg);
   font-family: var(--sans);
   font-size: 13px;
@@ -15575,7 +15512,7 @@ html[data-theme="dark"] .pc-next-pill--card .pc-next-thumbs {
   right: 0;
   bottom: -1px;
   height: 2px;
-  background: var(--text);
+  background: var(--fill-solid);
 }
 
 .pc-details-count {
@@ -15592,7 +15529,7 @@ html[data-theme="dark"] .pc-next-pill--card .pc-next-thumbs {
 }
 
 .pc-details-tab.is-active .pc-details-count {
-  background: var(--text);
+  background: var(--fill-solid);
   color: var(--bg);
 }
 
@@ -15684,13 +15621,20 @@ html[data-theme="dark"] .pc-next-pill--card .pc-next-thumbs {
     bottom: 10px;
     width: var(--details-w);
     translate: calc(var(--details-w) + 20px) 0;
+    /* Exit: quicker than the enter below. */
     transition:
-      opacity 0.3s cubic-bezier(0.65, 0, 0.35, 1),
-      translate 0.5s cubic-bezier(0.65, 0, 0.35, 1),
-      visibility 0s linear 0.5s;
+      opacity 0.2s cubic-bezier(0.2, 0, 0, 1),
+      translate 0.25s cubic-bezier(0.2, 0, 0, 1),
+      visibility 0s linear 0.25s;
   }
 
-  .pc-details.is-open { translate: 0 0; }
+  .pc-details.is-open {
+    translate: 0 0;
+    transition:
+      opacity 0.3s cubic-bezier(0.2, 0, 0, 1),
+      translate 0.45s cubic-bezier(0.2, 0, 0, 1),
+      visibility 0s linear 0s;
+  }
 
   .pc-details-card {
     height: 100%;
@@ -15704,39 +15648,39 @@ html[data-theme="dark"] .pc-next-pill--card .pc-next-thumbs {
      motion is untouched the rest of the time. */
   html body[data-page="project"].pc-details-moving .pc-back-frame {
     transition:
-      opacity 0.3s cubic-bezier(0.65, 0, 0.35, 1),
-      scale 0.3s cubic-bezier(0.65, 0, 0.35, 1),
-      right 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+      opacity 0.3s cubic-bezier(0.2, 0, 0, 1),
+      scale 0.3s cubic-bezier(0.2, 0, 0, 1),
+      right 0.45s cubic-bezier(0.2, 0, 0, 1);
   }
 
   html body[data-page="project"].pc-details-open .pc-back-frame {
     right: 420px;
   }
 
-  /* The content re-centres in what's left (padding, not a transform, so the
-     layout-measured bits like the grain hole follow). */
+  /* The content, toolbar and pill step left on the compositor (translate),
+     by the same distances the old padding/right/left values produced. */
   body[data-page="project"].pc-details-moving .page {
-    transition: padding-right 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+    transition: translate 0.45s cubic-bezier(0.2, 0, 0, 1);
   }
 
   body[data-page="project"].pc-details-open .page {
-    padding-right: calc(24px + 410px);
+    translate: -205px 0;
   }
 
   html body[data-page="project"].pc-details-moving .nav-primary {
-    transition: right 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+    transition: translate 0.45s cubic-bezier(0.2, 0, 0, 1);
   }
 
   html body[data-page="project"].pc-details-open .nav-primary {
-    right: calc(76px + 410px);
+    translate: -410px 0;
   }
 
   body[data-page="project"].pc-details-moving .pc-next-pill {
-    transition: left 0.5s cubic-bezier(0.65, 0, 0.35, 1), transform 0.6s cubic-bezier(0.22, 1.4, 0.36, 1), opacity 0.4s ease;
+    transition: translate 0.45s cubic-bezier(0.2, 0, 0, 1), transform 0.6s cubic-bezier(0.2, 0, 0, 1), opacity 0.4s ease;
   }
 
   body[data-page="project"].pc-details-open .pc-next-pill {
-    left: calc(50% - 205px);
+    translate: -205px 0;
   }
 }
 
@@ -15985,12 +15929,11 @@ html body[data-page="project"] .nav-details-btn:active {
 @media (min-width: 769px) {
   html body.pc-details-moving .to-top {
     transition:
-      right 0.5s cubic-bezier(0.65, 0, 0.35, 1),
       opacity 0.3s ease,
-      translate 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      translate 0.45s cubic-bezier(0.2, 0, 0, 1),
       visibility 0s linear 0.3s;
   }
-  html body[data-page="project"].pc-details-open .to-top { right: calc(30px + 410px); }
+  html body[data-page="project"].pc-details-open .to-top { translate: -410px 0; }
 }
 
 /* The project lead block (meta row, title, summary) arrives scaling out
@@ -16068,9 +16011,9 @@ body[data-page="project"] .pc-lead-block.animate-in {
   html body[data-page="project"].pc-details-moving .pc-next-pill--card,
   html[data-theme] body[data-page="project"].pc-details-moving .pc-next-pill--card {
     transition:
-      transform 0.6s cubic-bezier(0.22, 1.4, 0.36, 1),
+      transform 0.6s cubic-bezier(0.2, 0, 0, 1),
       opacity 0.4s ease,
-      left 0.5s cubic-bezier(0.65, 0, 0.35, 1),
+      translate 0.45s cubic-bezier(0.2, 0, 0, 1),
       color 0.4s cubic-bezier(0.65, 0, 0.35, 1),
       background-color 0.4s cubic-bezier(0.65, 0, 0.35, 1),
       border-radius 0.4s cubic-bezier(0.65, 0, 0.35, 1),
@@ -16092,11 +16035,11 @@ body[data-page="project"] .pc-lead-block.animate-in {
   }
 
   html body[data-page="project"].pc-details-open .nav-primary.nav-details {
-    right: calc(34px + 410px);
+    translate: -410px 0;
   }
 
   html body[data-page="project"].pc-details-moving .nav-primary.nav-details {
-    transition: right 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+    transition: translate 0.45s cubic-bezier(0.2, 0, 0, 1);
   }
 
   /* From home it fades in from off to the right, on the frame's clock. */
@@ -16504,7 +16447,6 @@ body[data-page="home"] .site-footer--talk .site-footer-inner {
 }
 
 .site-footer-btn:hover { background: color-mix(in srgb, var(--text) 9%, transparent); }
-.site-footer-btn:active { scale: 0.97; }
 .site-footer-btn svg { width: 18px; height: 18px; flex: none; }
 
 /* The name, signed. */
@@ -16649,15 +16591,19 @@ html[data-theme="dark"] body .site-footer-btn {
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
-  translate: -50% 24px;
+  translate: -50% 12px;
+  /* Exit: 150ms, back down the 12px it came. */
   transition:
-    opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-    translate 0.45s cubic-bezier(0.22, 1.3, 0.36, 1);
+    opacity 0.15s cubic-bezier(0.2, 0, 0, 1),
+    translate 0.15s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .site-toast.is-shown {
   opacity: 1;
   translate: -50% 0;
+  transition:
+    opacity 0.25s cubic-bezier(0.2, 0, 0, 1),
+    translate 0.25s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .site-toast svg { width: 14px; height: 14px; color: #2f9e5b; }
@@ -16817,11 +16763,6 @@ body[data-page="home"] .work-column--contrib .work-section-label { font-size: 14
 
 
 
-/* Footer pills shrink a little under the pointer. */
-@media (hover: hover) {
-  html body .site-footer-btn:hover { scale: 0.95; }
-}
-html body .site-footer-btn:active { scale: 0.92; }
 
 /* Details panel without its dashed dividers; the padding they sat in stays,
    so the sections keep their rhythm. */
@@ -17007,8 +16948,8 @@ body[data-page="home"] .work-column--interactive .work-row-main--soon {
   body[data-page="home"] .work-column--interactive .work-list .work-row-main--soon:hover .work-row-desc {
     translate: 8px 0;
     transition:
-      translate var(--sw-time) var(--sw-ease),
-      opacity 0.3s var(--sw-ease);
+      translate 0.15s var(--sw-ease-out),
+      opacity 0.15s var(--sw-ease-out);
   }
 }
 
@@ -17105,8 +17046,8 @@ body[data-page="project"] .pc-talk .site-footer-line {
   rotate: var(--tilt, 0deg);
   transform-origin: 50% 100%;
   transition:
-    translate 0.8s cubic-bezier(0.22, 1.3, 0.36, 1),
-    rotate 0.8s cubic-bezier(0.22, 1.3, 0.36, 1);
+    translate 0.3s cubic-bezier(0.2, 0, 0, 1),
+    rotate 0.3s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .pc-talk-slide img {
@@ -17646,10 +17587,10 @@ html body[data-page="home"] .work-column--contrib .work-section-label {
   font-size: 12px;
 }
 
-/* The hero greeting at a fixed 40px on desktop (phones keep their own). */
+/* The hero greeting at a fixed 36px on desktop (phones keep their own). */
 @media (min-width: 769px) {
   html body[data-page="home"] .hero-name {
-    font-size: 40px;
+    font-size: 36px;
   }
 }
 
@@ -17729,7 +17670,7 @@ html body[data-page="project"] .pc-quote {
   letter-spacing: 0.02em;
   font-variant-numeric: tabular-nums;
   color: var(--bg);
-  background: var(--text);
+  background: var(--fill-solid);
   opacity: 0;
   translate: 0 -2px;
   transition: opacity 0.16s ease, translate 0.16s ease;
@@ -18396,3 +18337,350 @@ html body[data-page="project"] .pc-page .pc-desc {
 body[data-project="ask-ai"] .pc-desc + .pc-rule {
   margin-top: 64px;
 }
+
+/* Home page display text all at 36px on desktop: the hero greeting, the
+   "Sustained by my love for…" title under the illustrations, and the
+   footer's sign-off line. */
+@media (min-width: 769px) {
+  html body[data-page="home"] .home-about-intro .about-hero-title,
+  html body[data-page="home"] .site-footer .site-footer-line {
+    font-size: 36px;
+  }
+}
+
+/* The portrait and the two dogs a size down (160px becomes 136px for the
+   portrait; the dogs keep their half share). */
+html body[data-page="home"] .about-line-art-image {
+  width: min(136px, 36vw);
+}
+html body[data-page="home"] .about-line-art-dog {
+  width: calc(min(136px, 36vw) * 0.5);
+}
+
+/* ── Colour and typography review fixes ───────────────────────────────
+   Body copy in the body ink; caption-size secondary text in
+   --text-secondary (4.5:1 on the page in every season); sizes that the
+   project article scales down raised so nothing renders under 12px; rem
+   on the text roles touched; orphan control; the polaroid strip fitting
+   a 320px screen. */
+
+/* Body paragraphs read in the body ink, not the headline's light grey. */
+html body[data-page="home"] .work-column--about .about-block-text,
+html body[data-page="project"] .pc-desc {
+  color: var(--text-body);
+  text-wrap: pretty;
+}
+html body[data-page="home"] .work-column--about .about-block-text { font-size: 1rem; }
+html body[data-page="project"] .pc-desc { font-size: 0.9333rem; }
+
+/* Secondary text at caption sizes. */
+html body .work-row-desc,
+html body[data-page="home"] .work-column--interactive .work-list .work-row-main:has(.work-icon) .work-row-desc,
+html body .work-section-label,
+html body[data-page="home"] .work-section-label,
+html body .locale-badge,
+html body .work-title-company,
+html body .pc-detail-caption,
+html body[data-project="ask-ai"] .pc-detail-caption,
+html body .pc-lead-muted,
+html body .pc-sketch-caption .pc-lead-muted,
+html body[data-page="project"] .pc-eyebrow,
+html body .pc-eyebrow,
+html body .contrib-desc,
+html body .pc-next-line,
+html body[data-page="project"] .pc-next-pill--card .pc-next-line,
+html body .pc-details-heading,
+html body .pc-details-text {
+  color: var(--text-secondary, var(--text-muted));
+}
+html body .work-section-num,
+html body[data-page="home"] .work-section-num {
+  color: var(--text-secondary, var(--text-muted));
+  font-size: 0.8rem;
+}
+html body[data-page="project"] .pc-talk .pc-talk-sub {
+  font-weight: 400;
+  font-size: 0.9333rem;
+  color: var(--text-secondary, var(--text-muted));
+}
+
+/* rem on the roles touched, and the scaled article's small labels sized
+   so they still render at 12px or more after the 0.9 transform. */
+html body .work-row-desc,
+html body[data-page="home"] .work-column--interactive .work-list .work-row-main:has(.work-icon) .work-row-desc { font-size: 0.8667rem; }
+html body .work-section-label,
+html body[data-page="home"] .work-section-label { font-size: 0.8rem; }
+html body .contrib-desc { font-size: 0.8667rem; }
+html body .pc-details-text { font-size: 0.8667rem; text-wrap: pretty; }
+html body .pc-details-heading { font-size: 0.8rem; }
+html body .pc-next-line,
+html body[data-page="project"] .pc-next-pill--card .pc-next-line { font-size: 0.8rem; }
+@media (min-width: 769px) {
+  html body[data-page="project"] .pc-page .pc-eyebrow { font-size: 0.8933rem; }
+}
+
+/* Orphans off the last line, and room for the heading sentences that
+   wrap to several lines. */
+html body .contrib-desc,
+html body .work-row-desc,
+html body .pc-quote-text,
+html body .pc-sketch-caption {
+  text-wrap: pretty;
+}
+html body[data-page="project"] .pc-sketch-caption { line-height: 1.4; }
+
+/* The clock pill's line-height proportional to its size. */
+html body .site-cursor-time { line-height: 1.27; }
+
+/* The two-polaroid strip fits inside a narrow screen instead of running
+   off its right edge. */
+html body .pc-polaroids {
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+html body .pc-polaroid {
+  max-width: calc(50% - 8px);
+}
+
+/* ── Motion pass ───────────────────────────────────────────────────────
+   Menus open in 250ms (their base rule now carries the 150ms close). */
+.nav-contact.is-open .nav-contact-menu,
+.nav-theme.is-open .nav-theme-menu {
+  transition:
+    opacity 0.25s cubic-bezier(0.2, 0, 0, 1),
+    translate 0.25s cubic-bezier(0.2, 0, 0, 1),
+    scale 0.25s cubic-bezier(0.2, 0, 0, 1),
+    filter 0.25s cubic-bezier(0.2, 0, 0, 1),
+    visibility 0s linear 0s;
+}
+@media (hover: hover) {
+  .nav-contact:hover .nav-contact-menu,
+  .nav-contact:has(:focus-visible) .nav-contact-menu,
+  .nav-theme:hover .nav-theme-menu,
+  .nav-theme:has(:focus-visible) .nav-theme-menu {
+    transition:
+      opacity 0.25s cubic-bezier(0.2, 0, 0, 1),
+      translate 0.25s cubic-bezier(0.2, 0, 0, 1),
+      scale 0.25s cubic-bezier(0.2, 0, 0, 1),
+      filter 0.25s cubic-bezier(0.2, 0, 0, 1),
+      visibility 0s linear 0s;
+  }
+}
+
+/* ── Reduced motion, consolidated ──────────────────────────────────────
+   Every selector here matches (or outranks) the strongest full-motion rule
+   for its element, so the preference wins the cascade. Movement, scale and
+   blur go; opacity fades stay. */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* Entrance stagger: opacity only, same timing and fill. */
+  html body .animate-in,
+  html body .animate-on-scroll-root.is-in-view .animate-in {
+    animation-name: fadeIn;
+    transform: none;
+    filter: none;
+  }
+  html body .animate-on-scroll-root:not(.is-in-view) .animate-in {
+    transform: none;
+    filter: none;
+  }
+
+  /* Details panel: a 200ms cross-fade in place, and nothing else slides. */
+  html body[data-page="project"] .pc-details,
+  html body[data-page="project"] .pc-details.is-open {
+    translate: 0 0;
+    transition: opacity 0.2s ease, visibility 0s linear 0.2s;
+  }
+  html body[data-page="project"] .pc-details.is-open { transition-delay: 0s; }
+  html body[data-page="project"].pc-details-moving .page,
+  html body[data-page="project"].pc-details-moving .nav-primary,
+  html body[data-page="project"].pc-details-moving .nav-primary.nav-details,
+  html body[data-page="project"].pc-details-moving .pc-back-frame,
+  html body[data-page="project"].pc-details-moving .pc-next-pill,
+  html body[data-page="project"].pc-details-moving .pc-next-pill--card,
+  html[data-theme] body[data-page="project"].pc-details-moving .pc-next-pill--card,
+  html body[data-page="project"].pc-details-moving .pc-top-company,
+  html body.pc-details-moving .to-top {
+    transition: none;
+  }
+
+  /* Project toolbar and pill: no drop-in, no spring; opacity only. */
+  html body[data-page="project"] .nav-primary,
+  html.from-home body[data-page="project"] .nav-primary,
+  html body[data-page="project"] .nav-primary.nav-details,
+  html.from-home body[data-page="project"] .nav-primary.nav-details,
+  html body[data-page="project"].pc-details-moving .nav-primary.nav-details,
+  html body .nav-primary,
+  html body .pc-back,
+  html body .pc-close {
+    animation: none;
+  }
+  html body[data-page="project"] .pc-next-pill,
+  html body[data-page="project"] .pc-next-pill--card,
+  html[data-theme] body[data-page="project"] .pc-next-pill--card,
+  html body[data-page="project"] .pc-next-pill--card:not(.is-docked),
+  html body[data-page="project"] .pc-next-pill--card.is-docked {
+    transition: opacity 0.2s ease;
+  }
+
+  /* Buttons: no hover or press scale. */
+  html body .site-footer-btn,
+  html[data-theme="dark"] body .site-footer-btn,
+  html body .nav-primary .nav-icon-btn.nav-label-btn,
+  html body[data-page="project"] .nav-primary .nav-icon-btn.nav-label-btn,
+  html body .site-footer-btn:hover,
+  html body .site-footer-btn:active,
+  html body .nav-primary .nav-icon-btn.nav-label-btn:hover,
+  html body .nav-primary .nav-icon-btn.nav-label-btn:active,
+  html body[data-page="project"] .pc-talk .site-footer-btn,
+  html body[data-page="project"] .pc-talk .site-footer-btn:hover {
+    scale: 1;
+    transition: opacity 0.2s ease, background-color 0.18s ease;
+  }
+
+  /* Work rows: no step-in. */
+  html body[data-page="home"] .work-column--interactive .work-list .work-row-main > *,
+  html body[data-page="home"] .work-column--interactive .work-list .work-row-main.is-active > * {
+    translate: 0 0;
+    transition: opacity 0.15s ease;
+  }
+
+  /* Menus, toast, preview: opacity only. */
+  html body .nav-contact-menu,
+  html body .nav-theme-menu,
+  html body .nav-contact.is-open .nav-contact-menu,
+  html body .nav-theme.is-open .nav-theme-menu,
+  html body .nav-contact:hover .nav-contact-menu,
+  html body .nav-theme:hover .nav-theme-menu {
+    translate: 0 0;
+    scale: 1;
+    filter: none;
+    transition: opacity 0.15s ease, visibility 0s linear 0.15s;
+  }
+  html body .nav-contact.is-open .nav-contact-menu,
+  html body .nav-theme.is-open .nav-theme-menu,
+  html body .nav-contact:hover .nav-contact-menu,
+  html body .nav-theme:hover .nav-theme-menu { transition-delay: 0s; }
+  html body .nav-contact-header,
+  html body .nav-contact-item,
+  html body .nav-contact-divider,
+  html body .nav-theme-menu .season-option {
+    translate: 0 0;
+    scale: 1;
+    transition: opacity 0.15s ease, background-color 0.2s ease, color 0.2s ease;
+  }
+  html body .site-toast,
+  html body .site-toast.is-shown {
+    translate: -50% 0;
+    transition: opacity 0.2s ease;
+  }
+  html body .project-preview,
+  html body .project-preview.is-visible,
+  html body .project-preview.is-visible.is-gliding {
+    filter: none;
+    transform: none;
+    transition: opacity 0.2s ease, visibility 0.2s linear;
+  }
+  html body .project-preview-frame,
+  html body .project-preview.is-visible .project-preview-frame,
+  html body .project-preview.is-below.is-visible .project-preview-frame {
+    transform: rotate(3deg);
+    transition: none;
+  }
+  html body .pc-next-thumb,
+  html body .pc-talk-slide {
+    transition: none;
+  }
+  html body .theme-toggle-icons svg {
+    transform: scale(1);
+    filter: none;
+    transition: opacity 0.2s ease;
+  }
+  html body .hero-hi.is-swapping { animation: none; }
+  html body .hero-hi { transition: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* The shadow layers under the preview and the pill: opacity only. */
+  html body .project-preview::before,
+  html body .project-preview.is-below::before,
+  html body .project-preview.is-visible::before,
+  html body .project-preview.is-below.is-visible::before {
+    transform: translateY(10px) scale(1) rotate(3deg);
+    transition: opacity 0.2s ease;
+  }
+  html body[data-page="project"] .pc-next-pill--card::before,
+  html body[data-page="project"] .pc-next-pill--card:not(.is-docked)::before,
+  html body[data-page="project"] .pc-next-pill--card.is-docked:focus-visible::before {
+    translate: 0 0;
+    transition: opacity 0.2s ease;
+  }
+}
+
+
+/* Forced colours (Windows high contrast): the system pointer, always. */
+@media (forced-colors: active) {
+  html.has-site-cursor,
+  html.has-site-cursor *:not(input):not(textarea):not([contenteditable="true"]) {
+    cursor: auto !important;
+  }
+  .site-cursor,
+  .site-cursor-time,
+  #cursor-veil {
+    display: none !important;
+  }
+}
+
+/* ── Focus rings in the Season and Contact menus ───────────────────────
+   The hover tint alone was the only focus cue; a ring inside the row now
+   marks the focused item. */
+html body .nav-contact-item:focus-visible,
+html body .nav-theme-menu .season-option:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--text) 70%, transparent);
+  outline-offset: -2px;
+}
+
+/* A menu dismissed with Escape stays shut while focus is still inside the
+   group (the toggle has it back); it reopens on the next focus move. */
+html body .nav-theme.is-dismissed .nav-theme-menu,
+html body .nav-contact.is-dismissed .nav-contact-menu {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* The Back-home tip, dismissed with Escape, stays down until the pointer
+   comes back. */
+html body .pc-back .pc-back-tip.is-dismissed {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+/* Willow: "Coming soon" in the row itself, so the reason it goes nowhere is
+   there for keyboards, touch and screen readers (the cursor pill stays). */
+html body[data-page="home"] .work-soon-tag {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-family: var(--sans);
+  font-size: 0.7333rem;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-secondary, var(--text-light));
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* The section eyebrows are headings now (h2); the heading's own defaults
+   are reset so they render exactly as the spans did. */
+html body[data-page="project"] .pc-page h2.pc-eyebrow {
+  margin-top: 0;
+  font-weight: 400;
+}
+

@@ -553,7 +553,7 @@ function initQuoteReveal(el) {
       const meta = document.createElement('p');
       meta.className = 'pc-lead-meta';
       meta.id = 'pc-lead-meta';
-      meta.textContent = [project.company, project.year, project.status || 'Shipped']
+      meta.textContent = [project.company, project.year, project.status]
         .filter(Boolean).join(' \u00b7 ');
       lead.before(meta);
     }
@@ -703,7 +703,8 @@ function initQuoteReveal(el) {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'pc-polaroid';
-        btn.setAttribute('aria-label', 'Flip photo');
+        const noteText = String(p.note || '').trim();
+        btn.setAttribute('aria-label', noteText ? `Flip photo: ${noteText.length > 70 ? noteText.slice(0, 67).trimEnd() + '…' : noteText}` : 'Flip photo');
         btn.setAttribute('aria-pressed', 'false');
         btn.style.setProperty('--r', `${p.r || 0}deg`);
         btn.style.setProperty('--d', `${520 + i * 120}ms`);
@@ -860,43 +861,6 @@ function initQuoteReveal(el) {
       }
       prevSlug = order[n];
     }
-    const nextBtn = document.getElementById('project-next');
-    if (nextBtn && hasNext) {
-      const nextProject = window.PROJECTS?.[nextSlug];
-      const label = document.getElementById('pc-next-title');
-      if (nextProject) {
-        if (label) label.textContent = 'Jump to next project';
-        nextBtn.setAttribute('aria-label', `Jump to next project: ${nextProject.title}`);
-        nextBtn.setAttribute('href', projectHref(nextSlug));
-        nextBtn.addEventListener('click', (event) => {
-          event.preventDefault();
-          navigateWithFade(projectHref(nextSlug));
-        });
-
-        const hint = document.getElementById('pc-key-hint');
-        const HINT_KEY = 'portfolio-keynav-hint';
-        let hintTimer = null;
-        // Ask Insights runs longer (the folded Vision work deck sits under the
-        // quote), so its pill shows up sooner in the scroll.
-        const revealDistance = document.body.dataset.project === 'ask-ai' ? 900 : 420;
-        const revealNext = () => {
-          const nearBottom = window.innerHeight + window.scrollY
-            >= document.documentElement.scrollHeight - revealDistance;
-          nextBtn.classList.toggle('is-visible', nearBottom);
-
-          if (hint && nearBottom && !localStorage.getItem(HINT_KEY)) {
-            localStorage.setItem(HINT_KEY, '1');
-            hint.classList.add('is-visible');
-            hintTimer = window.setTimeout(() => hint.classList.remove('is-visible'), 5000);
-          } else if (hint && !nearBottom && hintTimer) {
-            hint.classList.remove('is-visible');
-          }
-        };
-        window.addEventListener('scroll', revealNext, { passive: true });
-        window.addEventListener('resize', revealNext);
-        revealNext();
-      }
-    }
 
     // Shared nav actions for the arrow keys and the bottom pill.
     const goBack = () => {
@@ -998,18 +962,22 @@ function initQuoteReveal(el) {
 
     initShortcutsHint(Boolean(nextSlug));
 
-    // Keyboard shortcuts: ← back, → next project, Esc home
+    // Keyboard shortcuts: ← back, → next project. Escape belongs to whatever
+    // is open (details panel, a menu, the shortcuts tip, the lightbox), never
+    // to the page; the arrows only act while nothing has focus or is open.
     document.addEventListener('keydown', (event) => {
       const t = event.target;
       if (t && (t.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(t.tagName))) return;
       if (event.metaKey || event.ctrlKey || event.altKey) return;
-
       // While the photo lightbox is open, Escape closes it and arrows don't navigate.
       const lb = document.querySelector('.pc-lightbox.is-open');
       if (lb) {
         if (event.key === 'Escape') lb.classList.remove('is-open');
         return;
       }
+      if (document.querySelector('.pc-details.is-open, .nav-theme.is-open, .nav-contact.is-open, .pc-shortcuts:focus-within')) return;
+      if (event.key === 'Escape') return;
+      if (t && t !== document.body && t !== document.documentElement) return;
 
       if (event.key === 'ArrowLeft') {
         event.preventDefault();
@@ -1017,9 +985,6 @@ function initQuoteReveal(el) {
       } else if (event.key === 'ArrowRight' && nextSlug) {
         event.preventDefault();
         goNext();
-      } else if (event.key === 'Escape') {
-        event.preventDefault();
-        navigateWithFade('/', { leaveProject: true });
       }
     });
   }
@@ -1029,8 +994,6 @@ function initQuoteReveal(el) {
   const SHORTCUTS = [
     { keys: ['←'], label: 'Previous project' },
     { keys: ['→'], label: 'Next project' },
-    { keys: ['Esc'], label: 'Back home' },
-    { keys: ['T'], label: 'Switch theme' },
   ];
 
   const KEYBOARD_ICON = '<svg xmlns="http://www.w3.org/2000/svg" height="22" width="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M260-120q-58 0-99-41t-41-99q0-58 41-99t99-41h60v-160h-60q-58 0-99-41t-41-99q0-58 41-99t99-41q58 0 99 41t41 99v60h160v-60q0-58 41-99t99-41q58 0 99 41t41 99q0 58-41 99t-99 41h-60v160h60q58 0 99 41t41 99q0 58-41 99t-99 41q-58 0-99-41t-41-99v-60H400v60q0 58-41 99t-99 41Zm0-80q25 0 42.5-17.5T320-260v-60h-60q-25 0-42.5 17.5T200-260q0 25 17.5 42.5T260-200Zm440 0q25 0 42.5-17.5T760-260q0-25-17.5-42.5T700-320h-60v60q0 25 17.5 42.5T700-200ZM400-400h160v-160H400v160ZM260-640h60v-60q0-25-17.5-42.5T260-760q-25 0-42.5 17.5T200-700q0 25 17.5 42.5T260-640Zm380 0h60q25 0 42.5-17.5T760-700q0-25-17.5-42.5T700-760q-25 0-42.5 17.5T640-700v60Z"/></svg>';
@@ -1069,7 +1032,7 @@ function initQuoteReveal(el) {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'pc-shortcuts-btn';
-    button.setAttribute('aria-label', 'Keyboard shortcuts');
+    button.setAttribute('aria-label', 'Show keyboard shortcuts');
     button.setAttribute('aria-describedby', panel.id);
     button.innerHTML = KEYBOARD_ICON;
 
@@ -1175,9 +1138,6 @@ function initQuoteReveal(el) {
   fit();
   window.addEventListener('resize', fit);
   window.addEventListener('load', fit);
-  // The details panel slides the content over; it asks for a re-fit each
-  // frame while that runs so the hole keeps pace with the hero.
-  document.addEventListener('pc-layout-shift', fit);
   if ('ResizeObserver' in window) new ResizeObserver(fit).observe(document.body);
 })();
 
@@ -1195,7 +1155,7 @@ function initQuoteReveal(el) {
   const esc = (v) => String(v ?? '').replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
   const members = Array.isArray(project.teamMembers) ? project.teamMembers : [];
   const me = members.find((m) => /richard/i.test(m.name || ''));
-  const status = project.status || 'Shipped';
+  const status = project.status || '';
   const timeline = Array.isArray(project.timeline) && project.timeline.length
     ? project.timeline
     : [{ when: project.year, what: '' }];
@@ -1218,7 +1178,7 @@ function initQuoteReveal(el) {
   const timelineText = timeline.map((t) => [t.when, t.what].filter(Boolean).join(' · ')).join(', ');
   const detailsTab = `<dl class="pc-details-list">
       ${row('Team', teamLabel, `${window.COMPANY_LOGOS?.[project.company] ? `<img class="pc-details-logo" src="${esc(window.COMPANY_LOGOS[project.company])}" alt="" width="16" height="16">` : ''}${esc(teamLabel)}`)}
-      ${row('Role', me ? (me.role === 'Designer' ? 'Lead Designer' : me.role) : '', `<svg class="pc-details-cal" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="5.5" r="3"/><path d="M2.5 14.5a5.5 5.5 0 0 1 11 0"/></svg>${esc(me ? (me.role === 'Designer' ? 'Lead Designer' : me.role) : '')}`)}
+      ${row('Role', me ? me.role : '', `<svg class="pc-details-cal" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="5.5" r="3"/><path d="M2.5 14.5a5.5 5.5 0 0 1 11 0"/></svg>${esc(me ? me.role : '')}`)}
       ${row('Timeline', project.duration || timelineText, `<svg class="pc-details-cal" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 7h12M5.5 1.5v3M10.5 1.5v3"/></svg>${esc(project.duration || timelineText)}`)}
       ${row('Status', status, `${status === 'Shipped' ? '<svg class="pc-details-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>' : ''}${esc(status)}`)}
     </dl>`;
@@ -1264,16 +1224,14 @@ function initQuoteReveal(el) {
     document.body.classList.add('pc-details-moving');
     void document.body.offsetWidth;
     document.body.classList.toggle('pc-details-open', on);
-    // The page re-centres over the transition; anything measured from
-    // layout (the grain hole) re-fits every frame while it moves, and
-    // everything else once it has settled.
-    const t0 = performance.now();
-    const tick = () => {
-      document.dispatchEvent(new Event('pc-layout-shift'));
-      if (performance.now() - t0 < 620) requestAnimationFrame(tick);
-      else { window.dispatchEvent(new Event('resize')); document.body.classList.remove('pc-details-moving'); }
-    };
-    requestAnimationFrame(tick);
+    // The slide runs on transforms, so nothing needs re-measuring while it
+    // moves; once settled, a resize lets fixed elements re-fit and the
+    // moving class is dropped.
+    clearTimeout(setOpen.timer);
+    setOpen.timer = setTimeout(() => {
+      window.dispatchEvent(new Event('resize'));
+      document.body.classList.remove('pc-details-moving');
+    }, 500);
     if (on) panel.querySelector('.pc-details-close')?.focus({ preventScroll: true });
   };
   btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!open); });

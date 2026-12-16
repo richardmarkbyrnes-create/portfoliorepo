@@ -6,6 +6,13 @@
 // toward the sun. Fine pointers only; text fields keep their own caret.
 (() => {
   if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  // Motion paused (the toolbar button): the native pointer stays.
+  if (document.documentElement.classList.contains('motion-paused')) {
+    document.documentElement.classList.remove('has-site-cursor');
+    document.getElementById('cursor-veil')?.remove();
+    window.__siteCursorOff = true;
+    return;
+  }
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   // A drawn cursor only works when it can keep up with the mouse. There's
   // no signal for low power mode or battery saver, but their effect shows
@@ -75,6 +82,7 @@
   function tickClock() { clock.textContent = readClock(); }
   setInterval(tickClock, 15000);
   document.documentElement.classList.add('has-site-cursor');
+  window.__siteCursorReady = true;
 
   const CLICKABLE = 'a, button, [role="button"], [role="menuitem"], [role="menuitemradio"], label, select, summary, [tabindex]:not([tabindex="-1"]), .work-row-main';
   const TEXTY = 'input, textarea, [contenteditable="true"]';

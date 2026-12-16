@@ -478,6 +478,7 @@
   function still() { paint(0); }
   function play() {
     if (running) return;
+    if (document.documentElement.classList.contains('motion-paused')) { still(); return; }
     running = true;
     raf = requestAnimationFrame(frame);
   }
@@ -485,6 +486,7 @@
     running = false;
     cancelAnimationFrame(raf);
   }
+  (window.__landscapes = window.__landscapes || []).push({ play, pause });
 
   let seasonId = themeId();
   new MutationObserver(() => {

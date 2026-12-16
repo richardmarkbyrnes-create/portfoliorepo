@@ -41,6 +41,14 @@
     veil.id = 'cursor-veil';
     veil.style.cssText = 'position:fixed;inset:0;z-index:2147483647;cursor:none;background:transparent;pointer-events:auto;';
     document.documentElement.appendChild(veil);
+    // If the cursor script never arrives (blocked, failed, slow), give the
+    // native pointer back rather than leaving the page with no cursor.
+    setTimeout(function () {
+      if (window.__siteCursorReady) return;
+      document.documentElement.classList.remove('has-site-cursor');
+      var v = document.getElementById('cursor-veil');
+      if (v) v.remove();
+    }, 2000);
   }
 
   // The hero's muted-word settle is a first-impression flourish, so it runs once

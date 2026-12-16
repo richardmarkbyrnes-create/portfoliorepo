@@ -65,7 +65,7 @@
   // The season switcher: the button shows the current season's icon and
   // opens a small glass menu of all four (hover on a pointer, click or tap
   // anywhere). Picking one is handled in main.js (site-theme-select), which
-  // runs the reveal; T still steps through them in order.
+  // runs the reveal.
   function renderThemeSwitcher() {
     const current = getStoredTheme();
     const options = THEMES.map((t) => `
@@ -74,7 +74,7 @@
             </button>`).join('');
     return `
       <div class="nav-theme" id="nav-theme">
-        <button class="nav-icon-btn nav-label-btn theme-toggle" id="theme-toggle" type="button" aria-label="Season theme" aria-haspopup="true" aria-expanded="false" aria-controls="nav-theme-menu">
+        <button class="nav-icon-btn nav-label-btn theme-toggle" id="theme-toggle" type="button" aria-label="Change season" aria-haspopup="true" aria-expanded="false" aria-controls="nav-theme-menu">
           <span class="theme-toggle-icons" aria-hidden="true">
             ${SPRING_ICON}
             ${SUN_LINE_ICON.replace('<svg ', '<svg class="theme-toggle-sun" ')}
@@ -84,11 +84,49 @@
           <span class="nav-btn-label" id="theme-toggle-label">${(THEMES.find((t) => t.id === current) || THEMES[1]).label}</span>
         </button>
         <div class="nav-contact-menu nav-theme-menu" id="nav-theme-menu">
-          <div class="nav-contact-panel" role="menu" aria-label="Season theme">${options}
+          <div class="nav-contact-panel" role="menu" aria-label="Season">${options}
           </div>
         </div>
       </div>
     `;
+  }
+
+  // Shared by both menus: aria-expanded follows the CSS focus-open state,
+  // arrow keys walk the items, Escape closes and hands focus back to the
+  // button (and keeps the menu shut until focus leaves the group).
+  function wireMenuKeys(wrap, btn, itemSelector, setOpen) {
+    const items = () => [...wrap.querySelectorAll(itemSelector)];
+    wrap.addEventListener('focusin', () => {
+      if (!wrap.classList.contains('is-dismissed')) btn.setAttribute('aria-expanded', 'true');
+    });
+    wrap.addEventListener('focusout', (event) => {
+      if (wrap.contains(event.relatedTarget)) return;
+      wrap.classList.remove('is-dismissed');
+      if (!wrap.classList.contains('is-open')) btn.setAttribute('aria-expanded', 'false');
+    });
+    wrap.addEventListener('keydown', (event) => {
+      const list = items();
+      if (!list.length) return;
+      const i = list.indexOf(document.activeElement);
+      let next = null;
+      if (event.key === 'ArrowDown') next = i < 0 ? list[0] : list[(i + 1) % list.length];
+      else if (event.key === 'ArrowUp') next = i < 0 ? list[list.length - 1] : list[(i - 1 + list.length) % list.length];
+      else if (event.key === 'Home') next = list[0];
+      else if (event.key === 'End') next = list[list.length - 1];
+      else if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopPropagation();
+        setOpen(false);
+        wrap.classList.add('is-dismissed');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.focus();
+        return;
+      }
+      if (!next) return;
+      event.preventDefault();
+      wrap.classList.remove('is-dismissed');
+      next.focus();
+    });
   }
 
   function initThemeMenu() {
@@ -99,6 +137,7 @@
       wrap.classList.toggle('is-open', open);
       btn.setAttribute('aria-expanded', String(open));
     };
+    wireMenuKeys(wrap, btn, '.season-option', setOpen);
     // With a mouse the menu is hover-only: a click doesn't latch it open
     // (and the button gives up focus, or :focus would hold it). Keyboard
     // presses (detail 0) and touch screens still toggle it.
@@ -117,8 +156,14 @@
         setOpen(false);
         // Close the hover-open state too until the pointer comes back.
         wrap.classList.add('is-picked');
-        // Drop focus, or :focus-within would hold the menu open.
-        opt.blur();
+        // A keyboard pick hands focus back to the button; a mouse pick drops
+        // it (or :focus-within would hold the menu open under the pointer).
+        if (event.detail === 0) {
+          wrap.classList.add('is-dismissed');
+          btn.focus();
+        } else {
+          opt.blur();
+        }
         document.dispatchEvent(new CustomEvent('site-theme-select', { detail: { id: opt.dataset.themeId, origin: btn } }));
       });
     });
@@ -128,6 +173,7 @@
     });
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && wrap.classList.contains('is-open')) {
+        event.stopPropagation();
         setOpen(false);
         btn.focus();
       }
@@ -182,6 +228,7 @@
       wrap.classList.toggle('is-open', open);
       btn.setAttribute('aria-expanded', String(open));
     };
+    wireMenuKeys(wrap, btn, '.nav-contact-item', setOpen);
     // With a mouse the menu is hover-only: a click doesn't latch it open
     // (and the button gives up focus, or :focus would hold it). Keyboard
     // presses (detail 0) and touch screens still toggle it.
@@ -199,6 +246,7 @@
     });
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && wrap.classList.contains('is-open')) {
+        event.stopPropagation();
         setOpen(false);
         btn.focus();
       }
