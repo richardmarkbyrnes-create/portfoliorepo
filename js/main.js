@@ -84,7 +84,14 @@ function setThemeWithReveal(themeId, origin) {
   const sel = window.getSelection && window.getSelection();
   const hasSelection = !!sel && !sel.isCollapsed && sel.toString().trim() !== '';
   if (!document.startViewTransition || !origin || prefersReducedMotion() || hasSelection) {
+    // No reveal: still switch with every transition suppressed (the same
+    // class the reveal uses), flush, and lift the lid a frame later, so the
+    // page's colour transitions don't all fire at once and smear.
+    const html = document.documentElement;
+    html.classList.add('is-theme-reveal');
     change();
+    void document.body.offsetHeight;
+    requestAnimationFrame(() => requestAnimationFrame(() => html.classList.remove('is-theme-reveal')));
     return;
   }
 
@@ -147,11 +154,25 @@ function initThemeSwitcher() {
   if (!toggle) return;
 
   // The toggle opens the season menu (nav.js); a pick arrives here.
+  // A quiet live region announces the pick for screen readers (the retyped
+  // button label isn't live).
+  let status = document.getElementById('season-status');
+  if (!status) {
+    status = document.createElement('div');
+    status.id = 'season-status';
+    status.className = 'visually-hidden';
+    status.setAttribute('role', 'status');
+    status.setAttribute('aria-live', 'polite');
+    document.body.appendChild(status);
+  }
   document.addEventListener('site-theme-select', (event) => {
     const { id, origin } = event.detail || {};
     if (!id || id === getStoredTheme()) return;
     setThemeWithReveal(id, origin || toggle);
     playTapAnimation(toggle.querySelector('.theme-toggle-icons'), 'is-tapped');
+    const season = (window.SiteNav?.THEMES || []).find((t) => t.id === id);
+    status.textContent = '';
+    setTimeout(() => { status.textContent = `Season: ${season ? season.label : id}`; }, 50);
   });
 }
 
@@ -281,7 +302,10 @@ function smoothScrollToElement(element, duration = SMOOTH_SCROLL_MS) {
 }
 
 function initSmoothScroll() {
-  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+  // The skip link keeps the browser's own jump, which also moves focus to
+  // the (tabindex="-1") main landmark; a smooth scroll would leave focus
+  // on the link.
+  document.querySelectorAll('a[href^="#"]:not(.skip-link)').forEach((link) => {
     link.addEventListener('click', (event) => {
       const id = link.getAttribute('href').slice(1);
       if (!id) return;
@@ -366,18 +390,9 @@ function initSmoothWheel() {
 }
 
 function initKeyboardNav() {
-  document.addEventListener('keydown', (event) => {
-    const target = event.target;
-    if (target.isContentEditable) return;
-    if (['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) return;
-    if (event.ctrlKey || event.altKey || event.metaKey) return;
-
-    if (event.key === 't' || event.key === 'T') {
-      event.preventDefault();
-      cycleThemeWithReveal(document.getElementById('theme-toggle'));
-        playTapAnimation(document.querySelector('.theme-toggle-icons'), 'is-tapped');
-    }
-  });
+  // (The bare T season shortcut was retired: a single character key fired
+  // from anywhere, which speech-input users trip over. The season menu is
+  // reachable with the keyboard.)
 }
 
 function restartGif(img) {
@@ -387,6 +402,21 @@ function restartGif(img) {
   img.src = '';
   img.src = src;
 }
+
+// Everything that appears on hover or focus (popovers, the row preview, the
+// Coming-soon pill, the Back-home tip) can be dismissed with Escape without
+// moving the pointer (WCAG 1.4.13). Each registers its hide function here.
+const hoverDismissers = [];
+function registerHoverDismisser(fn) { hoverDismissers.push(fn); }
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape') return;
+  hoverDismissers.forEach((fn) => { try { fn(); } catch (e) { /* ignore */ } });
+  document.querySelectorAll('.pc-back-tip').forEach((tip) => {
+    tip.classList.add('is-dismissed');
+    const back = tip.closest('.pc-back');
+    if (back) back.addEventListener('pointerenter', () => tip.classList.remove('is-dismissed'), { once: true });
+  });
+});
 
 function initDogPhotoPopover(triggerSelector, popoverId) {
   const trigger = document.querySelector(triggerSelector);
@@ -421,9 +451,11 @@ function initDogPhotoPopover(triggerSelector, popoverId) {
     if (video) video.pause();
   }
 
+  // Placed where the pointer entered and left there, so it can be read (and
+  // dismissed with Escape, below) without chasing the mouse.
   trigger.addEventListener('mouseenter', showPopover);
-  trigger.addEventListener('mousemove', (event) => movePopover(event.clientX, event.clientY));
   trigger.addEventListener('mouseleave', hidePopover);
+  registerHoverDismisser(hidePopover);
 
   return video;
 }
@@ -614,6 +646,7 @@ function initProjectPreview() {
     preview.classList.remove('is-visible', 'is-gliding');
     preview.setAttribute('aria-hidden', 'true');
   }
+  registerHoverDismisser(hide);
 
   function drift(x, y) {
     preview.style.setProperty('--px', `${x}px`);
@@ -1784,6 +1817,7 @@ function initComingSoonPill() {
     });
     row.addEventListener('pointerleave', () => pill.classList.remove('is-visible'));
   });
+  registerHoverDismisser(() => pill.classList.remove('is-visible'));
 }
 
 initComingSoonPill();
@@ -1802,25 +1836,33 @@ function initSiteFooter() {
   toast.className = 'site-toast';
   toast.setAttribute('role', 'status');
   toast.setAttribute('aria-live', 'polite');
-  toast.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg><span>Email copied</span>';
+  // The live region is empty until there's something to say: a screen
+  // reader announces the text when it lands, and clears when it goes.
+  toast.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg><span></span>';
   document.body.appendChild(toast);
+  const toastText = toast.querySelector('span');
   let t = 0;
+  let clearT = 0;
   const show = () => {
+    clearTimeout(clearT);
+    toastText.textContent = 'Email copied';
     toast.classList.add('is-shown');
     clearTimeout(t);
-    t = setTimeout(() => toast.classList.remove('is-shown'), 2200);
+    t = setTimeout(() => {
+      toast.classList.remove('is-shown');
+      clearT = setTimeout(() => { toastText.textContent = ''; }, 400);
+    }, 2200);
   };
 
+  // "Email me" does what it says, the same as the Contact menu's row: it
+  // opens the mail app and copies the address as well, confirming the copy.
   email.addEventListener('click', () => {
     const address = email.dataset.copyEmail;
-    const done = () => show();
-    if (navigator.clipboard?.writeText) {
-      navigator.clipboard.writeText(address).then(done).catch(() => {
-        window.location.href = `mailto:${address}`;
-      });
-    } else {
-      window.location.href = `mailto:${address}`;
-    }
+    const copy = navigator.clipboard?.writeText
+      ? navigator.clipboard.writeText(address)
+      : Promise.reject();
+    window.location.href = `mailto:${address}`;
+    copy.then(show).catch(() => { /* clipboard blocked: the mailto: still runs */ });
   });
 }
 

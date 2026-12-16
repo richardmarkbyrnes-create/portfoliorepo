@@ -12,21 +12,21 @@
   <link rel="icon" href="/favicon.ico?v=4" sizes="any">
   <link rel="icon" type="image/png" href="/images/favicon-little-richard.png?v=3">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
-  <script src="js/theme-init.js?v=33"></script>
+  <script src="js/theme-init.js?v=35"></script>
   <!-- The page colour before the stylesheet lands, so a dark or pastel theme
        never flashes white between pages. -->
   <style>[data-theme="dark"]{background:#151516}[data-theme="spring"]{background:#ffffff}html:not([data-theme]){background:#fafbf7}[data-theme="autumn"]{background:#fcf7ef}[data-theme="pastel-blue"]{background:#e8f4fc}[data-theme="pastel-green"]{background:#e8fbf0}[data-theme="pastel-pink"]{background:#fce8f0}[data-theme="pastel-yellow"]{background:#fcf6e8}</style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=2087">
+  <link rel="stylesheet" href="css/styles.css?v=2092">
 </head>
 <body data-page="home">
   <a class="skip-link" href="#main-content">Skip to content</a>
   <nav class="nav" id="site-nav" aria-label="Site navigation"></nav>
-  <script src="js/nav.js?v=89"></script>
+  <script src="js/nav.js?v=100"></script>
 
-  <main class="page" id="main-content">
+  <main class="page" id="main-content" tabindex="-1">
     <div class="home-main">
       <section class="home-hero ascii-bg-section">
         <div class="home-content-shell">
@@ -34,11 +34,11 @@
             <div class="hero-title hero-title--home">
               <!-- Where I am, the weather there and the local time, live
                    (main.js initLocaleBadge). -->
-              <div class="locale-badge animate-in" id="locale-badge" aria-label="Amsterdam, Netherlands: local weather and time">
+              <p class="locale-badge animate-in" id="locale-badge">
               <span class="locale-badge-place">Ams, NL</span>
               <span class="locale-badge-temp" id="locale-temp" aria-live="off"></span>
               <span class="locale-badge-time" id="locale-time"><span class="locale-badge-h">--</span><span class="locale-badge-colon">:</span><span class="locale-badge-m">--</span></span>
-              </div>
+              </p>
               <h1 class="hero-head animate-in">
                 <span class="hero-name"><span class="hero-hi">Hoi</span>, I&rsquo;m Richard<br><span class="hero-title-muted">Designer &amp; Builder at Miro.</span></span>
               </h1>
@@ -118,7 +118,7 @@
                 <h3 class="visually-hidden">Side projects</h3>
                 <div class="work-row-main work-row-main--locked work-row-main--soon" role="button" tabindex="0" aria-disabled="true" aria-describedby="willow-desc">
                   <span class="work-icon" aria-hidden="true"><svg viewBox="0 0 18 18" fill="currentColor"><circle cx="5.5" cy="2" r="1.05"/><circle cx="9" cy="2" r="1.05"/><circle cx="12.5" cy="2" r="1.05"/><circle cx="2" cy="5.5" r="1.05"/><circle cx="16" cy="5.5" r="1.05"/><circle cx="2" cy="9" r="1.05"/><circle cx="16" cy="9" r="1.05"/><circle cx="2" cy="12.5" r="1.05"/><circle cx="16" cy="12.5" r="1.05"/><circle cx="5.5" cy="16" r="1.05"/><circle cx="9" cy="16" r="1.05"/><circle cx="12.5" cy="16" r="1.05"/><g opacity="0.45"><circle cx="9" cy="5.5" r="1.05"/><circle cx="5.5" cy="9" r="1.05"/><circle cx="9" cy="9" r="1.05"/><circle cx="12.5" cy="9" r="1.05"/><circle cx="9" cy="12.5" r="1.05"/></g></svg></span>
-                  <span class="work-col work-col--project"><span class="work-title-short">Willow</span></span>
+                  <span class="work-col work-col--project"><span class="work-title-short">Willow</span><span class="work-soon-tag">Coming soon</span></span>
                   <span class="work-row-desc" id="willow-desc">An AI sustainability companion app that empowers users to make environmentally conscious purchasing decisions.</span>
                 </div>
               </div>
@@ -172,14 +172,14 @@
             <div class="contrib-row animate-in">
               <span class="contrib-logo"><img src="/images/miro-icon.png" alt="" width="40" height="40" loading="lazy" decoding="async"></span>
               <div class="contrib-body">
-                <h3 class="contrib-title">Miro<span class="contrib-sep"> &middot; </span><span class="contrib-team">Growth, Adoption &amp; Monetization</span></h3>
-                <p class="contrib-desc">Elevated core experiences for 100M+ users, applying behavioral psychology to drive AI adoption, retention and monetization.</p>
+                <h3 class="contrib-title">Miro<span class="contrib-sep"> &middot; </span><span class="contrib-team">Growth &amp; Adoption</span></h3>
+                <p class="contrib-desc">Elevated core experiences for 100M+ users, applying behavioural psychology to drive AI adoption, retention and monetization.</p>
               </div>
             </div>
             <div class="contrib-row contrib-row--same animate-in">
               <span class="contrib-logo contrib-logo--blank" aria-hidden="true"></span>
               <div class="contrib-body">
-                <h3 class="contrib-title">Miro<span class="contrib-sep"> &middot; </span><span class="contrib-team">Labs, Insights Team</span></h3>
+                <h3 class="contrib-title">Miro<span class="contrib-sep"> &middot; </span><span class="contrib-team">Insights</span></h3>
                 <p class="contrib-desc">Led design for Miro Insights, an AI-powered analytics tool: set the product vision and design roadmap, and prototyped it from 0 to 1.</p>
               </div>
             </div>
@@ -212,7 +212,7 @@
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
               <span>LinkedIn</span>
             </a>
-            <button class="site-footer-btn" type="button" data-copy-email="richardmarkbyrnes@gmail.com" aria-label="Email me (copies my address)">
+            <button class="site-footer-btn" type="button" data-copy-email="richardmarkbyrnes@gmail.com" aria-label="Email me (opens your mail app and copies the address)">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
               <span class="site-footer-label">Email me</span>
             </button>
@@ -267,10 +267,10 @@
   </div>
 
   <script src="js/ascii-text-scramble.js?v=5"></script>
-  <script src="js/projects.js?v=100"></script>
-  <script src="js/project-nav.js?v=156"></script>
-  <script src="js/main.js?v=263"></script>
-  <script src="js/texture-block.js?v=100"></script>
+  <script src="js/projects.js?v=101"></script>
+  <script src="js/project-nav.js?v=157"></script>
+  <script src="js/main.js?v=265"></script>
+  <script src="js/texture-block.js?v=99"></script>
   <script src="js/footer-orbit.js?v=42"></script>
   <!-- Progressive blur: eight masked backdrop-filter layers along the bottom edge. -->
   <div class="progressive-blur top-blur-stack" aria-hidden="true">
@@ -294,6 +294,6 @@
     <div class="layer blur-8"></div>
   </div>
 
-  <script src="/js/magnet-cursor.js?v=16"></script>
+  <script src="/js/magnet-cursor.js?v=17"></script>
 </body>
 </html>
