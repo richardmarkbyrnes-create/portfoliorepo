@@ -21128,3 +21128,104 @@ html body[data-page="home"] .work-big-text { font-size: 28px; }
 @media (max-width: 640px) {
   html body[data-page="home"] .home-hero--board ~ .home-statement.home-statement--experience .home-statement-text { font-size: 26px; }
 }
+/* The footer clips its overflow so the tucked portrait can't extend the
+   page past the content (which left a band under the grain). */
+body[data-page="home"] .site-footer { overflow: clip; }
+/* Footer portrait larger and a little higher. */
+body[data-page="home"] .footer-portrait { width: 340px; right: -56px; bottom: 36px; }
+/* Portrait a bit smaller, fully inside the column, lower in the corner. */
+body[data-page="home"] .footer-portrait { width: 280px; right: 0; bottom: 8px; }
+/* The squiggle sits fully inside the footer now that the footer clips. */
+body[data-page="home"] .site-footer::before { translate: -50% 0; top: 2px; }
+/* Eddie and Jessie either side of the portrait, at the same faint ink. */
+body[data-page="home"] .footer-portrait {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 0;
+  width: auto;
+  right: 0;
+}
+body[data-page="home"] .footer-portrait .footer-portrait-art { width: 240px; flex: none; }
+body[data-page="home"] .footer-portrait .footer-portrait-dog {
+  display: block;
+  width: 120px;
+  aspect-ratio: 1 / 1.12;
+  flex: none;
+  opacity: 0.12;
+  margin: 0 -14px 6px;
+  scale: 1;
+  animation: none;
+}
+body[data-page="home"] .site-footer::before { background-color: color-mix(in srgb, var(--text) 9%, transparent); }
+body[data-page="home"] .footer-portrait .footer-portrait-art { width: 280px; }
+body[data-page="home"] .footer-portrait .footer-portrait-dog--r { margin-left: -2px; }
+html body[data-page="home"] .footer-portrait .footer-portrait-art { width: 280px; }
+/* Surround a touch darker again. */
+body[data-page="home"] .page-frame { --surround: color-mix(in srgb, var(--bg) 97.5%, var(--text)); }
+html[data-theme="dark"] body[data-page="home"] .page-frame { --surround: color-mix(in srgb, var(--bg) 95%, #000); }
+html[data-theme="dark"] body[data-page="home"] .page-frame-side { --surround: color-mix(in srgb, var(--bg) 95%, #000); }
+html body[data-page="home"] .footer-portrait .footer-portrait-art { width: 240px; }
+html body[data-page="home"] .work-big-text { font-size: 26px; }
+html body[data-page="home"] .work-row-main.work-big .work-row-desc { font-size: 14px; }
+html body[data-page="home"] .work-column--interactive .work-list .work-row-main.work-big .work-row-desc { font-size: 14px; }
+body[data-page="home"] .footer-portrait .footer-portrait-dog--l { margin-right: -26px; }
+/* The row's glyph, title and description all glide right together. */
+html body[data-page="home"] .work-column--interactive .work-list .work-row-main.work-big > .work-icon,
+html body[data-page="home"] .work-column--interactive .work-list .work-row-main.work-big > .work-big-text,
+html body[data-page="home"] .work-column--interactive .work-list .work-row-main.work-big > .work-row-desc {
+  transition: translate 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+/* Toolstack logos inline in the Experience heading: overlapping squircles
+   with a soft shadow, sized to the line. */
+body[data-page="home"] .hero-stack--tools {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: -0.14em;
+  margin: 0 0.04em 0 0.1em;
+}
+body[data-page="home"] .hero-stack--tools img {
+  width: 0.92em;
+  height: 0.92em;
+  border-radius: 0.26em;
+  object-fit: cover;
+  background: #fff;
+  padding: 0.08em;
+  box-sizing: border-box;
+  box-shadow: 0 0 0 2px var(--bg), 0 2px 6px rgba(0, 0, 0, 0.18);
+  margin-left: -0.3em;
+  position: relative;
+}
+body[data-page="home"] .hero-stack--tools img:first-child { margin-left: 0; }
+body[data-page="home"] .hero-stack--tools img:nth-child(1) { z-index: 4; }
+body[data-page="home"] .hero-stack--tools img:nth-child(2) { z-index: 3; }
+body[data-page="home"] .hero-stack--tools img:nth-child(3) { z-index: 2; }
+body[data-page="home"] .hero-stack--tools img:nth-child(4) { z-index: 1; }
+html[data-theme="dark"] body[data-page="home"] .hero-stack--tools img { background: #2a2b2e; }
+body[data-page="home"] .footer-portrait { right: -24px; }
+/* Toolstack logos fit their tiles: the artwork is contained with breathing
+   room inside each squircle, not cropped to cover it. */
+body[data-page="home"] .hero-stack--tools img {
+  object-fit: contain;
+  padding: 0.16em;
+  margin-left: -0.22em;
+}
+body[data-page="home"] .hero-stack--tools img { margin-left: -0.12em; }
+/* Single company tiles before Miro, Cashbook and SAP. */
+body[data-page="home"] .hero-stack--one { margin: 0 0.14em 0 0.02em; }
+body[data-page="home"] .hero-stack--one img { padding: 0; object-fit: cover; }
+/* Experience rows: four small dots in place of the company tiles. */
+body[data-page="home"] .contrib-logo--dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  color: var(--text-secondary, var(--text-light));
+  background: none;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+}
+body[data-page="home"] .contrib-logo--dots svg { width: 18px; height: 18px; }
