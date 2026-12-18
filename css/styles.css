@@ -21115,3 +21115,13 @@ html body[data-page="home"] .work-row-main.work-big .work-icon { margin-top: 13p
 html body[data-page="home"] .work-column--experience .work-row-main.work-big .work-icon { margin-top: 19px; }
 /* Outranks the older :has() rule that zeroed the glyph's offset. */
 html body[data-page="home"] .work-column--interactive .work-list .work-row-main.work-big:has(.work-icon) .work-icon { margin-top: 9px; }
+/* Project titles 28px; on mobile every display heading matches the hero. */
+html body[data-page="home"] .work-big-text { font-size: 28px; }
+@media (max-width: 640px) {
+  html body[data-page="home"] .work-big-text,
+  html body[data-page="home"] .home-statement--about .home-statement-text,
+  html body[data-page="home"] .home-statement--experience .home-statement-text,
+  html body[data-page="home"] .site-footer .site-footer-line,
+  html body[data-page="home"] .home-hero--board ~ .home-statement:not(.home-statement--work):not(.home-statement--about):not(.home-statement--experience) .home-statement-text,
+  html body[data-page="home"] .home-statement-text { font-size: 26px; }
+}
