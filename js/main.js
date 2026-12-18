@@ -1258,6 +1258,18 @@ initLocaleBadge();
 // long as it's hovered, and stays on whichever one it lands on when the
 // pointer leaves. Each swap lifts and unblurs; the span slides to each
 // word's width so the line moves with it.
+// Footer stamp: today's date and year in Amsterdam, where the site is written.
+function initFooterStamp() {
+  const date = document.getElementById('footer-stamp-date');
+  const year = document.getElementById('footer-stamp-year');
+  if (!date || !year) return;
+  const now = new Date();
+  const opts = { timeZone: 'Europe/Amsterdam' };
+  date.textContent = new Intl.DateTimeFormat('en-GB', { ...opts, day: 'numeric', month: 'short' }).format(now);
+  year.textContent = new Intl.DateTimeFormat('en-GB', { ...opts, year: 'numeric' }).format(now);
+  date.setAttribute('datetime', new Intl.DateTimeFormat('en-CA', { ...opts, year: 'numeric', month: '2-digit', day: '2-digit' }).format(now));
+}
+
 function initHeroGreeting() {
   const hi = document.querySelector('.hero-hi');
   if (!hi) return;
@@ -1294,6 +1306,7 @@ function initHeroGreeting() {
   });
 }
 initHeroGreeting();
+initFooterStamp();
 
 // The polaroid tilts toward the pointer and its holographic sheen slides
 // with it (CSS reads --tx/--ty in -1..1 and --hp as a percentage).

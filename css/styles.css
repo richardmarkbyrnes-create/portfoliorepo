@@ -21596,3 +21596,44 @@ body[data-page="home"] .about-prints { margin: 48px 0 12px; }
 html body.has-frame .progressive-blur,
 html body[data-page="project"].has-frame .progressive-blur { z-index: 445; }
 html body[data-page="home"] .home-photo { z-index: 440; }
+
+/* ── About prints: a dealt hand ─────────────────────────────────────────
+   The first print sits on top and the rest tuck beneath it in order to the
+   right. On appear each one slides out from under the first, like cards
+   being fanned onto a table. */
+body[data-page="home"] .about-print--a { z-index: 4; }
+body[data-page="home"] .about-print--b { z-index: 3; }
+body[data-page="home"] .about-print--c { z-index: 2; }
+body[data-page="home"] .about-print--d { z-index: 1; }
+body[data-page="home"] .about-print:hover { z-index: 5; }
+body[data-page="home"] .about-print--b { --k: 1; --rest-y: 6px; }
+body[data-page="home"] .about-print--c { --k: 2; --rest-y: 0px; }
+body[data-page="home"] .about-print--d { --k: 3; --rest-y: 4px; }
+@media (min-width: 641px) {
+  body[data-page="home"] .animate-on-scroll-root.is-in-view .about-print--b,
+  body[data-page="home"] .animate-on-scroll-root.is-in-view .about-print--c,
+  body[data-page="home"] .animate-on-scroll-root.is-in-view .about-print--d {
+    animation: aboutPrintDeal 1.1s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: calc(0.75s + (var(--k) - 1) * 0.14s);
+  }
+  @keyframes aboutPrintDeal {
+    from { translate: calc(var(--k) * (22px - 100%)) var(--rest-y); rotate: -2.5deg; }
+    to   { translate: 0 var(--rest-y); rotate: var(--lean, 0deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    body[data-page="home"] .animate-on-scroll-root.is-in-view .about-print { animation: none; }
+  }
+}
+
+/* ── Footer stamp: place, date and year, in the locale badge's dress ─── */
+body[data-page="home"] .footer-stamp {
+  display: flex;
+  gap: 14px;
+  margin: 48px 0 0;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  color: color-mix(in srgb, var(--text-secondary, var(--text-muted)) 70%, var(--bg));
+}
+body[data-page="home"] .site-footer .footer-stamp.animate-in { animation-delay: 0.75s !important; }
