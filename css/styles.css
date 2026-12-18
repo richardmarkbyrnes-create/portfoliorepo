@@ -21644,3 +21644,161 @@ body[data-page="home"] .site-footer .footer-stamp.animate-in { animation-delay: 
 html[data-theme="spring"] body[data-page="home"] .home-photo img,
 html[data-theme="spring"] body[data-page="home"] .about-print-media { filter: none; }
 html[data-theme="spring"] body[data-page="home"] .home-photo-blur { filter: blur(7px); }
+
+/* Project media: flat on the page (no drop shadows) with a slightly
+   tighter corner. Polaroids keep their own print treatment. */
+html body[data-page="project"] .pc-image--main,
+html body[data-page="project"] .pc-image--loop,
+html body[data-page="project"] .pc-detail,
+html body[data-page="project"] .pc-image-row img,
+html body[data-page="project"] .pc-image-row video {
+  box-shadow: none;
+  border-radius: 12px;
+}
+html body[data-page="project"] .pc-image--main > img,
+html body[data-page="project"] .pc-image--main > video,
+html body[data-page="project"] .pc-image--loop > img,
+html body[data-page="project"] .pc-image--loop > video,
+html body[data-page="project"] .pc-detail > img,
+html body[data-page="project"] .pc-detail > video {
+  box-shadow: none;
+  border-radius: 8px;
+}
+html[data-theme] body[data-page="project"] .pc-image--loop.pc-image--scene .pc-hero-video,
+html body[data-page="project"] .pc-image--loop.pc-image--scene .pc-hero-video { box-shadow: none; border-radius: 8px; }
+
+/* Project media: the seasonal landscapes behind the UI cut-outs go; a
+   plain light grey sits behind them instead (a soft dark grey in winter). */
+html body[data-page="project"] .pc-detail.pc-detail--scene,
+html body[data-page="project"] .pc-image--loop.pc-image--scene,
+html[data-theme] body[data-page="project"] .pc-detail.pc-detail--scene,
+html[data-theme] body[data-page="project"] .pc-image--loop.pc-image--scene {
+  background-image: none;
+  background-color: color-mix(in srgb, var(--text) 5%, var(--bg));
+}
+html[data-theme="dark"] body[data-page="project"] .pc-detail.pc-detail--scene,
+html[data-theme="dark"] body[data-page="project"] .pc-image--loop.pc-image--scene {
+  background-color: color-mix(in srgb, var(--text) 7%, var(--bg));
+}
+
+/* ── Top-right toolbar: two icon-only white buttons ─────────────────────
+   Season and Contact drop their labels and the shared pill; each is a
+   40px white button with a hairline and a soft lift, a step bigger than
+   before. Dark keeps a translucent light button. */
+html body .nav-primary .nav-inner {
+  gap: 10px;
+  background: none;
+  border-color: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+html body .nav-primary .nav-divider { display: none !important; }
+html body .nav-primary .nav-label-btn .nav-btn-label { display: none; }
+html body[data-page] .nav-primary .nav-icon-btn.nav-label-btn,
+html body .nav-primary .nav-icon-btn.nav-label-btn {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  gap: 0;
+  justify-content: center;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--text-subtle, var(--text));
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.06),
+    0 1px 2px rgba(0, 0, 0, 0.05),
+    0 6px 16px -6px rgba(0, 0, 0, 0.12);
+  transition: box-shadow 0.2s ease, color 0.2s ease, translate 0.2s ease;
+}
+html body .nav-primary .nav-theme:hover .nav-icon-btn.nav-label-btn,
+html body .nav-primary .nav-contact:hover .nav-icon-btn.nav-label-btn,
+html body[data-page] .nav-primary .nav-theme:hover .nav-icon-btn.nav-label-btn,
+html body[data-page] .nav-primary .nav-contact:hover .nav-icon-btn.nav-label-btn,
+html body[data-page] .nav-primary .nav-icon-btn.nav-label-btn:hover,
+html body[data-page] .nav-primary .nav-icon-btn.nav-label-btn[aria-expanded="true"] {
+  color: var(--text);
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.08),
+    0 2px 4px rgba(0, 0, 0, 0.06),
+    0 10px 22px -8px rgba(0, 0, 0, 0.18);
+}
+html body .nav-primary .theme-toggle .theme-toggle-icons { width: 20px; height: 20px; }
+html body .nav-primary .nav-contact-btn > svg { width: 20px; height: 20px; }
+html[data-theme="dark"] body[data-page] .nav-primary .nav-icon-btn.nav-label-btn,
+html[data-theme="dark"] body .nav-primary .nav-icon-btn.nav-label-btn,
+html[data-theme="dark"] body[data-page] .nav-primary .nav-theme:hover .nav-icon-btn.nav-label-btn,
+html[data-theme="dark"] body[data-page] .nav-primary .nav-contact:hover .nav-icon-btn.nav-label-btn {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 2px 14px rgba(0, 0, 0, 0.35);
+}
+
+/* Project pages: the top-left is just the back button, tucked up against
+   the frame's left edge; the company tile and title go. */
+html body[data-page="project"] .pc-top-company { display: none !important; }
+@media (min-width: 641px) {
+  html body.has-frame[data-page="project"] .pc-back {
+    left: calc(50% - min(940px, 100vw - 24px) / 2 - 52px);
+  }
+}
+
+/* The toolbar hugs the frame's right edge the way the back button hugs
+   its left: 14px off the hairline, on both the home and project pages. */
+@media (min-width: 641px) {
+  html body.has-frame .nav-primary {
+    right: auto !important;
+    /* Never past the viewport: when the frame fills the window the toolbar
+       stays 14px in from the right edge instead. */
+    left: min(calc(50% + min(800px, 100vw - 24px) / 2 + 14px), calc(100vw - 108px));
+  }
+  html body.has-frame[data-page="project"] .nav-primary {
+    left: min(calc(50% + min(940px, 100vw - 24px) / 2 + 14px), calc(100vw - 108px));
+  }
+  html body.has-frame[data-page="project"] .pc-back {
+    left: max(calc(50% - min(940px, 100vw - 24px) / 2 - 52px), 14px);
+  }
+}
+/* Winter: the GitHub mark is black, so it inverts to read on the dark tile.
+   The filter inverts the tile's own background too, so that is set to the
+   inverse of the dark tile colour and comes out matching the others. */
+html[data-theme="dark"] body[data-page="home"] .hero-stack--tools img[src*="tool-logo-github"] {
+  content: url('../images/tool-logo-github-dark.png');
+}
+
+/* Footer stamp retired. */
+body[data-page="home"] .footer-stamp { display: none !important; }
+
+/* ── Toolbar and back button ride the frame between pages ──────────────
+   Both are anchored to the frame's edges, so when the frame morphs between
+   the home (800) and project (940) widths they travel with its edge rather
+   than sliding off sideways. Leaving no longer jolts them; the page fade
+   carries them out. */
+@media (min-width: 641px) {
+  body[data-page="home"].page-is-leaving.is-leaving-to-project .nav-primary,
+  body[data-page="project"].page-is-leaving.is-leaving-home .nav-primary,
+  html body[data-page="project"].page-is-leaving .nav-primary { transform: none; transition: none; }
+  html.frame-from-home body[data-page="project"] .nav-primary {
+    animation: navRideFromHome 0.6s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+  }
+  html.frame-from-project body[data-page="home"] .nav-primary {
+    animation: navRideFromProject 0.6s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+  }
+  html.frame-from-home body[data-page="project"] .pc-back {
+    animation: backRideFromHome 0.6s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+  }
+  @keyframes navRideFromHome {
+    from { translate: calc((min(800px, 100vw - 24px) - min(940px, 100vw - 24px)) / 2) 0; }
+    to   { translate: 0 0; }
+  }
+  @keyframes navRideFromProject {
+    from { translate: calc((min(940px, 100vw - 24px) - min(800px, 100vw - 24px)) / 2) 0; }
+    to   { translate: 0 0; }
+  }
+  @keyframes backRideFromHome {
+    from { opacity: 0; translate: calc((min(940px, 100vw - 24px) - min(800px, 100vw - 24px)) / 2) 0; }
+    to   { opacity: 1; translate: 0 0; }
+  }
+}
