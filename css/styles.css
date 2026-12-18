@@ -21490,3 +21490,23 @@ body[data-page="project"].has-frame .pc-back-frame { display: none; }
 }
 /* The toolbar's page title sits above the frame surround, beside Back. */
 html body.has-frame[data-page="project"] .pc-top-company { position: fixed; z-index: 480; }
+
+/* Project pages: no details hamburger or panel; the frame a step wider. */
+body[data-page="project"] .nav-details,
+body[data-page="project"] .pc-details { display: none !important; }
+body.has-frame[data-page="project"] .page-frame { --frame-w: min(880px, calc(100vw - 24px)); }
+body.has-frame[data-page="project"] .page-frame,
+body.has-frame[data-page="project"] .progressive-blur { width: min(880px, calc(100vw - 24px)); }
+body.has-frame[data-page="project"] .pc-image--main,
+body.has-frame[data-page="project"] .pc-image--loop,
+body.has-frame[data-page="project"] .pc-detail,
+body.has-frame[data-page="project"] .pc-locked,
+body.has-frame[data-page="project"] .pc-image-row,
+body.has-frame[data-page="project"] .pc-polaroids { max-width: calc(min(880px, 100vw - 24px) - 48px); }
+@media (max-width: 640px) { body.has-frame[data-page="project"] .progressive-blur { width: auto; } }
+html body.has-frame[data-page="project"] .pc-image--main,
+html body.has-frame[data-page="project"] .pc-image--loop,
+html body.has-frame[data-page="project"] .pc-detail,
+html body.has-frame[data-page="project"] .pc-locked,
+html body.has-frame[data-page="project"] .pc-image-row,
+html body.has-frame[data-page="project"] .pc-polaroids { max-width: calc(min(880px, 100vw - 24px) - 48px); }
