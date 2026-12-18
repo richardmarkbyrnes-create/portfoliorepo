@@ -20,9 +20,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap">
-  <link rel="stylesheet" href="/css/styles.css?v=2263">
+  <link rel="stylesheet" href="/css/styles.css?v=2268">
 </head>
-<body data-page="project" data-project="onboarding">
+<body data-page="project" data-project="onboarding" class="has-frame">
   <a class="skip-link" href="#main-content">Skip to content</a>
   <div class="top-blur" aria-hidden="true"></div>
   <nav class="nav" id="site-nav" aria-label="Site navigation"></nav>
@@ -104,11 +104,15 @@
 
   <script src="/js/projects.js?v=101"></script>
   <script src="/js/ascii-text-scramble.js?v=5"></script>
-  <script src="/js/project-nav.js?v=157"></script>
+  <script src="/js/project-nav.js?v=158"></script>
   <script src="/js/main.js?v=274"></script>
   <div class="pc-next-glow" aria-hidden="true"></div>
 
   <!-- Progressive blur: eight masked backdrop-filter layers along the bottom edge. -->
+  <div class="page-frame" aria-hidden="true">
+    <i class="page-frame-side page-frame-side--top"></i><i class="page-frame-side page-frame-side--bottom"></i><i class="page-frame-side page-frame-side--left"></i><i class="page-frame-side page-frame-side--right"></i>
+    <i class="page-frame-corner page-frame-corner--tl"></i><i class="page-frame-corner page-frame-corner--tr"></i><i class="page-frame-corner page-frame-corner--bl"></i><i class="page-frame-corner page-frame-corner--br"></i>
+  </div>
   <div class="progressive-blur top-blur-stack" aria-hidden="true">
     <div class="layer blur-1"></div>
     <div class="layer blur-2"></div>
