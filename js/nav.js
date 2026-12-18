@@ -312,7 +312,6 @@
           ${renderContact()}
         </div>
       </div>
-      ${renderDetailsButton()}
     `;
   }
 
