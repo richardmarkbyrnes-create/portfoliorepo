@@ -123,8 +123,6 @@
     // the print is the pointer: the cursor steps aside.
     if (target.closest('.about-line-art-hit')) { el.classList.add('is-hidden'); return; }
     el.classList.remove('is-hidden');
-    // Over the hero polaroid the cursor is the grab hand.
-    if (target.closest('.home-photo-sheet')) return setMode('grab');
     if (hero && hero.contains(target)) return setMode('grab', hero);
     if (footer && footer.contains(target)) return setMode('grab', footer);
     if (target.closest(CLICKABLE)) return setMode('pointer');
