@@ -21125,3 +21125,6 @@ html body[data-page="home"] .work-big-text { font-size: 28px; }
   html body[data-page="home"] .home-hero--board ~ .home-statement:not(.home-statement--work):not(.home-statement--about):not(.home-statement--experience) .home-statement-text,
   html body[data-page="home"] .home-statement-text { font-size: 26px; }
 }
+@media (max-width: 640px) {
+  html body[data-page="home"] .home-hero--board ~ .home-statement.home-statement--experience .home-statement-text { font-size: 26px; }
+}
