@@ -21036,3 +21036,82 @@ html body[data-page="home"] .work-column.site-footer { padding-top: 80px; }
 /* Order restored: About then Experience; spacing to match. */
 html body[data-page="home"] .work-column.work-column--about:not(.work-column--contrib) .work-column-inner { padding-bottom: 120px; }
 html body[data-page="home"] .work-column.work-column--contrib .work-column-inner { padding-bottom: 80px; }
+
+/* ── Footer portrait ───────────────────────────────────────────────────
+   The line-art portrait, big and faint, sitting in the bottom-right of the
+   footer behind the text. */
+body[data-page="home"] .site-footer .site-footer-inner { position: relative; }
+body[data-page="home"] .footer-portrait {
+  position: absolute;
+  right: -16px;
+  bottom: 32px;
+  width: 300px;
+  pointer-events: none;
+  z-index: 0;
+}
+body[data-page="home"] .footer-portrait-art {
+  display: block;
+  width: 100%;
+  aspect-ratio: 541 / 682;
+  opacity: 0.12;
+  animation: none;
+}
+body[data-page="home"] .site-footer .site-footer-line,
+body[data-page="home"] .site-footer .site-footer-actions,
+body[data-page="home"] .site-footer .home-signature { position: relative; z-index: 1; }
+body[data-page="home"] .site-footer .footer-portrait.animate-in { animation-delay: 0.9s !important; }
+@media (max-width: 640px) { body[data-page="home"] .footer-portrait { width: 200px; right: -24px; } }
+html body[data-page="home"] .footer-portrait .footer-portrait-art {
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  aspect-ratio: 541 / 682;
+}
+body[data-page="home"] .footer-portrait { width: 260px; right: -40px; bottom: -40px; }
+/* Mobile: the hero statement a step smaller so it sits cleanly in view. */
+@media (max-width: 640px) {
+  html body[data-page="home"] .home-hero--board ~ .home-statement:not(.home-statement--work):not(.home-statement--about):not(.home-statement--experience) .home-statement-text,
+  html body[data-page="home"] .home-statement-text { font-size: 26px; line-height: 1.12; }
+  html body[data-page="home"] .home-statement--about .home-statement-text,
+  html body[data-page="home"] .home-statement--experience .home-statement-text,
+  html body[data-page="home"] .site-footer .site-footer-line { font-size: 24px; }
+}
+/* Mobile: the hard break before "by" only exists for the desktop measure;
+   on a phone the line wraps on its own. */
+@media (max-width: 640px) {
+  body[data-page="home"] .home-statement-text br.br-desktop { display: none; }
+}
+/* The dot-matrix glyph sits left of each big-type row, aligned to the
+   title's first line; title and description sit in the second column. */
+body[data-page="home"] .work-row-main.work-big {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  column-gap: 24px;
+  align-items: start;
+}
+body[data-page="home"] .work-row-main.work-big .work-icon {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  width: 18px;
+  height: 18px;
+  margin-top: 10px;
+  color: var(--text-secondary, var(--text-light));
+}
+body[data-page="home"] .work-row-main.work-big .work-icon svg { width: 100%; height: 100%; }
+body[data-page="home"] .work-row-main.work-big .work-big-text,
+body[data-page="home"] .work-row-main.work-big .work-row-desc { grid-column: 2; }
+@media (hover: hover) {
+  html body[data-page="home"] .work-column--interactive .work-list .work-row-main.work-big:hover > .work-icon,
+  html body[data-page="home"] .work-column--interactive .work-list .work-row-main.work-big.is-active > .work-icon { translate: 14px 0 !important; transition: translate 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+}
+html body[data-page="home"] .work-column--experience .work-row-main.work-big {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  column-gap: 24px;
+  align-items: start;
+}
+/* Glyph centred on the title's cap height. */
+html body[data-page="home"] .work-row-main.work-big .work-icon { margin-top: 13px; }
+html body[data-page="home"] .work-column--experience .work-row-main.work-big .work-icon { margin-top: 19px; }
+/* Outranks the older :has() rule that zeroed the glyph's offset. */
+html body[data-page="home"] .work-column--interactive .work-list .work-row-main.work-big:has(.work-icon) .work-icon { margin-top: 9px; }
