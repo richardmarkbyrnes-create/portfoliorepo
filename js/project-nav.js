@@ -142,17 +142,11 @@ function initQuoteReveal(el) {
   // The article is drawn at 90% (CSS --pc-scale, desktop only); a transform
   // leaves its full layout height in the flow, so the gap below is folded
   // back in as a negative bottom margin, kept up to date as the page reflows.
+  // The article is drawn at full size now (no --pc-scale transform), so
+  // there's no leftover layout height to fold back in.
   function initArticleScale() {
     const page = document.querySelector('body[data-page="project"] .pc-page');
-    if (!page || typeof ResizeObserver === 'undefined') return;
-    const apply = () => {
-      const scale = parseFloat(getComputedStyle(page).getPropertyValue('--pc-scale'));
-      if (!scale || scale >= 1) { page.style.removeProperty('--pc-scale-gap'); return; }
-      page.style.setProperty('--pc-scale-gap', `${-page.offsetHeight * (1 - scale)}px`);
-    };
-    new ResizeObserver(apply).observe(page);
-    window.addEventListener('resize', apply);
-    apply();
+    if (page) page.style.removeProperty('--pc-scale-gap');
   }
 
   function navigateWithFade(href, { leaveProject = false } = {}) {
