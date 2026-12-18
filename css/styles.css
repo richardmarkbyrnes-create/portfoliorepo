@@ -21589,3 +21589,10 @@ html body[data-page="home"] .work-column--about .about-block-text .about-tool { 
 html:not([data-theme="dark"]) body[data-page="home"] .work-column--about .about-block-text { color: #5f7386; }
 /* About: a little more air between the title, the prints and the copy. */
 body[data-page="home"] .about-prints { margin: 48px 0 12px; }
+
+/* Grain over the blur stacks: the page grain (450) now sits above the top
+   and bottom blur, so the texture stays crisp through the fades. The hero
+   polaroid drops beneath the grain to stay under the blur. */
+html body.has-frame .progressive-blur,
+html body[data-page="project"].has-frame .progressive-blur { z-index: 445; }
+html body[data-page="home"] .home-photo { z-index: 440; }
