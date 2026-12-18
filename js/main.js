@@ -215,9 +215,15 @@ function initProjectRowDetails() {
     // The line on what the project was (the row's long title, hidden in
     // favour of the project's name) opens the description, set like the
     // rest of it.
-    const long = row.querySelector('.work-title-long');
-    const lead = long ? long.textContent.trim() : '';
-    desc.append(lead ? `${lead.replace(/[.]?$/, '.')} ${project.intro}` : project.intro);
+    // A card carries its own short blurb (two lines in the grid); rows
+    // elsewhere open with the long title and run on into the intro.
+    if (row.dataset.blurb) {
+      desc.append(row.dataset.blurb);
+    } else {
+      const long = row.querySelector('.work-title-long');
+      const lead = long ? long.textContent.trim() : '';
+      desc.append(lead ? `${lead.replace(/[.]?$/, '.')} ${project.intro}` : project.intro);
+    }
     row.append(desc);
   });
 
@@ -389,10 +395,19 @@ function initSmoothWheel() {
   });
 }
 
+// T cycles the season (outside text fields and without modifiers).
 function initKeyboardNav() {
-  // (The bare T season shortcut was retired: a single character key fired
-  // from anywhere, which speech-input users trip over. The season menu is
-  // reachable with the keyboard.)
+  document.addEventListener('keydown', (event) => {
+    const target = event.target;
+    if (target.isContentEditable) return;
+    if (['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) return;
+    if (event.ctrlKey || event.altKey || event.metaKey) return;
+    if (event.key === 't' || event.key === 'T') {
+      event.preventDefault();
+      cycleThemeWithReveal(document.getElementById('theme-toggle'));
+      playTapAnimation(document.querySelector('.theme-toggle-icons'), 'is-tapped');
+    }
+  });
 }
 
 function restartGif(img) {
@@ -838,9 +853,9 @@ function initBottomBlurVisibility() {
     const tooShort = maxScroll <= 0;
     // Off once the footer comes into view, so the blur's banding never sits
     // over the sign-off or the sticker pad beneath it.
-    const footer = document.querySelector('.site-footer');
-    const footerUp = footer ? footer.getBoundingClientRect().top < window.innerHeight : false;
-    const atBottom = isHome && (footerUp || maxScroll - window.scrollY < 160);
+    // On the home page the content scrolls inside the frame, so the blur
+    // stays on almost to the end: it only lifts for the last few pixels.
+    const atBottom = isHome && (maxScroll - window.scrollY < 24);
     document.body.classList.toggle('bottom-blur-visible', !atTop && !tooShort && !atBottom);
     // The top stack is the mirror: off while the page rests at its top, on
     // once it has scrolled, never on a page too short to scroll.
@@ -1239,39 +1254,124 @@ function initLocaleBadge() {
 
 initLocaleBadge();
 
-// The greeting starts on Hoi (the page's own word) and says hello a few
-// more ways, Hola, 你好, before settling on Heyo. Each word swaps in with a short lift and unblur, and the span
-// is given each word's measured width (transitioned, CSS) so the rest of
-// the line slides over to fit rather than jumping.
+// The greeting word cycles through hellos from around the world for as
+// long as it's hovered, and stays on whichever one it lands on when the
+// pointer leaves. Each swap lifts and unblurs; the span slides to each
+// word's width so the line moves with it.
 function initHeroGreeting() {
   const hi = document.querySelector('.hero-hi');
   if (!hi) return;
-  const words = ['Hola', '你好', 'Heyo'];
-  const finalWord = words[words.length - 1];
-  if (prefersReducedMotion()) { hi.textContent = finalWord; return; }
-  // Measure each word in the same type.
+  const words = ['Heyo', 'Hoi', 'Hola', '你好', 'Bonjour', 'Ciao', 'Hallo', 'Olá', 'Dia dhuit', 'こんにちは', '안녕', 'Hej', 'Merhaba', 'Привет', 'Salut', 'Hei', 'Yo', 'Ahoj', 'Γεια', 'नमस्ते'];
   const probe = hi.cloneNode(false);
-  probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;width:auto;min-width:0;transition:none';
+  probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;width:auto;min-width:0;transition:none;animation:none';
   hi.parentElement.appendChild(probe);
-  const widths = words.map((w) => { probe.textContent = w; return probe.getBoundingClientRect().width; });
-  probe.remove();
-  hi.style.width = `${hi.getBoundingClientRect().width}px`;
-  const STEP = 420;
-  const START = 650; // after the title has faded in
-  words.forEach((word, i) => {
-    window.setTimeout(() => {
-      hi.textContent = word;
-      hi.style.width = `${widths[i]}px`;
-      hi.classList.remove('is-swapping');
-      void hi.offsetWidth;
-      hi.classList.add('is-swapping');
-      if (word === finalWord) {
-        hi.addEventListener('animationend', () => { hi.classList.remove('is-swapping'); hi.style.width = ''; }, { once: true });
-      }
-    }, START + i * STEP);
+  const widthOf = (w) => { probe.textContent = w; return probe.getBoundingClientRect().width; };
+  let i = 0;
+  let timer = 0;
+  const STEP = 380;
+  const show = (word) => {
+    hi.style.width = `${widthOf(word)}px`;
+    hi.textContent = word;
+    hi.classList.remove('is-swapping');
+    void hi.offsetWidth;
+    hi.classList.add('is-swapping');
+  };
+  const tick = () => {
+    i = (i + 1) % words.length;
+    show(words[i]);
+    timer = window.setTimeout(tick, STEP);
+  };
+  hi.addEventListener('pointerenter', () => {
+    if (prefersReducedMotion() || timer) return;
+    hi.style.width = `${hi.getBoundingClientRect().width}px`;
+    tick();
+  });
+  hi.addEventListener('pointerleave', () => {
+    clearTimeout(timer);
+    timer = 0;
+    // Settle on the current word: keep its width so the line holds still.
+    hi.addEventListener('animationend', () => hi.classList.remove('is-swapping'), { once: true });
   });
 }
 initHeroGreeting();
+
+// The polaroid tilts toward the pointer and its holographic sheen slides
+// with it (CSS reads --tx/--ty in -1..1 and --hp as a percentage).
+function initPolaroidTilt() {
+  const photo = document.querySelector('.home-photo');
+  if (!photo || prefersReducedMotion()) return;
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  let raf = 0;
+  photo.addEventListener('pointermove', (e) => {
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      const r = photo.getBoundingClientRect();
+      const tx = ((e.clientX - r.left) / r.width) * 2 - 1;
+      const ty = ((e.clientY - r.top) / r.height) * 2 - 1;
+      photo.style.setProperty('--tx', tx.toFixed(3));
+      photo.style.setProperty('--ty', ty.toFixed(3));
+      photo.style.setProperty('--hp', `${Math.round(((tx + 1) / 2) * 100)}%`);
+    });
+  });
+  photo.addEventListener('pointerleave', () => {
+    photo.style.setProperty('--tx', '0');
+    photo.style.setProperty('--ty', '0');
+  });
+}
+initPolaroidTilt();
+
+// The hero statement comes in line by line: its words are wrapped so each
+// can carry a delay, grouped by the line they land on after layout, and
+// the lines stagger 110ms apart. The h1's own block entrance is handed off
+// to the words (CSS, .is-staged).
+function initHeroStatementLines() {
+  const h1 = document.querySelector('.home-statement-text');
+  if (!h1 || prefersReducedMotion()) return;
+  const wrapWords = (node) => {
+    [...node.childNodes].forEach((child) => {
+      if (child.nodeType === Node.TEXT_NODE) {
+        const parts = child.textContent.split(/(\s+)/);
+        const frag = document.createDocumentFragment();
+        parts.forEach((part) => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+          const w = document.createElement('span');
+          w.className = 'hero-word';
+          w.textContent = part;
+          frag.appendChild(w);
+        });
+        child.replaceWith(frag);
+      } else if (child.nodeType === Node.ELEMENT_NODE) {
+        if (child.classList.contains('hero-fig') || child.classList.contains('hero-fig-pair') || child.classList.contains('hero-hi')) {
+          child.classList.add('hero-word');
+        } else {
+          wrapWords(child);
+        }
+      }
+    });
+  };
+  wrapWords(h1);
+  h1.classList.add('is-staging');
+  const stage = () => {
+    const words = [...h1.querySelectorAll('.hero-word')];
+    let line = -1; let lastTop = null;
+    words.forEach((w) => {
+      const top = Math.round(w.getBoundingClientRect().top);
+      if (lastTop === null || Math.abs(top - lastTop) > 8) { line += 1; lastTop = top; }
+      w.style.setProperty('--line', line);
+    });
+    h1.classList.remove('is-staging');
+    h1.classList.add('is-staged');
+  };
+  // Lines are measured once the web font is in, so the grouping matches
+  // what's on screen; a short backstop in case fonts never settle.
+  let done = false;
+  const go = () => { if (!done) { done = true; stage(); } };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
+  setTimeout(go, 600);
+}
+initHeroStatementLines();
 
 // Videos can ask for their own playback speed (data-rate="0.85" plays at
 // 85%); set on load and kept when the browser resets it on a new source.

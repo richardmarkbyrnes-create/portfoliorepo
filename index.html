@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=2092">
+  <link rel="stylesheet" href="css/styles.css?v=2231">
 </head>
 <body data-page="home">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -28,30 +28,47 @@
 
   <main class="page" id="main-content" tabindex="-1">
     <div class="home-main">
-      <section class="home-hero ascii-bg-section">
+      <section class="home-hero home-hero--board ascii-bg-section">
         <div class="home-content-shell">
-          <div class="hero-title-wrap">
-            <div class="hero-title hero-title--home">
-              <!-- Where I am, the weather there and the local time, live
-                   (main.js initLocaleBadge). -->
-              <p class="locale-badge animate-in" id="locale-badge">
-              <span class="locale-badge-place">Ams, NL</span>
-              <span class="locale-badge-temp" id="locale-temp" aria-live="off"></span>
-              <span class="locale-badge-time" id="locale-time"><span class="locale-badge-h">--</span><span class="locale-badge-colon">:</span><span class="locale-badge-m">--</span></span>
-              </p>
-              <h1 class="hero-head animate-in">
-                <span class="hero-name"><span class="hero-hi">Hoi</span>, I&rsquo;m Richard<br><span class="hero-title-muted">Designer &amp; Builder at Miro.</span></span>
-              </h1>
-              <p class="hero-bio animate-in animate-in-delay-1">Irish-Dutch designer based in Amsterdam. Building a more equitable future for technology through accessible and intuitive design.</p>
-            </div>
-        </div>
+          <!-- Top row: me, and where I am right now (the weather and local
+               time, live: main.js initLocaleBadge). -->
         </div>
       </section>
 
-      <!-- A slowly morphing, grainy gradient (texture-block.js draws it). -->
-      <div class="home-texture animate-in animate-in-delay-2" aria-hidden="true">
-        <canvas class="home-texture-canvas"></canvas>
-      </div>
+
+      <section class="home-statement">
+        <div class="home-content-shell">
+          <div class="home-board-top animate-in">
+            <p class="locale-badge" id="locale-badge">
+              <span class="locale-badge-place">Amsterdam</span>
+              <span class="locale-badge-temp" id="locale-temp" aria-live="off"></span>
+              <span class="locale-badge-time" id="locale-time"><span class="locale-badge-h">--</span><span class="locale-badge-colon">:</span><span class="locale-badge-m">--</span></span>
+            </p>
+          </div>
+          <h1 class="home-statement-text animate-in animate-in-delay-2"><strong class="hero-line-one"><span class="hero-hi">Heyo</span>, I&rsquo;m Richard Byrnes.</strong><br>Product builder at <a class="hero-link" href="https://miro.com/" target="_blank" rel="noopener noreferrer"><strong>Miro</strong></a> in AMS. Motivated by building, sustained<br>by a good cup of Barry&rsquo;s tea.</h1>
+        </div>
+        <!-- A kitchen in Limerick, some years ago: the photo runs the width
+             of the frame, its edges dithered away into the page. -->
+        <figure class="home-photo animate-in animate-in-delay-3" aria-hidden="true">
+          <span class="home-photo-sheet">
+          <img src="images/hero-kitchen.webp?v=5" alt="" width="1160" height="622" decoding="async">
+          <!-- A blurred copy of the photo, masked to its left and right
+               edges, so the sides soften gradually into focus. -->
+          <span class="home-photo-blur" aria-hidden="true"></span>
+          <span class="home-photo-scratch" aria-hidden="true"></span>
+          <span class="home-photo-fold" aria-hidden="true"></span>
+          <span class="home-photo-holo" aria-hidden="true"></span>
+          <!-- A scribbled ring round the small one, with a note: drawn in
+               the photo's own coordinates so it scales with it. -->
+          <svg class="home-photo-mark" viewBox="0 0 1160 622" aria-hidden="true">
+            <path class="home-photo-ring" d="M 548 168 C 480 160, 418 204, 426 272 C 433 344, 494 398, 572 392 C 652 386, 706 330, 696 266 C 687 206, 634 164, 562 166 C 538 167, 522 172, 512 178" />
+            <path class="home-photo-arrow" d="M 770 346 C 750 332, 730 318, 708 300 M 708 300 l 2 26 M 708 300 l 24 10" />
+            <text class="home-photo-label" x="740" y="396"><tspan x="740" dy="0">Little</tspan><tspan x="740" dy="40">Richard</tspan></text>
+          </svg>
+          </span>
+        </figure>
+      </section>
+
 
       <section class="work-column work-column--experience work-column--interactive" aria-labelledby="work-heading">
         <div class="work-column-inner">
@@ -61,32 +78,20 @@
             <div class="work-group animate-in" style="animation-delay: calc(var(--fade-step, 0.115s) * 4); opacity: 0">
               <div class="work-row">
                 <h3 class="visually-hidden">Miro</h3>
-                <a class="work-row-main" data-project="ask-ai" href="/ask-ai/">
-                  <span class="work-icon" aria-hidden="true"><svg viewBox="0 0 18 18" fill="currentColor"><circle cx="9" cy="2" r="1.05"/><circle cx="9" cy="5.5" r="1.05"/><circle cx="2" cy="9" r="1.05"/><circle cx="5.5" cy="9" r="1.05"/><circle cx="9" cy="9" r="1.05"/><circle cx="12.5" cy="9" r="1.05"/><circle cx="16" cy="9" r="1.05"/><circle cx="9" cy="12.5" r="1.05"/><circle cx="9" cy="16" r="1.05"/><g opacity="0.38"><circle cx="5.5" cy="5.5" r="1.05"/><circle cx="12.5" cy="5.5" r="1.05"/><circle cx="5.5" cy="12.5" r="1.05"/><circle cx="12.5" cy="12.5" r="1.05"/></g></svg></span>
-                  <span class="work-col work-col--project"><span class="work-title-long">Conversational customer insights retrieval</span><span class="work-title-short">Ask Insights<span class="work-title-company"><span class="work-title-sep"> &middot; </span>Miro</span></span></span>
-                </a>
+                <a class="work-row-main work-big" data-project="ask-ai" href="/ask-ai/"><span class="work-big-text"><span class="work-big-title">Ask Insights</span> <span class="work-big-co">Miro</span></span></a>
               </div>
               <div class="work-row">
-                <a class="work-row-main" data-project="customer-insights" href="/customer-insights/">
-                  <span class="work-icon" aria-hidden="true"><svg viewBox="0 0 18 18" fill="currentColor"><circle cx="2" cy="2" r="1.05"/><circle cx="5.5" cy="2" r="1.05"/><circle cx="9" cy="2" r="1.05"/><circle cx="12.5" cy="2" r="1.05"/><circle cx="16" cy="2" r="1.05"/><circle cx="2" cy="5.5" r="1.05"/><circle cx="16" cy="5.5" r="1.05"/><circle cx="2" cy="9" r="1.05"/><circle cx="16" cy="9" r="1.05"/><circle cx="2" cy="12.5" r="1.05"/><circle cx="12.5" cy="12.5" r="1.05"/><circle cx="2" cy="16" r="1.05"/><circle cx="5.5" cy="16" r="1.05"/><circle cx="9" cy="16" r="1.05"/><g opacity="0.42"><circle cx="9" cy="9" r="1.05"/><circle cx="12.5" cy="9" r="1.05"/><circle cx="9" cy="12.5" r="1.05"/></g></svg></span>
-                  <span class="work-col work-col--project"><span class="work-title-long">Bringing rich customer data to the canvas</span><span class="work-title-short">Canvas Insights<span class="work-title-company"><span class="work-title-sep"> &middot; </span>Miro</span></span></span>
-                </a>
+                <a class="work-row-main work-big" data-project="customer-insights" href="/customer-insights/"><span class="work-big-text"><span class="work-big-title">Canvas Insights</span> <span class="work-big-co">Miro</span></span></a>
               </div>
               <div class="work-row">
-                <a class="work-row-main" data-project="custom-stickers" href="/custom-stickers/">
-                  <span class="work-icon" aria-hidden="true"><svg viewBox="0 0 18 18" fill="currentColor"><circle cx="5.5" cy="3.75" r="1.05"/><circle cx="12.5" cy="3.75" r="1.05"/><circle cx="2" cy="10.75" r="1.05"/><circle cx="16" cy="10.75" r="1.05"/><circle cx="5.5" cy="14.25" r="1.05"/><circle cx="9" cy="14.25" r="1.05"/><circle cx="12.5" cy="14.25" r="1.05"/></svg></span>
-                  <span class="work-col work-col--project"><span class="work-title-long">Unblocking personal expression with Gen AI</span><span class="work-title-short">Custom Stickers<span class="work-title-company"><span class="work-title-sep"> &middot; </span>Miro</span></span></span>
-                </a>
+                <a class="work-row-main work-big" data-project="custom-stickers" href="/custom-stickers/"><span class="work-big-text"><span class="work-big-title">Custom Stickers</span> <span class="work-big-co">Miro</span></span></a>
               </div>
             </div>
             <hr class="work-group-rule animate-in" style="animation-delay: calc(var(--fade-step, 0.115s) * 5); opacity: 0" aria-hidden="true">
             <div class="work-group animate-in" style="animation-delay: calc(var(--fade-step, 0.115s) * 6); opacity: 0">
               <div class="work-row">
                 <h3 class="visually-hidden">Miro</h3>
-                <a class="work-row-main" data-project="automations" href="/automations/">
-                  <span class="work-icon" aria-hidden="true"><svg viewBox="0 0 18 18" fill="currentColor"><circle cx="5.5" cy="2" r="1.05"/><circle cx="9" cy="2" r="1.05"/><circle cx="12.5" cy="2" r="1.05"/><circle cx="2" cy="5.5" r="1.05"/><circle cx="9" cy="5.5" r="1.05"/><circle cx="16" cy="5.5" r="1.05"/><circle cx="2" cy="9" r="1.05"/><circle cx="9" cy="9" r="1.05"/><circle cx="12.5" cy="9" r="1.05"/><circle cx="16" cy="9" r="1.05"/><circle cx="2" cy="12.5" r="1.05"/><circle cx="16" cy="12.5" r="1.05"/><circle cx="5.5" cy="16" r="1.05"/><circle cx="9" cy="16" r="1.05"/><circle cx="12.5" cy="16" r="1.05"/><g opacity="0.36"><circle cx="5.5" cy="9" r="1.05"/><circle cx="5.5" cy="12.5" r="1.05"/><circle cx="9" cy="12.5" r="1.05"/></g></svg></span>
-                  <span class="work-col work-col--project"><span class="work-title-long">Designing proactive insights automations</span><span class="work-title-short">Automations<span class="work-title-company"><span class="work-title-sep"> &middot; </span>Miro</span></span></span>
-                </a>
+                <a class="work-row-main work-big" data-project="automations" href="/automations/"><span class="work-big-text"><span class="work-big-title">Automations</span> <span class="work-big-co">Miro</span></span></a>
               </div>
             </div>
             <!-- Archive row: hidden for now, to come back later.
@@ -108,43 +113,18 @@
       <!-- Side projects: set like Selected work. Willow has no page yet, so
            the row carries a "Coming soon" pill for a cursor and shakes off a
            click (main.js initLockedWorkRows, initComingSoonPill). -->
-      <section class="work-column work-column--experience work-column--interactive work-column--play animate-on-scroll-root" aria-labelledby="play-heading">
-        <div class="work-column-inner">
-          <h2 class="work-section-label animate-in" id="play-heading">Extra<span class="work-section-num" aria-hidden="true">02</span></h2>
-          <hr class="work-column-rule animate-in" aria-hidden="true">
-          <div class="work-list">
-            <div class="work-group animate-in">
-              <div class="work-row">
-                <h3 class="visually-hidden">Side projects</h3>
-                <div class="work-row-main work-row-main--locked work-row-main--soon" role="button" tabindex="0" aria-disabled="true" aria-describedby="willow-desc">
-                  <span class="work-icon" aria-hidden="true"><svg viewBox="0 0 18 18" fill="currentColor"><circle cx="5.5" cy="2" r="1.05"/><circle cx="9" cy="2" r="1.05"/><circle cx="12.5" cy="2" r="1.05"/><circle cx="2" cy="5.5" r="1.05"/><circle cx="16" cy="5.5" r="1.05"/><circle cx="2" cy="9" r="1.05"/><circle cx="16" cy="9" r="1.05"/><circle cx="2" cy="12.5" r="1.05"/><circle cx="16" cy="12.5" r="1.05"/><circle cx="5.5" cy="16" r="1.05"/><circle cx="9" cy="16" r="1.05"/><circle cx="12.5" cy="16" r="1.05"/><g opacity="0.45"><circle cx="9" cy="5.5" r="1.05"/><circle cx="5.5" cy="9" r="1.05"/><circle cx="9" cy="9" r="1.05"/><circle cx="12.5" cy="9" r="1.05"/><circle cx="9" cy="12.5" r="1.05"/></g></svg></span>
-                  <span class="work-col work-col--project"><span class="work-title-short">Willow</span><span class="work-soon-tag">Coming soon</span></span>
-                  <span class="work-row-desc" id="willow-desc">An AI sustainability companion app that empowers users to make environmentally conscious purchasing decisions.</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
 
-      <section class="about-intro home-about-intro animate-on-scroll-root" id="about-intro" aria-labelledby="about-intro-heading">
-        <h2 class="visually-hidden" id="about-intro-heading">About Richard</h2>
-        <div class="about-intro-content">
-          <div class="about-line-art" aria-hidden="true">
-            <div class="about-line-art-group">
-              <div class="about-line-art-hit about-line-art-hit--setter"><div class="about-line-art-dog about-line-art-dog--setter"></div></div>
-              <div class="about-line-art-hit about-line-art-hit--portrait"><div class="about-line-art-image animate-in"></div></div>
-              <div class="about-line-art-hit about-line-art-hit--berner"><div class="about-line-art-dog about-line-art-dog--berner"></div></div>
-            </div>
-          </div>
-
-          <div class="hero-title-wrap about-hero-title-wrap animate-on-scroll-root">
-            <h2 class="hero-title about-hero-title">
-              <span class="hero-title-line animate-in"><span class="hero-title-muted">Sustained by my love for</span></span>
-              <span class="hero-title-line animate-in animate-in-delay-1"><span class="hero-title-solid">football,</span> <span class="hero-title-solid">travel,</span> <span class="hero-title-solid">animals</span></span>
-              <span class="hero-title-line animate-in animate-in-delay-2"><span class="hero-title-muted">and a good cup of</span> <span class="hero-title-solid">tea.</span></span>
-            </h2>
+      <section class="home-statement home-statement--about animate-on-scroll-root" aria-labelledby="about-intro-heading">
+        <div class="home-content-shell">
+          <p class="work-section-label home-statement-label animate-in" aria-hidden="true">About me<span class="work-section-num">02</span></p>
+          <hr class="work-column-rule home-statement-rule animate-in" aria-hidden="true">
+          <h2 class="home-statement-text animate-in" id="about-intro-heading"><strong>Irish</strong> born and raised with <strong>Dutch</strong> roots and a love for <strong>sports, travel</strong> and <strong>animals</strong>.</h2>
+          <div class="about-prints animate-in" aria-hidden="true">
+            <figure class="about-print about-print--a"><span class="about-print-sheet"><img class="about-print-media" src="images/about-richard-dog.webp?v=2" alt="" loading="lazy" decoding="async"></span></figure>
+            <figure class="about-print about-print--b"><span class="about-print-sheet"><video class="about-print-media" src="images/berner-hover-photo.webm" autoplay loop muted playsinline preload="metadata"></video></span></figure>
+            <figure class="about-print about-print--c"><span class="about-print-sheet"><img class="about-print-media" src="images/about-football.webp" alt="" loading="lazy" decoding="async"></span></figure>
+            <figure class="about-print about-print--d"><span class="about-print-sheet"><img class="about-print-media" src="images/about-wing.webp" alt="" loading="lazy" decoding="async"></span></figure>
           </div>
         </div>
       </section>
@@ -164,6 +144,14 @@
 
       <!-- What I've done: a résumé at a glance under the bio, in the Selected
            work list's clothes, each role with its company mark. -->
+      <section class="home-statement home-statement--experience animate-on-scroll-root" aria-labelledby="experience-intro-heading">
+        <div class="home-content-shell">
+          <p class="work-section-label home-statement-label animate-in" aria-hidden="true">Experience<span class="work-section-num">03</span></p>
+          <hr class="work-column-rule home-statement-rule animate-in" aria-hidden="true">
+          <h2 class="home-statement-text animate-in" id="experience-intro-heading"><strong>Growth</strong> and <strong>Insights</strong> at <strong>Miro</strong>, <strong>Core Platform</strong> at <strong>Cashbook</strong> and <strong>Dev Tools</strong> at <strong>SAP</strong>.</h2>
+        </div>
+      </section>
+
       <section class="work-column work-column--about work-column--contrib animate-on-scroll-root" aria-labelledby="contrib-heading">
         <div class="work-column-inner">
           <h2 class="work-section-label animate-in" id="contrib-heading">Experience<span class="work-section-num" aria-hidden="true">04</span></h2>
@@ -206,7 +194,7 @@
       <!-- Sign-off: get in touch, then a small index of the page. -->
       <footer class="work-column site-footer site-footer--talk animate-on-scroll-root" aria-labelledby="footer-heading">
         <div class="work-column-inner site-footer-inner">
-          <h2 class="site-footer-line animate-in" id="footer-heading"><span class="site-footer-line-muted">I&rsquo;m more than pixels.</span><span class="site-footer-line-solid">Let&rsquo;s have a chat.</span></h2>
+          <h2 class="site-footer-line animate-in" id="footer-heading"><span class="site-footer-line-muted">I&rsquo;m more than just pixels.</span> <span class="site-footer-line-solid">Let&rsquo;s have a chat.</span></h2>
           <div class="site-footer-actions animate-in">
             <a class="site-footer-btn" href="https://www.linkedin.com/in/richard-byrnes-/" target="_blank" rel="noopener noreferrer">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
@@ -217,11 +205,9 @@
               <span class="site-footer-label">Email me</span>
             </button>
           </div>
-          <!-- The page ends on the season's landscape: grass, the sun (a
-               moon in winter) peeking over the hill, dithered like the one
-               under the hero (footer-orbit.js). -->
-          <div class="footer-orbit animate-in" aria-hidden="true">
-            <canvas class="footer-orbit-canvas"></canvas>
+          <div class="home-signature animate-in" aria-hidden="true">
+            <span class="home-signature-ink"></span>
+          </div>
           </div>
         </div>
       </footer>
@@ -269,10 +255,15 @@
   <script src="js/ascii-text-scramble.js?v=5"></script>
   <script src="js/projects.js?v=101"></script>
   <script src="js/project-nav.js?v=157"></script>
-  <script src="js/main.js?v=265"></script>
+  <script src="js/main.js?v=274"></script>
   <script src="js/texture-block.js?v=99"></script>
-  <script src="js/footer-orbit.js?v=42"></script>
   <!-- Progressive blur: eight masked backdrop-filter layers along the bottom edge. -->
+  <!-- The frame: hairlines round the column with handle squares at the
+       corners, fixed to the viewport, the page scrolling inside it. -->
+  <div class="page-frame" aria-hidden="true">
+    <i class="page-frame-side page-frame-side--top"></i><i class="page-frame-side page-frame-side--bottom"></i><i class="page-frame-side page-frame-side--left"></i><i class="page-frame-side page-frame-side--right"></i>
+    <i class="page-frame-corner page-frame-corner--tl"></i><i class="page-frame-corner page-frame-corner--tr"></i><i class="page-frame-corner page-frame-corner--bl"></i><i class="page-frame-corner page-frame-corner--br"></i>
+  </div>
   <div class="progressive-blur top-blur-stack" aria-hidden="true">
     <div class="layer blur-1"></div>
     <div class="layer blur-2"></div>
@@ -294,6 +285,6 @@
     <div class="layer blur-8"></div>
   </div>
 
-  <script src="/js/magnet-cursor.js?v=17"></script>
+  <script src="/js/magnet-cursor.js?v=18"></script>
 </body>
 </html>

@@ -55,8 +55,10 @@
   const watch = () => {
     if (window.__siteCursorOff || document.hidden) { setTimeout(watch, 8000); return; }
     sampleFrames((median) => {
-      slowStrikes = median > 24 ? slowStrikes + 1 : 0;
-      if (slowStrikes >= 2) fallBack();
+      // Only a sustained crawl counts: three samples in a row past 34ms
+      // (a healthy 60Hz frame is ~16ms, a throttled one 30ms+).
+      slowStrikes = median > 34 ? slowStrikes + 1 : 0;
+      if (slowStrikes >= 3) fallBack();
       else setTimeout(watch, 8000);
     });
   };

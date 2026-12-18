@@ -18684,3 +18684,2355 @@ html body[data-page="project"] .pc-page h2.pc-eyebrow {
   font-weight: 400;
 }
 
+
+/* ── Home: the board layout ─────────────────────────────────────────────
+   A row with my photo and the locale badge, the landscape as a block the
+   width of the column with square-ish rounded corners (no feathered dome,
+   no glow), then the statement as one large paragraph with the key words
+   in the full ink. */
+body[data-page="home"] .home-hero--board {
+  margin-bottom: 0;
+  padding-top: 0;
+}
+body[data-page="home"] .home-hero--board .home-content-shell {
+  padding-top: var(--nav-offset, 28px);
+}
+body[data-page="home"] .home-board-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: var(--nav-toolbar-height, 48px);
+  text-align: left;
+}
+body[data-page="home"] .home-avatar {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  overflow: visible;
+  text-decoration: none;
+}
+body[data-page="home"] .home-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 10%, transparent);
+}
+body[data-page="home"] .home-avatar-dot {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #2fbf5b;
+  box-shadow: 0 0 0 2.5px var(--bg);
+}
+body[data-page="home"] .home-board-top .locale-badge {
+  margin: 0;
+}
+
+/* The landscape block. */
+body[data-page="home"] .home-texture--board {
+  aspect-ratio: 16 / 10;
+  margin: 28px auto 0;
+}
+body[data-page="home"] .home-texture--board .home-texture-canvas {
+  width: 100%;
+  margin-left: 0;
+  -webkit-mask: none;
+  mask: none;
+  clip-path: inset(0 round 22px);
+  border-radius: 22px;
+}
+body[data-page="home"] .home-texture--board .home-texture-details {
+  left: var(--tx-pad);
+  right: var(--tx-pad);
+  -webkit-mask: none;
+  mask: none;
+  clip-path: inset(0 round 22px);
+}
+body[data-page="home"] .home-texture--board::after {
+  left: var(--tx-pad);
+  right: var(--tx-pad);
+  clip-path: inset(0 round 22px);
+}
+body[data-page="home"] .home-texture--board::before {
+  display: none;
+}
+
+/* The statement. */
+body[data-page="home"] .home-statement {
+  width: 100%;
+  margin: 36px 0 var(--work-divider-space);
+}
+body[data-page="home"] .home-statement-text {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: var(--text-light);
+  text-align: left;
+  text-wrap: pretty;
+}
+body[data-page="home"] .home-statement-text strong {
+  font-weight: 500;
+  color: var(--text);
+}
+@media (max-width: 640px) {
+  body[data-page="home"] .home-statement-text { font-size: 24px; }
+  body[data-page="home"] .home-texture--board { aspect-ratio: 4 / 3; margin-top: 20px; }
+}
+
+/* Board alignment: the row sits level with the toolbar, and the block and
+   statement share the work column's edges (its inner box less its padding). */
+body[data-page="home"] .home-hero--board,
+body[data-page="home"] .home-hero--board.ascii-bg-section {
+  padding-top: 0;
+}
+body[data-page="home"] .home-hero--board .home-content-shell {
+  max-width: var(--home-content-width);
+  padding: calc(var(--nav-offset, 28px) + 10px) calc(var(--home-content-padding-x) + 20px) 0;
+}
+body[data-page="home"] .home-texture--board {
+  padding: 0 calc(var(--tx-pad) + 20px);
+}
+body[data-page="home"] .home-texture--board .home-texture-details,
+body[data-page="home"] .home-texture--board::after {
+  left: calc(var(--tx-pad) + 20px);
+  right: calc(var(--tx-pad) + 20px);
+}
+body[data-page="home"] .home-statement .home-content-shell {
+  padding: 0 calc(var(--home-content-padding-x) + 20px);
+}
+
+/* Board, revised: the top row sits in the page's top-left corner (mirroring
+   the toolbar), the avatar is a 30px squircle with no status dot, and the
+   landscape block is wider with the canvas drawn exactly as before (the
+   same canvas size and composition as the old feathered dome), only
+   clipped to the dome's visible rectangle with square rounded corners. */
+body[data-page="home"] .home-hero--board .home-content-shell {
+  padding: 0;
+  max-width: none;
+}
+body[data-page="home"] .home-board-top {
+  position: absolute;
+  top: var(--nav-offset, 28px);
+  left: 24px;
+  height: var(--nav-toolbar-height, 48px);
+  gap: 12px;
+  z-index: 5;
+}
+body[data-page="home"] .home-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+}
+body[data-page="home"] .home-avatar img {
+  border-radius: 10px;
+  object-position: 50% 15%;
+}
+body[data-page="home"] .home-avatar-dot {
+  display: none;
+}
+
+body[data-page="home"] .home-texture--board {
+  --board-w: min(680px, calc(100vw - 48px));
+  width: var(--board-w);
+  max-width: none;
+  aspect-ratio: 16 / 8;
+  padding: 0;
+  /* The canvas is drawn 128.2% wide and clipped to its middle 78% by 60%,
+     so the wrapper's empty 20% bands above and below are folded away. */
+  margin: calc(var(--nav-offset, 28px) + var(--nav-toolbar-height, 48px) + 28px - var(--board-w) * 0.1) auto calc(var(--board-w) * -0.1);
+}
+body[data-page="home"] .home-texture--board .home-texture-canvas {
+  width: 128.2%;
+  margin-left: -14.1%;
+  border-radius: 0;
+  clip-path: inset(20% 11% round 22px);
+}
+body[data-page="home"] .home-texture--board .home-texture-details,
+body[data-page="home"] .home-texture--board::after {
+  left: 0;
+  right: 0;
+  clip-path: inset(20% 0 round 22px);
+}
+body[data-page="home"] .home-statement {
+  margin-top: 40px;
+}
+body[data-page="home"] .home-statement .home-content-shell {
+  max-width: var(--board-w, 680px);
+  width: min(680px, calc(100vw - 48px));
+  padding: 0;
+}
+body[data-page="home"] .home-statement-text {
+  font-size: 34px;
+}
+@media (max-width: 640px) {
+  body[data-page="home"] .home-board-top { left: 16px; }
+  body[data-page="home"] .home-statement-text { font-size: 24px; }
+}
+
+/* Board, final: the block a touch narrower (600px), the dome's feathered
+   edges back on the canvas exactly as before, and the rest of the page's
+   columns widened to meet the new block width. */
+body[data-page="home"] {
+  --home-content-width: 688px;
+}
+body[data-page="home"] .home-texture--board {
+  --board-w: min(600px, calc(100vw - 48px));
+}
+body[data-page="home"] .home-texture--board .home-texture-canvas,
+body[data-page="home"] .home-texture--board .home-texture-details {
+  -webkit-mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cfilter id='f' x='-50%25' y='-50%25' width='200%25' height='200%25'%3E%3CfeGaussianBlur stdDeviation='6'/%3E%3C/filter%3E%3Cpath d='M30 80H170Q178 80 178 72V54A78 34 0 0 0 22 54V72Q22 80 30 80Z' filter='url(%23f)'/%3E%3C/svg%3E") center / 100% 100% no-repeat,
+    linear-gradient(to bottom, #000 0%, #000 60%, rgba(0, 0, 0, 0.75) 72%, rgba(0, 0, 0, 0.35) 82%, transparent 94%);
+  -webkit-mask-composite: source-in;
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cfilter id='f' x='-50%25' y='-50%25' width='200%25' height='200%25'%3E%3CfeGaussianBlur stdDeviation='6'/%3E%3C/filter%3E%3Cpath d='M30 80H170Q178 80 178 72V54A78 34 0 0 0 22 54V72Q22 80 30 80Z' filter='url(%23f)'/%3E%3C/svg%3E") center / 100% 100% no-repeat,
+    linear-gradient(to bottom, #000 0%, #000 60%, rgba(0, 0, 0, 0.75) 72%, rgba(0, 0, 0, 0.35) 82%, transparent 94%);
+  mask-composite: intersect;
+}
+body[data-page="home"] .home-texture--board .home-texture-canvas {
+  clip-path: none;
+}
+body[data-page="home"] .home-texture--board .home-texture-details {
+  clip-path: none;
+}
+body[data-page="home"] .home-statement .home-content-shell {
+  width: min(600px, calc(100vw - 48px));
+  max-width: none;
+}
+body[data-page="home"] .home-about-intro {
+  max-width: 600px;
+}
+
+body[data-page="home"] .home-statement-text {
+  font-size: 48px;
+  line-height: 1.08;
+}
+@media (max-width: 640px) {
+  body[data-page="home"] .home-statement-text { font-size: 30px; }
+}
+
+/* About intro in the statement's dress: the illustration group and the
+   title sit left-aligned in the 600px column, the title set like the
+   hero statement (48px, 500, muted ink with the key words in full ink). */
+body[data-page="home"] .home-about-intro {
+  width: min(600px, calc(100vw - 48px));
+  max-width: none;
+  align-items: flex-start;
+  text-align: left;
+}
+body[data-page="home"] .home-about-intro .about-line-art {
+  justify-content: flex-start;
+  width: 100%;
+  padding-left: 0;
+}
+body[data-page="home"] .home-about-intro .about-line-art-group {
+  justify-content: flex-start;
+}
+body[data-page="home"] .home-about-intro .about-hero-title-wrap {
+  max-width: none;
+  width: 100%;
+  padding: 0;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+body[data-page="home"] .home-about-intro .about-hero-title,
+html body[data-page="home"] .home-about-intro .about-hero-title {
+  width: 100%;
+  margin: 0;
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-align: left;
+  text-wrap: pretty;
+}
+body[data-page="home"] .home-about-intro .about-hero-title .hero-title-line {
+  display: inline;
+}
+body[data-page="home"] .home-about-intro .about-hero-title .hero-title-line + .hero-title-line::before {
+  content: " ";
+}
+body[data-page="home"] .home-about-intro .about-hero-title .hero-title-muted {
+  color: var(--text-light);
+}
+body[data-page="home"] .home-about-intro .about-hero-title .hero-title-solid {
+  color: var(--text);
+}
+@media (max-width: 640px) {
+  html body[data-page="home"] .home-about-intro .about-hero-title { font-size: 30px; }
+}
+
+/* Statement and About title a step smaller. */
+body[data-page="home"] .home-statement-text,
+html body[data-page="home"] .home-about-intro .about-hero-title {
+  font-size: 40px;
+}
+
+/* Home column a step narrower: 540px for the block, statement, sections
+   and About. */
+body[data-page="home"] {
+  --home-content-width: 628px;
+}
+body[data-page="home"] .home-texture--board {
+  --board-w: min(540px, calc(100vw - 48px));
+}
+body[data-page="home"] .home-statement .home-content-shell,
+body[data-page="home"] .home-about-intro {
+  width: min(540px, calc(100vw - 48px));
+}
+
+/* The two display titles centred; the About figures centred over theirs. */
+body[data-page="home"] .home-statement-text,
+html body[data-page="home"] .home-about-intro .about-hero-title {
+  text-align: center;
+  text-wrap: balance;
+}
+body[data-page="home"] .home-about-intro {
+  align-items: center;
+}
+body[data-page="home"] .home-about-intro .about-line-art,
+body[data-page="home"] .home-about-intro .about-line-art-group {
+  justify-content: center;
+}
+body[data-page="home"] .home-about-intro .about-hero-title-wrap {
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── The frame ──────────────────────────────────────────────────────────
+   Hairlines round the home column, fixed to the viewport, with small
+   square handles at the four corners like a selection box; the page
+   scrolls inside it. The top and bottom blur stacks are kept to the
+   frame's width and start at its edges. */
+body[data-page="home"] .page-frame {
+  --frame-w: min(636px, calc(100vw - 24px));
+  --frame-inset: 20px;
+  position: fixed;
+  top: var(--frame-inset);
+  bottom: var(--frame-inset);
+  left: 50%;
+  width: var(--frame-w);
+  translate: -50% 0;
+  z-index: 120;
+  pointer-events: none;
+  border: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+}
+body[data-page="home"] .page-frame-corner {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: var(--bg);
+  border: 1px solid color-mix(in srgb, var(--text) 30%, transparent);
+  box-sizing: border-box;
+}
+body[data-page="home"] .page-frame-corner--tl { top: -4px; left: -4px; }
+body[data-page="home"] .page-frame-corner--tr { top: -4px; right: -4px; }
+body[data-page="home"] .page-frame-corner--bl { bottom: -4px; left: -4px; }
+body[data-page="home"] .page-frame-corner--br { bottom: -4px; right: -4px; }
+
+body[data-page="home"] .progressive-blur {
+  left: 50%;
+  right: auto;
+  width: min(636px, calc(100vw - 24px));
+  translate: -50% 0;
+}
+body[data-page="home"] .progressive-blur.top-blur-stack { top: 20px; }
+body[data-page="home"] .progressive-blur.bottom-blur { bottom: 20px; }
+@media (max-width: 640px) {
+  body[data-page="home"] .page-frame { display: none; }
+  body[data-page="home"] .progressive-blur { left: 0; right: 0; width: auto; translate: none; }
+  body[data-page="home"] .progressive-blur.top-blur-stack { top: 0; }
+  body[data-page="home"] .progressive-blur.bottom-blur { bottom: -32px; }
+}
+/* The greeting word in the statement cycles languages (main.js); it holds
+   its own width while it swaps and reads in the full ink. */
+body[data-page="home"] .home-statement-text .hero-hi {
+  color: var(--text);
+}
+
+/* Everything outside the frame is covered: the frame paints the page
+   colour over the whole viewport beyond its edges (one huge box-shadow),
+   so the column reads as scrolling inside the box. The toolbar and the
+   locale badge sit above it. */
+body[data-page="home"] .page-frame {
+  box-shadow: 0 0 0 100vmax var(--bg);
+}
+body[data-page="home"] .home-board-top {
+  position: fixed;
+  z-index: 300;
+}
+
+/* The blur stacks keep their original 32px overshoot past the edge they
+   belong to, measured from the frame's edges now; the frame's painted
+   surround covers the part that lies outside. */
+body[data-page="home"] .progressive-blur.top-blur-stack { top: -12px; }
+body[data-page="home"] .progressive-blur.bottom-blur { bottom: -12px; }
+@media (max-width: 640px) {
+  body[data-page="home"] .progressive-blur.top-blur-stack { top: -32px; }
+  body[data-page="home"] .progressive-blur.bottom-blur { bottom: -32px; }
+}
+
+/* ── Inline figures in the hero statement ──────────────────────────────
+   The portrait sits before "Richard" in a white squircle with a soft
+   shadow, and the two dogs before "animals", all inline with the text at
+   roughly its cap height. The polaroid popovers keep hanging on the
+   .about-line-art-hit wrappers (main.js). */
+body[data-page="home"] .hero-fig {
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  vertical-align: -0.18em;
+  margin: 0 0.12em 0 0.04em;
+  cursor: none;
+}
+body[data-page="home"] .hero-fig--portrait {
+  width: 1.05em;
+  height: 1.05em;
+  padding: 0.08em 0.06em 0;
+  border-radius: 0.3em;
+  background: #ffffff;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.08),
+    0 4px 10px -2px rgba(0, 0, 0, 0.14);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+html[data-theme="dark"] body[data-page="home"] .hero-fig--portrait {
+  background: #2d2e30;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 4px 10px -2px rgba(0, 0, 0, 0.6);
+}
+body[data-page="home"] .hero-fig--portrait .about-line-art-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 541 / 682;
+  min-width: 0;
+  flex: none;
+  animation: none;
+  opacity: 1;
+}
+html[data-theme="dark"] body[data-page="home"] .hero-fig--portrait .about-line-art-image {
+  background-color: #f1f1f2;
+}
+body[data-page="home"] .hero-fig-pair {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 0;
+  vertical-align: -0.12em;
+  margin-right: 0.1em;
+}
+body[data-page="home"] .hero-fig--dog {
+  margin: 0;
+  width: 0.9em;
+  height: 1em;
+}
+body[data-page="home"] .hero-fig--dog .about-line-art-dog {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+}
+body[data-page="home"] .hero-fig:hover .about-line-art-dog,
+body[data-page="home"] .hero-fig:hover .about-line-art-image {
+  scale: 0.94;
+}
+
+/* Hero statement, staged by line (main.js wraps the words). */
+body[data-page="home"] .home-statement-text.is-staged {
+  animation: none;
+  opacity: 1;
+}
+body[data-page="home"] .home-statement-text.is-staged .hero-word {
+  display: inline-block;
+  animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(0.35s + var(--line, 0) * 0.11s);
+}
+body[data-page="home"] .home-statement-text.is-staged .hero-fig.hero-word,
+body[data-page="home"] .home-statement-text.is-staged .hero-fig-pair.hero-word {
+  display: inline-flex;
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="home"] .home-statement-text.is-staged .hero-word { animation-name: fadeIn; }
+}
+body[data-page="home"] .home-statement-text.is-staging {
+  animation: none;
+  opacity: 0;
+}
+body[data-page="home"] .hero-fig-pair { margin-right: 0.06em; }
+body[data-page="home"] .hero-fig--dog { width: 0.82em; }
+
+/* About me paragraphs back in the light grey they wore before, the links
+   in the full ink (the pre-review tones). */
+html body[data-page="home"] .work-column--about .about-block-text {
+  color: var(--text-light);
+}
+
+/* Inline photos in the statement: little Richard, Eddie and Jessie, each a
+   squircle with a soft drop shadow, the dogs side by side. */
+body[data-page="home"] .hero-fig--photo {
+  width: 1.05em;
+  height: 1.05em;
+  padding: 0;
+  border-radius: 0.3em;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.1),
+    0 4px 10px -2px rgba(0, 0, 0, 0.16);
+  vertical-align: -0.18em;
+}
+body[data-page="home"] .hero-fig--photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+body[data-page="home"] .hero-fig--photo:hover img {
+  scale: 1.06;
+}
+body[data-page="home"] .hero-fig-pair {
+  gap: 0.12em;
+  vertical-align: -0.18em;
+  margin-right: 0.14em;
+}
+body[data-page="home"] .hero-fig-pair .hero-fig--photo {
+  margin: 0;
+}
+
+/* Little Richard a touch smaller, in a white border. */
+body[data-page="home"] .hero-fig--photo {
+  width: 0.92em;
+  height: 0.92em;
+  padding: 2px;
+  background: #ffffff;
+  border-radius: 0.28em;
+  vertical-align: -0.14em;
+}
+body[data-page="home"] .hero-fig--photo img {
+  border-radius: calc(0.28em - 2px);
+}
+html[data-theme="dark"] body[data-page="home"] .hero-fig--photo {
+  background: #ffffff;
+}
+
+/* Hero statement left-aligned. */
+body[data-page="home"] .home-statement-text {
+  text-align: left;
+  text-wrap: pretty;
+}
+
+/* Section numbers a step lighter than their labels. */
+html body[data-page="home"] .work-section-label .work-section-num {
+  color: var(--text-light);
+}
+
+/* The locale badge sits above the statement, in flow. */
+body[data-page="home"] .home-board-top {
+  position: static;
+  height: auto;
+  margin: 0 0 18px;
+  z-index: auto;
+}
+body[data-page="home"] .home-hero--board .home-content-shell { display: none; }
+
+/* Little Richard centred on the cap height of the line beside him. */
+body[data-page="home"] .hero-fig--photo {
+  vertical-align: middle;
+  position: relative;
+  top: -0.06em;
+}
+
+/* Home column a step wider: 580px, the frame and blur stacks with it. */
+body[data-page="home"] {
+  --home-content-width: 668px;
+}
+body[data-page="home"] .home-texture--board {
+  --board-w: min(580px, calc(100vw - 48px));
+}
+body[data-page="home"] .home-statement .home-content-shell {
+  width: min(580px, calc(100vw - 48px));
+}
+body[data-page="home"] .page-frame {
+  --frame-w: min(676px, calc(100vw - 24px));
+}
+body[data-page="home"] .page-frame,
+body[data-page="home"] .progressive-blur {
+  width: min(676px, calc(100vw - 24px));
+}
+@media (max-width: 640px) {
+  body[data-page="home"] .progressive-blur { width: auto; }
+}
+
+/* Hero statement a touch lighter in weight. */
+body[data-page="home"] .home-statement-text,
+body[data-page="home"] .home-statement-text strong {
+  font-weight: 450;
+}
+
+/* ── Hero photo ─────────────────────────────────────────────────────────
+   Under the statement, the width of the inside of the frame, its edges
+   already dithered to transparent in the file. The statement takes the
+   top offset the landscape used to. */
+body[data-page="home"] .home-statement {
+  margin-top: calc(var(--nav-offset, 28px) + var(--nav-toolbar-height, 48px) + 40px);
+  margin-bottom: 0;
+}
+body[data-page="home"] .home-photo {
+  width: min(676px, calc(100vw - 24px));
+  margin: 36px auto var(--work-divider-space);
+}
+body[data-page="home"] .home-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@media (max-width: 640px) {
+  body[data-page="home"] .home-photo { width: 100%; margin-top: 24px; }
+}
+/* The photo spans exactly the inside of the frame, centred on the
+   viewport like the frame itself rather than on the page column. */
+body[data-page="home"] .home-photo {
+  --photo-w: calc(min(676px, 100vw - 24px) - 2px);
+  position: relative;
+  width: var(--photo-w);
+  left: 50%;
+  margin-left: calc(var(--photo-w) / -2);
+  margin-right: 0;
+}
+body[data-page="home"] .home-statement { position: static; }
+
+/* Hero photo: the work column's width, larger dither dots (baked in), and
+   the page grain laid over it as the landscapes had. */
+body[data-page="home"] .home-photo {
+  --photo-w: min(580px, calc(100vw - 48px));
+  position: relative;
+  width: var(--photo-w);
+  left: auto;
+  margin: 32px auto var(--work-divider-space);
+  isolation: isolate;
+}
+body[data-page="home"] .home-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url('../images/bg-texture.png') repeat;
+  background-size: 128px auto;
+  image-rendering: pixelated;
+  mix-blend-mode: multiply;
+  opacity: 0.16;
+  pointer-events: none;
+}
+html[data-theme="dark"] body[data-page="home"] .home-photo::after {
+  mix-blend-mode: screen;
+  opacity: 0.12;
+}
+/* The grain over the photo is masked by the photo itself, so it never
+   shows on the dithered-away corners. */
+body[data-page="home"] .home-photo::after {
+  -webkit-mask: url('../images/hero-kitchen.webp?v=2') center / 100% 100% no-repeat;
+  mask: url('../images/hero-kitchen.webp?v=2') center / 100% 100% no-repeat;
+}
+
+/* Hero photo as a print: white border, soft corners, a faint shadow, and
+   the page grain over it (unmasked now the image is opaque). */
+body[data-page="home"] .home-photo {
+  padding: 6px;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.06),
+    0 6px 18px -6px rgba(0, 0, 0, 0.12);
+  box-sizing: border-box;
+}
+body[data-page="home"] .home-photo img {
+  border-radius: 9px;
+}
+body[data-page="home"] .home-photo::after {
+  inset: 6px;
+  border-radius: 9px;
+  -webkit-mask: none;
+  mask: none;
+}
+html[data-theme="dark"] body[data-page="home"] .home-photo {
+  background: #2f3033;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 6px 18px -6px rgba(0, 0, 0, 0.5);
+}
+
+/* The scribbled ring and note over the hero photo. */
+body[data-page="home"] .home-photo-mark {
+  position: absolute;
+  inset: 6px;
+  width: calc(100% - 12px);
+  height: calc(100% - 12px);
+  pointer-events: none;
+  overflow: visible;
+  z-index: 2;
+}
+body[data-page="home"] .home-photo-ring,
+body[data-page="home"] .home-photo-arrow {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.35));
+}
+body[data-page="home"] .home-photo-ring {
+  stroke-dasharray: 1400;
+  stroke-dashoffset: 1400;
+  animation: homePhotoDraw 1.1s cubic-bezier(0.4, 0, 0.2, 1) 1.2s forwards;
+}
+body[data-page="home"] .home-photo-arrow {
+  stroke-width: 4;
+  stroke-dasharray: 200;
+  stroke-dashoffset: 200;
+  animation: homePhotoDraw 0.5s ease-out 2.1s forwards;
+}
+body[data-page="home"] .home-photo-label {
+  font-family: var(--hand);
+  font-size: 58px;
+  fill: #ffffff;
+  paint-order: stroke fill;
+  stroke: rgba(0, 0, 0, 0.25);
+  stroke-width: 3;
+  opacity: 0;
+  animation: fadeIn 0.4s ease-out 2.3s forwards;
+}
+@keyframes homePhotoDraw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="home"] .home-photo-ring,
+  body[data-page="home"] .home-photo-arrow { animation: none; stroke-dashoffset: 0; }
+  body[data-page="home"] .home-photo-label { animation: none; opacity: 1; }
+}
+
+/* The arrow and note only draw in while the photo is hovered; the ring
+   stays as it is. */
+body[data-page="home"] .home-photo-arrow,
+body[data-page="home"] .home-photo-label {
+  animation: none;
+}
+body[data-page="home"] .home-photo-arrow {
+  stroke-dashoffset: 200;
+  transition: stroke-dashoffset 0.45s ease-out;
+}
+body[data-page="home"] .home-photo-label {
+  opacity: 0;
+  translate: 0 4px;
+  transition: opacity 0.3s ease-out, translate 0.3s ease-out;
+}
+body[data-page="home"] .home-photo:hover .home-photo-arrow {
+  stroke-dashoffset: 0;
+}
+body[data-page="home"] .home-photo:hover .home-photo-label {
+  opacity: 1;
+  translate: 0 0;
+  transition-delay: 0.25s;
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="home"] .home-photo-arrow,
+  body[data-page="home"] .home-photo-label { transition: none; }
+}
+
+/* Gradual blur on the photo's left and right edges: a blurred copy of the
+   image over the sharp one, masked so it's full at the edges and gone by
+   about a fifth of the way in. */
+body[data-page="home"] .home-photo-blur {
+  position: absolute;
+  inset: 6px;
+  border-radius: 9px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+  background: url('../images/hero-kitchen.webp?v=5') center / cover no-repeat;
+  filter: blur(7px);
+  -webkit-mask: linear-gradient(to right, #000 0%, rgba(0, 0, 0, 0.6) 8%, transparent 20%, transparent 80%, rgba(0, 0, 0, 0.6) 92%, #000 100%);
+  mask: linear-gradient(to right, #000 0%, rgba(0, 0, 0, 0.6) 8%, transparent 20%, transparent 80%, rgba(0, 0, 0, 0.6) 92%, #000 100%);
+}
+/* The grain and the ring stay above the blur layer. */
+body[data-page="home"] .home-photo::after { z-index: 2; }
+body[data-page="home"] .home-photo-mark { z-index: 3; }
+body[data-page="home"] .home-photo { margin-top: 48px; }
+
+/* ── Hero photo as a polaroid print ─────────────────────────────────────
+   A thicker white mount, deepest at the foot, the print's corners barely
+   rounded, and the chemistry developing on load: the picture starts as
+   near-black and the image fades up through a sepia-ish murk to full
+   colour, the way an instant print comes in. */
+body[data-page="home"] .home-photo {
+  padding: 14px 14px 52px;
+  border-radius: 4px;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.08),
+    0 10px 24px -8px rgba(0, 0, 0, 0.18),
+    0 0 0 1px rgba(0, 0, 0, 0.04);
+}
+body[data-page="home"] .home-photo img {
+  border-radius: 2px;
+  background: #0d0c0b;
+  animation: polaroidDevelop 3.4s cubic-bezier(0.3, 0, 0.2, 1) 0.9s both;
+}
+body[data-page="home"] .home-photo-blur {
+  inset: 14px 14px 52px;
+  border-radius: 2px;
+  animation: polaroidDevelopLayer 3.4s cubic-bezier(0.3, 0, 0.2, 1) 0.9s both;
+}
+body[data-page="home"] .home-photo::after {
+  inset: 14px 14px 52px;
+  border-radius: 2px;
+}
+body[data-page="home"] .home-photo-mark {
+  inset: 14px 14px 52px;
+  width: calc(100% - 28px);
+  height: calc(100% - 66px);
+}
+/* The ring waits for the print to come up. */
+body[data-page="home"] .home-photo-ring {
+  animation-delay: 3.6s;
+}
+@keyframes polaroidDevelop {
+  0%   { opacity: 0; filter: brightness(0.2) contrast(0.6) saturate(0) sepia(0.6); }
+  35%  { opacity: 1; filter: brightness(0.45) contrast(0.75) saturate(0.2) sepia(0.5); }
+  70%  { filter: brightness(0.85) contrast(0.95) saturate(0.75) sepia(0.15); }
+  100% { opacity: 1; filter: none; }
+}
+@keyframes polaroidDevelopLayer {
+  0%, 60% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="home"] .home-photo img,
+  body[data-page="home"] .home-photo-blur { animation: none; opacity: 1; filter: none; }
+  body[data-page="home"] .home-photo-blur { filter: blur(7px); }
+}
+
+/* Outside the frame the page is a shade darker, so the column reads as a
+   sheet laid on the desk; the frame's painted surround carries it. */
+body[data-page="home"] .page-frame {
+  box-shadow: 0 0 0 100vmax color-mix(in srgb, var(--bg) 94%, var(--text));
+  background: transparent;
+}
+html[data-theme="dark"] body[data-page="home"] .page-frame {
+  box-shadow: 0 0 0 100vmax color-mix(in srgb, var(--bg) 92%, #000);
+}
+body[data-page="home"] .home-statement-text,
+body[data-page="home"] .home-statement-text strong {
+  font-weight: 480;
+}
+
+/* Even mount all round; the surround a touch lighter. */
+body[data-page="home"] .home-photo { padding: 14px; }
+body[data-page="home"] .home-photo-blur,
+body[data-page="home"] .home-photo::after,
+body[data-page="home"] .home-photo-mark { inset: 14px; }
+body[data-page="home"] .home-photo-mark { height: calc(100% - 28px); }
+body[data-page="home"] .page-frame {
+  box-shadow: 0 0 0 100vmax color-mix(in srgb, var(--bg) 97%, var(--text));
+}
+html[data-theme="dark"] body[data-page="home"] .page-frame {
+  box-shadow: 0 0 0 100vmax color-mix(in srgb, var(--bg) 96%, #000);
+}
+
+/* The print itself arrives with a blur-fade-scale, then develops. */
+body[data-page="home"] .home-photo.animate-in {
+  animation: polaroidArrive 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.55s both;
+  transform-origin: 50% 60%;
+}
+@keyframes polaroidArrive {
+  from { opacity: 0; transform: translateY(18px) scale(0.94); filter: blur(10px); }
+  to   { opacity: 1; transform: none; filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="home"] .home-photo.animate-in { animation-name: fadeIn; }
+}
+
+/* The develop-from-dark on the picture is off; it arrives with the frame. */
+body[data-page="home"] .home-photo img,
+body[data-page="home"] .home-photo-blur {
+  animation: none;
+  opacity: 1;
+}
+body[data-page="home"] .home-photo img { filter: none; background: transparent; }
+body[data-page="home"] .home-photo-ring { animation-delay: 1.6s; }
+@keyframes polaroidArrive {
+  from { opacity: 0; transform: translateY(18px) scale(0.94) rotate(-2.5deg); filter: blur(10px); }
+  to   { opacity: 1; transform: none; filter: none; }
+}
+
+/* On load the frame starts at the viewport's edges and settles in to its
+   place; the surround tint fades in with it. */
+@media (min-width: 641px) {
+  body[data-page="home"] .page-frame {
+    animation: frameSettle 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+  }
+  @keyframes frameSettle {
+    from {
+      top: 0;
+      bottom: 0;
+      width: 100vw;
+      opacity: 0.4;
+      box-shadow: 0 0 0 100vmax transparent;
+    }
+    to {
+      top: var(--frame-inset);
+      bottom: var(--frame-inset);
+      width: var(--frame-w);
+      opacity: 1;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    body[data-page="home"] .page-frame { animation: none; }
+  }
+}
+@media (min-width: 641px) {
+  body[data-page="home"] .page-frame {
+    animation-duration: 1.6s;
+    animation-timing-function: cubic-bezier(0.33, 0, 0.1, 1);
+    animation-delay: 0.1s;
+  }
+}
+@media (min-width: 641px) {
+  body[data-page="home"] .page-frame { animation-delay: 2s; }
+}
+body[data-page="home"] .page-frame {
+  box-shadow: 0 0 0 100vmax color-mix(in srgb, var(--bg) 98.5%, var(--text));
+}
+html[data-theme="dark"] body[data-page="home"] .page-frame {
+  box-shadow: 0 0 0 100vmax color-mix(in srgb, var(--bg) 98%, #000);
+}
+
+/* ── Home load order ────────────────────────────────────────────────────
+   The hero statement comes first (its lines stagger from 0.35s), then the
+   polaroid arrives as the last line lands, and only once the print is in
+   does the rest of the page start: the Selected label, rule and rows take
+   a 2.4s head start before their own stagger. The frame settles after. */
+body[data-page="home"] .home-photo.animate-in {
+  animation-delay: 0.95s;
+}
+body[data-page="home"] .work-column--experience .animate-in,
+body[data-page="home"] .work-column--experience .work-group-rule.animate-in,
+body[data-page="home"] .work-column--experience .work-group.animate-in {
+  animation-delay: calc(2.4s + var(--fade-step, 0.115s) * var(--step, 0)) !important;
+}
+body[data-page="home"] .work-column--experience .work-section-label.animate-in { --step: 0; }
+body[data-page="home"] .work-column--experience .work-column-rule.animate-in { --step: 1; }
+body[data-page="home"] .work-column--experience .work-group.animate-in:nth-of-type(1) { --step: 2; }
+body[data-page="home"] .work-column--experience .work-group-rule.animate-in { --step: 3; }
+body[data-page="home"] .work-column--experience .work-group.animate-in:nth-of-type(2) { --step: 4; }
+body[data-page="home"] .work-column--experience .work-group.animate-in:nth-of-type(3) { --step: 6; }
+body[data-page="home"] .work-column--experience .work-group.animate-in:nth-of-type(4) { --step: 8; }
+@media (min-width: 641px) {
+  body[data-page="home"] .page-frame { animation-delay: 2.6s; }
+}
+
+/* Scratches on the print: the polaroid sleeve's hairline noise, screened
+   faintly over the picture. */
+body[data-page="home"] .home-photo-scratch {
+  position: absolute;
+  inset: 14px;
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.7' numOctaves='1' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 2.4 -1.75'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23s)' transform='rotate(-22 100 100) scale(1.5)'/%3E%3C/svg%3E") repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='d'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.8 -1.15'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23d)'/%3E%3C/svg%3E") repeat;
+  background-size: 200px 200px, 160px 160px;
+  mix-blend-mode: screen;
+  opacity: 0.28;
+}
+body[data-page="home"] .home-photo-mark { z-index: 3; }
+
+/* The frame a step wider around the same content column. */
+body[data-page="home"] .page-frame {
+  --frame-w: min(740px, calc(100vw - 24px));
+}
+body[data-page="home"] .page-frame,
+body[data-page="home"] .progressive-blur {
+  width: min(740px, calc(100vw - 24px));
+}
+@media (max-width: 640px) {
+  body[data-page="home"] .progressive-blur { width: auto; }
+}
+
+/* ── About intro statement ─────────────────────────────────────────────
+   Set like the hero statement, left-aligned, above the About me section. */
+body[data-page="home"] .home-statement--about {
+  margin: 0 0 40px;
+}
+body[data-page="home"] .home-statement--about .home-statement-text {
+  animation-delay: 0s;
+}
+
+/* Footer line: the muted and solid halves run on one paragraph. */
+body[data-page="home"] .site-footer .site-footer-line .site-footer-line-muted,
+body[data-page="home"] .site-footer .site-footer-line .site-footer-line-solid {
+  display: inline;
+}
+
+/* A small tear at the print's bottom-right corner: the picture layers are
+   clipped along a jagged edge, so the white mount shows through. */
+body[data-page="home"] .home-photo img,
+body[data-page="home"] .home-photo-blur,
+body[data-page="home"] .home-photo-scratch,
+body[data-page="home"] .home-photo::after {
+  clip-path: polygon(
+    0 0, 100% 0, 100% 86%,
+    98.6% 87.2%, 99.1% 89.4%, 97.4% 90.6%, 97.9% 93%, 96.1% 94.1%, 96.6% 96.5%, 94.4% 97.3%, 94.9% 99.2%, 92.8% 100%,
+    0 100%
+  );
+}
+
+/* The surround stays a static shadow on the frame (no longer part of the
+   settle keyframe, so the whole-screen repaint each frame is gone). */
+@media (min-width: 641px) {
+  @keyframes frameSettle {
+    from { top: 0; bottom: 0; width: 100vw; opacity: 0.4; }
+    to   { top: var(--frame-inset); bottom: var(--frame-inset); width: var(--frame-w); opacity: 1; }
+  }
+}
+
+/* ── Statements as section headings ────────────────────────────────────
+   The label rows (SELECTED 01 …) and their rules go; the statements lead
+   each part of the page instead. */
+body[data-page="home"] .work-column .work-section-label,
+body[data-page="home"] .work-column .work-column-rule {
+  display: none;
+}
+body[data-page="home"] .home-statement--work,
+body[data-page="home"] .home-statement--about {
+  margin: 0 0 36px;
+}
+body[data-page="home"] .home-statement--work .home-statement-text {
+  animation-delay: 2.4s;
+}
+
+/* ── Folded corner on the polaroid ─────────────────────────────────────
+   The bottom-right corner of the whole print (mount and picture) is cut
+   on the diagonal, and a flap folds back over it: the mount's white on
+   the underside, with a soft shadow where it lifts. */
+body[data-page="home"] .home-photo {
+  --fold: 44px;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--fold)), calc(100% - var(--fold)) 100%, 0 100%);
+}
+body[data-page="home"] .home-photo img,
+body[data-page="home"] .home-photo-blur,
+body[data-page="home"] .home-photo-scratch,
+body[data-page="home"] .home-photo::after {
+  clip-path: none;
+}
+body[data-page="home"] .home-photo-fold {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: var(--fold);
+  height: var(--fold);
+  z-index: 4;
+  pointer-events: none;
+  background: linear-gradient(225deg, transparent 0 50%, #f4f4f2 50%, #ffffff 72%, #e6e6e3 100%);
+  clip-path: polygon(0 100%, 100% 0, 100% 100%);
+  filter: drop-shadow(-2px -2px 3px rgba(0, 0, 0, 0.14));
+}
+html[data-theme="dark"] body[data-page="home"] .home-photo-fold {
+  background: linear-gradient(225deg, transparent 0 50%, #3a3b3e 50%, #45464a 72%, #2a2b2e 100%);
+}
+/* The flap sits where the cut-off corner was, pointing back in. */
+body[data-page="home"] .home-photo-fold {
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+  background: linear-gradient(135deg, #ffffff 0%, #f1f1ef 55%, #dddcd9 100%);
+}
+html[data-theme="dark"] body[data-page="home"] .home-photo-fold {
+  background: linear-gradient(135deg, #46474b 0%, #3a3b3e 55%, #2a2b2e 100%);
+}
+/* The drop-shadow on the flap would be clipped by the mount's clip-path,
+   so the flap is given room: the print's own shadow is unchanged. */
+
+/* ── Footer: left-aligned and clear of the frame's foot ─────────────── */
+body[data-page="home"] .site-footer .site-footer-inner {
+  align-items: flex-start;
+  text-align: left;
+}
+body[data-page="home"] .site-footer .site-footer-line {
+  text-align: left;
+}
+body[data-page="home"] .site-footer .site-footer-actions {
+  justify-content: flex-start;
+  margin-bottom: 0;
+}
+body[data-page="home"] .site-footer .work-column-inner {
+  padding-bottom: 140px;
+}
+
+/* The mount's shadow follows the folded outline: a drop-shadow filter in
+   place of the box-shadow the clip-path was cutting off. The entrance
+   keyframe ends on the same filter so the shadow survives it. */
+body[data-page="home"] .home-photo {
+  --photo-shadow: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.08)) drop-shadow(0 10px 20px rgba(0, 0, 0, 0.12));
+  box-shadow: none;
+  filter: var(--photo-shadow);
+}
+html[data-theme="dark"] body[data-page="home"] .home-photo {
+  --photo-shadow: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4)) drop-shadow(0 10px 20px rgba(0, 0, 0, 0.5));
+}
+@keyframes polaroidArrive {
+  from { opacity: 0; transform: translateY(18px) scale(0.94) rotate(-2.5deg); filter: blur(10px) var(--photo-shadow); }
+  to   { opacity: 1; transform: none; filter: var(--photo-shadow); }
+}
+
+/* A small box of Barry's before the word, inline with the text. */
+body[data-page="home"] .hero-fig--tea {
+  display: inline-flex;
+  align-items: flex-end;
+  height: 0.9em;
+  width: auto;
+  margin: 0 0.14em 0 0.02em;
+  vertical-align: -0.08em;
+  cursor: inherit;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.18));
+}
+body[data-page="home"] .hero-fig--tea img {
+  display: block;
+  height: 100%;
+  width: auto;
+}
+body[data-page="home"] .site-footer .site-footer-line .site-footer-line-solid { display: block; }
+
+/* ── Section rhythm ─────────────────────────────────────────────────────
+   One hairline between each part of the page (hero and print, selected
+   work, about me, footer), and the same 56px of air above and below it. */
+body[data-page="home"] .home-photo { margin-bottom: 56px; }
+body[data-page="home"] .work-column-inner,
+body[data-page="home"] .work-column + .work-column .work-column-inner,
+body[data-page="home"] .work-column:not(:last-child) .work-column-inner {
+  padding-bottom: 56px;
+}
+body[data-page="home"] .work-column--experience,
+body[data-page="home"] .work-column--play,
+body[data-page="home"] .work-column--about,
+body[data-page="home"] .work-column--contrib {
+  margin-top: 0;
+}
+body[data-page="home"] .home-statement--work,
+body[data-page="home"] .home-statement--about,
+body[data-page="home"] .site-footer {
+  position: relative;
+  margin-top: 0;
+  padding-top: 56px;
+}
+body[data-page="home"] .home-statement--work::before,
+body[data-page="home"] .home-statement--about::before,
+body[data-page="home"] .site-footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(580px, calc(100vw - 48px));
+  height: 1px;
+  translate: -50% 0;
+  background: color-mix(in srgb, var(--text) 10%, transparent);
+}
+body[data-page="home"] .home-statement--work,
+body[data-page="home"] .home-statement--about { margin-bottom: 40px; }
+/* Between the Selected and Extra lists, and About and Experience, no rule:
+   they read as one part each. */
+body[data-page="home"] .site-footer .site-footer-inner { padding-top: 0; }
+body[data-page="home"] .site-footer .site-footer-line { margin-top: 0; }
+html body[data-page="home"] .site-footer { margin-top: 0; }
+body[data-page="home"] .site-footer .work-column-inner { padding-bottom: 120px; }
+
+/* ── Polaroid: sheet inside, shadow outside ─────────────────────────────
+   The mount, picture and fold live on an inner sheet that carries the
+   corner cut; the outer figure only casts the shadow, so the cut no
+   longer clips it. */
+body[data-page="home"] .home-photo {
+  padding: 0;
+  background: none;
+  border-radius: 0;
+  clip-path: none;
+  box-shadow: none;
+  filter: var(--photo-shadow);
+}
+body[data-page="home"] .home-photo-sheet {
+  position: relative;
+  display: block;
+  padding: 14px;
+  background: #ffffff;
+  border-radius: 4px;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--fold)), calc(100% - var(--fold)) 100%, 0 100%);
+}
+html[data-theme="dark"] body[data-page="home"] .home-photo-sheet { background: #2f3033; }
+/* On the pure-white spring page the mount needs an edge to read. */
+body[data-page="home"] .home-photo-sheet::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 8%, transparent);
+  pointer-events: none;
+  z-index: 5;
+  clip-path: inherit;
+}
+
+/* Rhythm fixes: the footer's old 96px lead-in goes (it outranked the
+   reset), the Selected and Extra lists run on as one list, and the footer
+   gets more room beneath it. */
+html body[data-page="home"] .work-column.site-footer {
+  margin-top: 0;
+  padding-top: 56px;
+}
+body[data-page="home"] .work-column--experience:not(.work-column--play) .work-column-inner {
+  padding-bottom: 0;
+}
+body[data-page="home"] .work-column--play .work-column-inner {
+  padding-top: 52px;
+}
+body[data-page="home"] .site-footer .work-column-inner {
+  padding-top: 0;
+  padding-bottom: 160px;
+}
+html body[data-page="home"] .site-footer .site-footer-inner.work-column-inner {
+  padding-bottom: 160px;
+}
+html body[data-page="home"] .work-column--play .work-column-inner {
+  padding-bottom: 80px;
+}
+
+/* Extra list runs straight on from Selected at the row spacing. */
+html body[data-page="home"] .work-column--play .work-column-inner { padding-top: 0; }
+html body[data-page="home"] .work-column--play { margin-top: -24px; }
+
+/* The polaroid sits above the page grain and carries its own (the ::after
+   grain already on the print). The frame's surround, the blur stacks and
+   the toolbar step up above it so the print still clips at the frame. */
+body[data-page="home"] .home-photo { z-index: 460; }
+body[data-page="home"] .page-frame { z-index: 470; }
+body[data-page="home"] .progressive-blur { z-index: 472; }
+body[data-page="home"] .nav { z-index: 480; }
+body[data-page="home"] .home-photo::after { opacity: 0.22; }
+html[data-theme="dark"] body[data-page="home"] .home-photo::after { opacity: 0.16; }
+body[data-page="home"] .home-statement--work::before,
+body[data-page="home"] .home-statement--about::before,
+body[data-page="home"] .site-footer::before {
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+}
+
+/* The frame's surround carries the page grain too, since it now sits
+   above the grain layer (so the print can sit above the grain as well).
+   A fixed sheet of the same texture, masked to everything outside the
+   frame's box. */
+body[data-page="home"] .page-frame::after {
+  content: "";
+  position: absolute;
+  inset: -100vmax;
+  pointer-events: none;
+  background-image: url('../images/bg-texture.png');
+  background-repeat: repeat;
+  background-size: 128px auto;
+  image-rendering: pixelated;
+  mix-blend-mode: color-dodge;
+  opacity: var(--texture-opacity, 1);
+  -webkit-mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0);
+  mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0);
+  -webkit-mask-size: 100% 100%, calc(100% - 200vmax) calc(100% - 200vmax);
+  mask-size: 100% 100%, calc(100% - 200vmax) calc(100% - 200vmax);
+  -webkit-mask-position: 0 0, 100vmax 100vmax;
+  mask-position: 0 0, 100vmax 100vmax;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+html[data-theme="dark"] body[data-page="home"] .page-frame::after,
+html[data-scheme="dark"] body[data-page="home"] .page-frame::after {
+  mix-blend-mode: screen;
+  opacity: 0.08;
+}
+[data-theme="autumn"] body[data-page="home"] .page-frame::after,
+[data-theme^="pastel"] body[data-page="home"] .page-frame::after {
+  mix-blend-mode: soft-light;
+}
+
+/* ── Frame surround as four grained sheets ─────────────────────────────
+   Instead of a shadow (which can't carry texture), four strips hang off
+   the frame's edges and cover the rest of the viewport. Each is the
+   surround tint with the page grain blended in, so outside the frame
+   looks exactly like the page did, a shade darker. They move with the
+   frame as it settles. */
+body[data-page="home"] .page-frame,
+html[data-theme="dark"] body[data-page="home"] .page-frame {
+  box-shadow: none;
+  --surround: color-mix(in srgb, var(--bg) 98.5%, var(--text));
+}
+html[data-theme="dark"] body[data-page="home"] .page-frame {
+  --surround: color-mix(in srgb, var(--bg) 98%, #000);
+}
+body[data-page="home"] .page-frame::after { display: none; }
+body[data-page="home"] .page-frame-side {
+  position: absolute;
+  pointer-events: none;
+  background-color: var(--surround);
+  background-image: url('../images/bg-texture.png');
+  background-repeat: repeat;
+  background-size: 128px auto;
+  image-rendering: pixelated;
+  background-blend-mode: color-dodge;
+}
+[data-theme="autumn"] body[data-page="home"] .page-frame-side,
+[data-theme^="pastel"] body[data-page="home"] .page-frame-side {
+  background-blend-mode: soft-light;
+}
+html[data-theme="dark"] body[data-page="home"] .page-frame-side {
+  background-blend-mode: soft-light;
+}
+body[data-page="home"] .page-frame-side--top    { bottom: 100%; left: -100vmax; right: -100vmax; height: 100vmax; }
+body[data-page="home"] .page-frame-side--bottom { top: 100%;    left: -100vmax; right: -100vmax; height: 100vmax; }
+body[data-page="home"] .page-frame-side--left   { right: 100%;  top: -1px; bottom: -1px; width: 100vmax; }
+body[data-page="home"] .page-frame-side--right  { left: 100%;   top: -1px; bottom: -1px; width: 100vmax; }
+/* The strips take their grain the same way the page does: a texture layer
+   on top, blended with mix-blend-mode inside the strip. */
+body[data-page="home"] .page-frame-side {
+  background-image: none;
+  isolation: isolate;
+}
+body[data-page="home"] .page-frame-side::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url('../images/bg-texture.png');
+  background-repeat: repeat;
+  background-size: 128px auto;
+  image-rendering: pixelated;
+  mix-blend-mode: color-dodge;
+  opacity: var(--texture-opacity, 1);
+}
+html[data-theme="dark"] body[data-page="home"] .page-frame-side::after,
+html[data-scheme="dark"] body[data-page="home"] .page-frame-side::after {
+  mix-blend-mode: screen;
+  opacity: 0.08;
+}
+[data-theme="autumn"] body[data-page="home"] .page-frame-side::after,
+[data-theme^="pastel"] body[data-page="home"] .page-frame-side::after {
+  mix-blend-mode: soft-light;
+}
+/* Strip grain matched to the page's exactly (multiply at 7% with a touch
+   of contrast; colour-dodge in winter), and the blur stacks back under
+   the surround so their overshoot stays hidden. */
+html body[data-page="home"] .page-frame-side::after,
+html[data-theme="dark"] body[data-page="home"] .page-frame-side::after,
+html[data-scheme="dark"] body[data-page="home"] .page-frame-side::after,
+[data-theme="autumn"] body[data-page="home"] .page-frame-side::after,
+[data-theme^="pastel"] body[data-page="home"] .page-frame-side::after {
+  mix-blend-mode: multiply;
+  opacity: 0.07;
+  filter: contrast(1.3);
+}
+html[data-theme="dark"] body[data-page="home"] .page-frame-side::after {
+  mix-blend-mode: color-dodge;
+}
+body[data-page="home"] .progressive-blur { z-index: 465; }
+
+/* Surround strips: grain baked in as a faint texture layer multiplied
+   over the tint (no blend-mode stacking to go wrong). */
+body[data-page="home"] .page-frame-side {
+  background-color: var(--surround);
+  background-image: url('../images/bg-texture-faint.png');
+  background-repeat: repeat;
+  background-size: 128px auto;
+  image-rendering: pixelated;
+  background-blend-mode: multiply;
+  isolation: auto;
+}
+body[data-page="home"] .page-frame-side::after { display: none; }
+html[data-theme="dark"] body[data-page="home"] .page-frame-side {
+  background-blend-mode: screen;
+}
+
+/* The print's grain lives on the sheet, so the fold's cut clips it too. */
+body[data-page="home"] .home-photo::after { display: none; }
+body[data-page="home"] .home-photo-sheet::after {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border-radius: 2px;
+  z-index: 2;
+  pointer-events: none;
+  background: url('../images/bg-texture.png') repeat;
+  background-size: 128px auto;
+  image-rendering: pixelated;
+  mix-blend-mode: multiply;
+  opacity: 0.22;
+}
+html[data-theme="dark"] body[data-page="home"] .home-photo-sheet::after {
+  mix-blend-mode: screen;
+  opacity: 0.16;
+}
+body[data-page="home"] .home-photo-sheet::before { z-index: 5; }
+body[data-page="home"] .home-photo-fold { z-index: 6; }
+body[data-page="home"] .home-photo-mark { z-index: 4; }
+/* The strips stop short of the frame's hairline so it stays visible. */
+body[data-page="home"] .page-frame-side--top    { bottom: calc(100% + 1px); }
+body[data-page="home"] .page-frame-side--bottom { top: calc(100% + 1px); }
+body[data-page="home"] .page-frame-side--left   { right: calc(100% + 1px); }
+body[data-page="home"] .page-frame-side--right  { left: calc(100% + 1px); }
+
+/* Willow is the fifth row of the Selected list, on the same stagger. */
+body[data-page="home"] .work-column--experience .work-group.animate-in:nth-of-type(5) { --step: 10; }
+
+/* The section hairlines come in with their sections: the same fade-up
+   as the headings, once each section is in view (the first on the page's
+   own load schedule). */
+body[data-page="home"] .home-statement--work::before,
+body[data-page="home"] .home-statement--about::before,
+body[data-page="home"] .site-footer::before {
+  opacity: 0;
+}
+body[data-page="home"] .home-statement--work.is-in-view::before,
+body[data-page="home"] .home-statement--about.is-in-view::before,
+body[data-page="home"] .site-footer.is-in-view::before {
+  animation: fadeUp 1.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+body[data-page="home"] .home-statement--work.is-in-view::before {
+  animation-delay: 2.4s;
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="home"] .home-statement--work.is-in-view::before,
+  body[data-page="home"] .home-statement--about.is-in-view::before,
+  body[data-page="home"] .site-footer.is-in-view::before { animation-name: fadeIn; }
+}
+
+/* The arrow and note show by default, drawing in after the ring; the note
+   a size down. */
+body[data-page="home"] .home-photo-arrow {
+  stroke-dashoffset: 200;
+  transition: none;
+  animation: homePhotoDraw 0.5s ease-out 4.5s forwards;
+}
+body[data-page="home"] .home-photo-label {
+  font-size: 44px;
+  opacity: 0;
+  translate: 0 0;
+  transition: none;
+  animation: fadeIn 0.4s ease-out 4.8s forwards;
+}
+body[data-page="home"] .home-photo-label tspan:last-child { dy: 40; }
+body[data-page="home"] .home-photo:hover .home-photo-arrow,
+body[data-page="home"] .home-photo:hover .home-photo-label { transition-delay: 0s; }
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="home"] .home-photo-arrow { animation: none; stroke-dashoffset: 0; }
+  body[data-page="home"] .home-photo-label { animation: none; opacity: 1; }
+}
+
+/* ── The print per season ───────────────────────────────────────────────
+   The picture takes a grade for the theme: summer warm and bright,
+   spring fresh and a touch green, autumn amber and faded, winter cold and
+   nearly monochrome. The blurred edge copy follows. */
+html[data-theme="normal"] body[data-page="home"] .home-photo img,
+html[data-theme="normal"] body[data-page="home"] .home-photo-blur {
+  filter: saturate(1.12) contrast(1.02) brightness(1.04) sepia(0.12) hue-rotate(-6deg);
+}
+html[data-theme="spring"] body[data-page="home"] .home-photo img,
+html[data-theme="spring"] body[data-page="home"] .home-photo-blur {
+  filter: saturate(1.08) brightness(1.06) contrast(0.98) hue-rotate(10deg) sepia(0.06);
+}
+html[data-theme="autumn"] body[data-page="home"] .home-photo img,
+html[data-theme="autumn"] body[data-page="home"] .home-photo-blur {
+  filter: sepia(0.42) saturate(1.18) contrast(0.96) brightness(1.02) hue-rotate(-8deg);
+}
+html[data-theme="dark"] body[data-page="home"] .home-photo img,
+html[data-theme="dark"] body[data-page="home"] .home-photo-blur {
+  filter: saturate(0.25) contrast(1.08) brightness(0.92) hue-rotate(190deg) sepia(0.15);
+}
+html[data-theme] body[data-page="home"] .home-photo-blur { filter: blur(7px); }
+html[data-theme="normal"] body[data-page="home"] .home-photo-blur { filter: blur(7px) saturate(1.12) contrast(1.02) brightness(1.04) sepia(0.12) hue-rotate(-6deg); }
+html[data-theme="spring"] body[data-page="home"] .home-photo-blur { filter: blur(7px) saturate(1.08) brightness(1.06) contrast(0.98) hue-rotate(10deg) sepia(0.06); }
+html[data-theme="autumn"] body[data-page="home"] .home-photo-blur { filter: blur(7px) sepia(0.42) saturate(1.18) contrast(0.96) brightness(1.02) hue-rotate(-8deg); }
+html[data-theme="dark"] body[data-page="home"] .home-photo-blur { filter: blur(7px) saturate(0.25) contrast(1.08) brightness(0.92) hue-rotate(190deg) sepia(0.15); }
+body[data-page="home"] .home-photo img,
+body[data-page="home"] .home-photo-blur { transition: filter 0.6s ease; }
+/* Summer and spring pulled apart: summer a sun-bleached golden print,
+   spring cooler, greener and brighter. */
+html[data-theme="normal"] body[data-page="home"] .home-photo img {
+  filter: sepia(0.3) saturate(1.3) contrast(1.04) brightness(1.06) hue-rotate(-12deg);
+}
+html[data-theme="normal"] body[data-page="home"] .home-photo-blur {
+  filter: blur(7px) sepia(0.3) saturate(1.3) contrast(1.04) brightness(1.06) hue-rotate(-12deg);
+}
+html[data-theme="spring"] body[data-page="home"] .home-photo img {
+  filter: saturate(1.05) brightness(1.1) contrast(0.95) hue-rotate(28deg) sepia(0.04);
+}
+html[data-theme="spring"] body[data-page="home"] .home-photo-blur {
+  filter: blur(7px) saturate(1.05) brightness(1.1) contrast(0.95) hue-rotate(28deg) sepia(0.04);
+}
+/* Arrow and note follow straight on from the ring (which ends at ~2.7s). */
+body[data-page="home"] .home-photo-arrow { animation-delay: 2.75s; }
+body[data-page="home"] .home-photo-label { animation-delay: 3.1s; }
+/* Every light theme multiplies the strip grain (an older autumn/pastel
+   soft-light rule was leaving the surround flat and lighter). */
+html[data-theme="autumn"] body[data-page="home"] .page-frame-side,
+html[data-theme^="pastel"] body[data-page="home"] .page-frame-side,
+html[data-theme="normal"] body[data-page="home"] .page-frame-side,
+html[data-theme="spring"] body[data-page="home"] .page-frame-side {
+  background-blend-mode: multiply;
+}
+/* Winter too: the surround darker than the sheet (the grain there
+   darkens instead of lifting). */
+html[data-theme="dark"] body[data-page="home"] .page-frame-side {
+  background-blend-mode: multiply;
+  --surround: color-mix(in srgb, var(--bg) 96%, #000);
+}
+
+/* ── Stagger below the print ───────────────────────────────────────────
+   Each part arrives in order: its hairline, then its heading, then its
+   rows one after another. The Selected part runs on the page's load
+   schedule (after the hero and print); the rest run from the moment they
+   scroll into view. */
+/* Selected work (load schedule). */
+body[data-page="home"] .home-statement--work.is-in-view::before { animation-delay: 2.4s; }
+body[data-page="home"] .home-statement--work .home-statement-text { animation-delay: 2.6s !important; }
+body[data-page="home"] .work-column--experience .animate-in,
+body[data-page="home"] .work-column--experience .work-group.animate-in {
+  animation-delay: calc(3.15s + var(--step, 0) * 0.16s) !important;
+}
+body[data-page="home"] .work-column--experience .work-group.animate-in:nth-of-type(1) { --step: 0; }
+body[data-page="home"] .work-column--experience .work-group-rule.animate-in { --step: 1; }
+body[data-page="home"] .work-column--experience .work-group.animate-in:nth-of-type(2) { --step: 1; }
+body[data-page="home"] .work-column--experience .work-group.animate-in:nth-of-type(3) { --step: 2; }
+body[data-page="home"] .work-column--experience .work-group.animate-in:nth-of-type(4) { --step: 3; }
+body[data-page="home"] .work-column--experience .work-group.animate-in:nth-of-type(5) { --step: 4; }
+
+/* About me (on view). */
+body[data-page="home"] .home-statement--about.is-in-view::before { animation-delay: 0s; }
+body[data-page="home"] .home-statement--about .home-statement-text { animation-delay: 0.2s !important; }
+body[data-page="home"] .work-column--about:not(.work-column--contrib) .about-block-text.animate-in { animation-delay: calc(0.6s + var(--i, 0) * 0.16s) !important; }
+body[data-page="home"] .work-column--about:not(.work-column--contrib) .about-block-text:nth-child(1) { --i: 0; }
+body[data-page="home"] .work-column--about:not(.work-column--contrib) .about-block-text:nth-child(2) { --i: 1; }
+body[data-page="home"] .work-column--about:not(.work-column--contrib) .about-block-text:nth-child(3) { --i: 2; }
+body[data-page="home"] .work-column--about:not(.work-column--contrib) .about-block-text:nth-child(4) { --i: 3; }
+
+/* Experience (on view): rows one after another. */
+body[data-page="home"] .work-column--contrib .contrib-row.animate-in { animation-delay: calc(var(--i, 0) * 0.16s) !important; }
+body[data-page="home"] .work-column--contrib .contrib-row:nth-child(1) { --i: 0; }
+body[data-page="home"] .work-column--contrib .contrib-row:nth-child(2) { --i: 1; }
+body[data-page="home"] .work-column--contrib .contrib-row:nth-child(3) { --i: 2; }
+body[data-page="home"] .work-column--contrib .contrib-row:nth-child(4) { --i: 3; }
+body[data-page="home"] .work-column--contrib .contrib-row:nth-child(5) { --i: 4; }
+
+/* Footer (on view): hairline, line, buttons. */
+body[data-page="home"] .site-footer.is-in-view::before { animation-delay: 0s; }
+body[data-page="home"] .site-footer .site-footer-line.animate-in { animation-delay: 0.2s !important; }
+body[data-page="home"] .site-footer .site-footer-actions.animate-in { animation-delay: 0.5s !important; }
+/* Order by sibling chain (the lists mix rows with rules). */
+body[data-page="home"] .work-column--contrib .contrib-row { --i: 0; }
+body[data-page="home"] .work-column--contrib .contrib-row ~ .contrib-row { --i: 1; }
+body[data-page="home"] .work-column--contrib .contrib-row ~ .contrib-row ~ .contrib-row { --i: 2; }
+body[data-page="home"] .work-column--contrib .contrib-row ~ .contrib-row ~ .contrib-row ~ .contrib-row { --i: 3; }
+body[data-page="home"] .work-column--experience .work-group.animate-in { --step: 0; }
+body[data-page="home"] .work-column--experience .work-group.animate-in ~ .work-group.animate-in { --step: 1; }
+body[data-page="home"] .work-column--experience .work-group.animate-in ~ .work-group.animate-in ~ .work-group.animate-in { --step: 2; }
+/* The Selected heading and its rule run on the load schedule outright
+   (no scroll gate), so they lead the rows beneath. */
+body[data-page="home"] .home-statement--work::before {
+  animation: fadeUp 1.25s cubic-bezier(0.22, 1, 0.36, 1) 2.4s both;
+}
+/* Section headings a step under the hero: 32px. */
+body[data-page="home"] .home-statement--work .home-statement-text,
+body[data-page="home"] .home-statement--about .home-statement-text,
+body[data-page="home"] .site-footer .site-footer-line {
+  font-size: 32px;
+}
+@media (min-width: 769px) {
+  html body[data-page="home"] .site-footer .site-footer-line { font-size: 32px; }
+}
+body[data-page="home"] .home-hero--board ~ .home-statement:not(.home-statement--work):not(.home-statement--about):not(.home-statement--experience) .home-statement-text,
+body[data-page="home"] .home-hero--board .home-statement-text {
+  font-size: 38px;
+}
+
+/* ── Selected work as a two-across grid of cards ───────────────────────
+   Each project is a card: a soft grey panel with its dotted glyph in the
+   middle, the title and a line of copy beneath. Hovering swaps the glyph
+   for the project's thumbnail. The old row chrome (step-in, sibling fade,
+   floating preview) is off here. */
+body[data-page="home"] .work-column--experience .work-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px 24px;
+}
+body[data-page="home"] .work-column--experience .work-group { display: contents; }
+body[data-page="home"] .work-column--experience .work-group-rule { display: none; }
+body[data-page="home"] .work-column--experience .work-row { margin: 0; padding: 0; }
+body[data-page="home"] .work-column--experience .work-row-main {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  text-decoration: none;
+  transform: none !important;
+  opacity: 1 !important;
+}
+body[data-page="home"] .work-column--experience .work-card-media {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--text) 4.5%, transparent);
+  margin-bottom: 16px;
+}
+body[data-page="home"] .work-column--experience .work-card-media .work-icon {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  margin: 0;
+  color: var(--text);
+  opacity: 0.85;
+  transition: opacity 0.25s ease, scale 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+body[data-page="home"] .work-column--experience .work-card-media .work-icon svg { width: 100%; height: 100%; }
+body[data-page="home"] .work-column--experience .work-card-thumb {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  scale: 1.04;
+  transition: opacity 0.35s ease, scale 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) {
+  body[data-page="home"] .work-column--experience .work-row-main:hover .work-card-thumb { opacity: 1; scale: 1; }
+  body[data-page="home"] .work-column--experience .work-row-main:hover .work-card-media .work-icon { opacity: 0; scale: 0.9; }
+}
+body[data-page="home"] .work-column--experience .work-col--project {
+  display: block;
+  margin: 0;
+  transform: none !important;
+}
+body[data-page="home"] .work-column--experience .work-row-desc {
+  display: block;
+  margin: 6px 0 0;
+  transform: none !important;
+}
+/* The step-in and sibling fade are retired in the grid. */
+html body[data-page="home"] .work-column--interactive .work-list .work-row-main.is-active > *,
+html body[data-page="home"] .work-column--interactive .work-list .work-row-main > * {
+  transform: none !important;
+  translate: 0 !important;
+}
+body[data-page="home"] #project-preview { display: none !important; }
+/* Cards stagger in across the grid. */
+body[data-page="home"] .work-column--experience .work-row {
+  animation: fadeUp 1.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(3.15s + var(--r, 0) * 0.14s);
+}
+body[data-page="home"] .work-column--experience .work-group:first-of-type .work-row { --r: 0; }
+body[data-page="home"] .work-column--experience .work-group:first-of-type .work-row ~ .work-row { --r: 1; }
+body[data-page="home"] .work-column--experience .work-group:first-of-type .work-row ~ .work-row ~ .work-row { --r: 2; }
+body[data-page="home"] .work-column--experience .work-group ~ .work-group .work-row { --r: 3; }
+body[data-page="home"] .work-column--experience .work-group ~ .work-group .work-row ~ .work-row { --r: 4; }
+@media (max-width: 640px) {
+  body[data-page="home"] .work-column--experience .work-list { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="home"] .work-column--experience .work-row { animation-name: fadeIn; }
+}
+/* The glyph truly centred (an older rule pinned it to the top), and the
+   thumbnail covers the panel with no gap. */
+html body[data-page="home"] .work-column--experience .work-card-media .work-icon {
+  align-self: center;
+  justify-self: center;
+  margin: 0;
+  top: auto;
+}
+html body[data-page="home"] .work-column--experience .work-card-thumb {
+  object-fit: cover;
+  object-position: center;
+}
+/* More air around each hairline: 80px above and below. */
+body[data-page="home"] .home-photo { margin-bottom: 80px; }
+html body[data-page="home"] .work-column--experience .work-column-inner { padding-bottom: 80px; }
+html body[data-page="home"] .work-column--contrib .work-column-inner { padding-bottom: 80px; }
+body[data-page="home"] .home-statement--work,
+body[data-page="home"] .home-statement--about,
+html body[data-page="home"] .work-column.site-footer { padding-top: 80px; }
+html body[data-page="home"] .work-column.work-column--experience .work-column-inner,
+html body[data-page="home"] .work-column.work-column--contrib .work-column-inner { padding-bottom: 80px; }
+
+/* ── Mixed list: one feature card, then rows ───────────────────────────
+   Ask Insights keeps the card (full width); the other three are the
+   plain rows again, glyph beside the title, stacked beneath it. */
+body[data-page="home"] .work-column--experience .work-list {
+  display: block;
+}
+body[data-page="home"] .work-column--experience .work-group { display: block; }
+body[data-page="home"] .work-column--experience .work-row + .work-row,
+body[data-page="home"] .work-column--experience .work-group + .work-group { margin-top: 0; }
+/* Rows (not the feature): back to the glyph-beside-title layout. */
+body[data-page="home"] .work-column--experience .work-row-main:not(.work-row-main--feature) {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  column-gap: 24px;
+  align-items: start;
+  padding: 22px 0;
+}
+body[data-page="home"] .work-column--experience .work-row-main:not(.work-row-main--feature) .work-icon {
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  grid-row: 1 / span 2;
+}
+body[data-page="home"] .work-column--experience .work-row-main:not(.work-row-main--feature) .work-col--project { grid-column: 2; }
+body[data-page="home"] .work-column--experience .work-row-main:not(.work-row-main--feature) .work-row-desc { grid-column: 2; margin-top: 6px; }
+/* The feature card: full width, a shallower panel, then its text. */
+body[data-page="home"] .work-column--experience .work-row-main--feature {
+  padding: 0 0 22px;
+}
+body[data-page="home"] .work-column--experience .work-row-main--feature .work-card-media {
+  aspect-ratio: 16 / 7;
+  margin-bottom: 18px;
+}
+body[data-page="home"] .work-column--experience .work-row-main--feature .work-card-media .work-icon {
+  width: 64px;
+  height: 64px;
+}
+/* The feature card's hover thumbnail fits the wider panel. */
+body[data-page="home"] .work-column--experience .work-row-main--feature .work-card-thumb {
+  object-position: center 20%;
+}
+/* Entrance order: card, then rows. */
+body[data-page="home"] .work-column--experience .work-row { --r: 1; }
+body[data-page="home"] .work-column--experience .work-row:has(.work-row-main--feature) { --r: 0; }
+body[data-page="home"] .work-column--experience .work-row:has(.work-row-main--feature) ~ .work-row { --r: 1; }
+body[data-page="home"] .work-column--experience .work-row:has(.work-row-main--feature) ~ .work-row ~ .work-row { --r: 2; }
+body[data-page="home"] .work-column--experience .work-group ~ .work-group .work-row { --r: 3; }
+
+/* ── Back to the two-across grid (all four as cards) ───────────────────── */
+body[data-page="home"] .work-column--experience .work-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px 24px;
+}
+body[data-page="home"] .work-column--experience .work-group { display: contents; }
+body[data-page="home"] .work-column--experience .work-row-main,
+body[data-page="home"] .work-column--experience .work-row-main:not(.work-row-main--feature) {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0;
+}
+body[data-page="home"] .work-column--experience .work-card-media,
+body[data-page="home"] .work-column--experience .work-row-main--feature .work-card-media {
+  aspect-ratio: 4 / 3;
+  margin-bottom: 16px;
+}
+body[data-page="home"] .work-column--experience .work-card-media .work-icon,
+body[data-page="home"] .work-column--experience .work-row-main--feature .work-card-media .work-icon {
+  width: 72px;
+  height: 72px;
+  margin: 0;
+}
+body[data-page="home"] .work-column--experience .work-card-thumb { object-position: center; }
+body[data-page="home"] .work-column--experience .work-row-desc { margin-top: 6px; }
+/* Grid order for the entrance. */
+body[data-page="home"] .work-column--experience .work-row { --r: 0; }
+body[data-page="home"] .work-column--experience .work-row ~ .work-row { --r: 1; }
+body[data-page="home"] .work-column--experience .work-row ~ .work-row ~ .work-row { --r: 2; }
+body[data-page="home"] .work-column--experience .work-group ~ .work-group .work-row { --r: 3; }
+@media (max-width: 640px) {
+  body[data-page="home"] .work-column--experience .work-list { grid-template-columns: 1fr; }
+}
+html body[data-page="home"] .work-column--experience .work-card-media .work-icon {
+  width: 72px;
+  height: 72px;
+  margin: 0;
+  grid-row: auto;
+}
+html body[data-page="home"] .work-column--experience .work-card-media .work-icon svg { width: 100%; height: 100%; }
+/* Outranks the earlier row-glyph rule (which carried a :not()). */
+html body[data-page="home"] .work-column--experience .work-row-main:not(.work-row-main--feature) .work-card-media .work-icon,
+html body[data-page="home"] .work-column--experience .work-row-main .work-card-media .work-icon {
+  width: 72px;
+  height: 72px;
+  margin: 0;
+}
+/* Detailed dot-matrix glyphs in the cards: a 36x28 grid, drawn large. */
+html body[data-page="home"] .work-column--experience .work-row-main .work-card-media .work-icon--glyph,
+html body[data-page="home"] .work-column--experience .work-row-main:not(.work-row-main--feature) .work-card-media .work-icon--glyph {
+  width: 54%;
+  height: auto;
+  aspect-ratio: 36 / 28;
+  opacity: 0.9;
+}
+html body[data-page="home"] .work-column--experience .work-row-main .work-card-media .work-icon--glyph,
+html body[data-page="home"] .work-column--experience .work-row-main:not(.work-row-main--feature) .work-card-media .work-icon--glyph {
+  width: 62%;
+  opacity: 0.82;
+}
+html body[data-page="home"] .work-column--experience .work-row-main .work-card-media .work-icon--glyph,
+html body[data-page="home"] .work-column--experience .work-row-main:not(.work-row-main--feature) .work-card-media .work-icon--glyph {
+  width: 50%;
+  aspect-ratio: 24 / 18;
+}
+
+/* ── Polaroid hover: a slight perspective tilt and a holographic sheen ──
+   main.js drives --tx/--ty (the pointer within the print, -1..1) and the
+   sheen's angle; the print tilts a few degrees toward the pointer, and a
+   rainbow band sweeps across the picture like foil catching the light. */
+body[data-page="home"] .home-photo {
+  perspective: 900px;
+}
+body[data-page="home"] .home-photo-sheet {
+  transform: rotateX(calc(var(--ty, 0) * -4deg)) rotateY(calc(var(--tx, 0) * 5deg));
+  transform-style: preserve-3d;
+  transition: transform 0.25s ease-out;
+  will-change: transform;
+}
+body[data-page="home"] .home-photo:not(:hover) .home-photo-sheet {
+  transform: none;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+body[data-page="home"] .home-photo-holo {
+  position: absolute;
+  inset: 14px;
+  border-radius: 2px;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: color-dodge;
+  background:
+    linear-gradient(
+      calc(100deg + var(--tx, 0) * 30deg),
+      transparent 0%,
+      rgba(255, 90, 90, 0.35) calc(var(--hp, 50%) - 22%),
+      rgba(255, 220, 80, 0.4) calc(var(--hp, 50%) - 12%),
+      rgba(90, 255, 160, 0.4) calc(var(--hp, 50%) - 3%),
+      rgba(80, 200, 255, 0.45) calc(var(--hp, 50%) + 6%),
+      rgba(190, 110, 255, 0.4) calc(var(--hp, 50%) + 15%),
+      transparent calc(var(--hp, 50%) + 26%)
+    );
+  transition: opacity 0.35s ease;
+}
+body[data-page="home"] .home-photo:hover .home-photo-holo { opacity: 0.55; }
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="home"] .home-photo-sheet { transform: none !important; }
+  body[data-page="home"] .home-photo-holo { display: none; }
+}
+
+/* ── Selected work as big type ─────────────────────────────────────────
+   The small caps label row (SELECTED 01) with its dashed rule returns,
+   then each project is one large line, "Miro" muted and the name in the
+   full ink, with the thumbnail rising in beside the pointer on hover. */
+body[data-page="home"] .work-column--experience .work-section-label,
+body[data-page="home"] .work-column--experience .work-column-rule { display: flex; }
+body[data-page="home"] .work-column--experience .work-column-rule { display: block; }
+body[data-page="home"] .work-column--experience .work-list {
+  display: block;
+  margin-top: 8px;
+}
+body[data-page="home"] .work-column--experience .work-group { display: block; }
+body[data-page="home"] .work-column--experience .work-row { margin: 0; }
+body[data-page="home"] .work-column--experience .work-row-main.work-big {
+  position: relative;
+  display: block;
+  padding: 14px 0;
+  text-decoration: none;
+}
+body[data-page="home"] .work-big-text {
+  display: block;
+  font-family: var(--serif);
+  font-size: 38px;
+  font-weight: 480;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  transition: translate 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+body[data-page="home"] .work-big-co,
+body[data-page="home"] .work-big-dot { color: var(--text-light); }
+body[data-page="home"] .work-big-thumb {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 220px;
+  aspect-ratio: 16 / 10;
+  border-radius: 10px;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  translate: 12px -50%;
+  rotate: 2deg;
+  filter: blur(6px);
+  box-shadow: 0 10px 28px -8px rgba(0, 0, 0, 0.25), 0 0 0 2px var(--frame-border, #fff);
+  transition: opacity 0.3s ease, translate 0.45s cubic-bezier(0.22, 1, 0.36, 1), rotate 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+  z-index: 2;
+}
+body[data-page="home"] .work-big-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (hover: hover) {
+  body[data-page="home"] .work-row-main.work-big:hover .work-big-thumb { opacity: 1; translate: 0 -50%; rotate: 0deg; filter: blur(0); }
+  body[data-page="home"] .work-row-main.work-big:hover .work-big-text { translate: 8px 0; }
+}
+/* Entrance: label, rule, then the lines. */
+body[data-page="home"] .work-column--experience .work-section-label.animate-in { animation-delay: 2.4s !important; }
+body[data-page="home"] .work-column--experience .work-column-rule.animate-in { animation-delay: 2.55s !important; }
+body[data-page="home"] .work-column--experience .work-row { animation-delay: calc(2.8s + var(--r, 0) * 0.12s); }
+@media (max-width: 640px) {
+  body[data-page="home"] .work-big-text { font-size: 28px; }
+  body[data-page="home"] .work-big-thumb { display: none; }
+}
+/* Big-type rows: no description line, and the hover thumbnail is exempt
+   from the grid-era rule that forced every child visible. */
+body[data-page="home"] .work-row-main.work-big .work-row-desc { display: none; }
+html body[data-page="home"] .work-column--interactive .work-list .work-row-main.work-big > .work-big-thumb {
+  opacity: 0;
+  translate: 12px -50%;
+}
+@media (hover: hover) {
+  html body[data-page="home"] .work-column--interactive .work-list .work-row-main.work-big:hover > .work-big-thumb {
+    opacity: 1;
+    translate: 0 -50%;
+  }
+  html body[data-page="home"] .work-column--interactive .work-list .work-row-main.work-big:hover > .work-big-text { translate: 8px 0; }
+}
+html body[data-page="home"] .work-column--interactive .work-list .work-row-main.work-big > .work-big-thumb .work-card-thumb {
+  opacity: 1;
+  scale: 1;
+  position: static;
+}
+html body[data-page="home"] .work-column--interactive .work-list .work-row-main.work-big > .work-big-thumb {
+  opacity: 0 !important;
+  translate: 12px -50% !important;
+}
+@media (hover: hover) {
+  html body[data-page="home"] .work-column--interactive .work-list .work-row-main.work-big:hover > .work-big-thumb {
+    opacity: 1 !important;
+    translate: 0 -50% !important;
+  }
+  html body[data-page="home"] .work-column--interactive .work-list .work-row-main.work-big:hover > .work-big-text { translate: 8px 0 !important; }
+}
+/* Big-type rows: description back beneath each line, and the floating
+   tilted preview card (main.js) returns as the hover. */
+body[data-page="home"] .work-row-main.work-big .work-row-desc {
+  display: block;
+  margin-top: 8px;
+  max-width: 560px;
+}
+body[data-page="home"] .work-row-main.work-big { padding: 18px 0; }
+body[data-page="home"] #project-preview { display: block !important; }
+@media (hover: hover) {
+  html body[data-page="home"] .work-column--interactive .work-list .work-row-main.work-big:hover > .work-big-text { translate: 0 !important; }
+}
+/* The floating preview sits above the frame's surround so it can lean
+   out past the hairline, as it used to. */
+body[data-page="home"] #project-preview { z-index: 476 !important; }
+/* "Miro" only shows on the hovered row; the other rows fade back while
+   one is active (the grid-era rule that pinned every child to full
+   opacity is undone here). */
+body[data-page="home"] .work-row-main.work-big .work-big-co {
+  opacity: 0;
+  translate: -4px 0;
+  transition: opacity 0.25s ease, translate 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+body[data-page="home"] .work-row-main.work-big.is-active .work-big-co,
+body[data-page="home"] .work-row-main.work-big:hover .work-big-co {
+  opacity: 1;
+  translate: 0 0;
+}
+html body[data-page="home"] .work-column--interactive .work-list .work-row-main.work-big > * {
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+html body[data-page="home"] .work-column--interactive .work-list.is-hovering .work-row-main.work-big:not(.is-active) > * {
+  opacity: 0.4;
+}
+
+/* Selected work sits a little lower under the print. */
+body[data-page="home"] .home-photo { margin-bottom: 104px; }
+
+/* ── Signature ──────────────────────────────────────────────────────────
+   The vector signature at the foot of the page in the page's ink. It's a
+   filled trace (not a stroke), so it's "drawn" by a wipe: a mask sweeps
+   left to right over about 1.6s once the footer is in view. */
+body[data-page="home"] .home-signature {
+  width: 240px;
+  margin: 48px 0 0;
+  color: var(--text);
+  opacity: 0.9;
+}
+body[data-page="home"] .home-signature-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(var(--ink, 0%) - 6%), transparent var(--ink, 0%));
+  mask-image: linear-gradient(to right, #000 0%, #000 calc(var(--ink, 0%) - 6%), transparent var(--ink, 0%));
+  filter: brightness(0) saturate(100%) invert(var(--sig-inv, 0.22)) sepia(0.3) saturate(1.2) hue-rotate(180deg);
+}
+html[data-theme="dark"] body[data-page="home"] .home-signature-img { --sig-inv: 0.9; }
+body[data-page="home"] .site-footer.is-in-view .home-signature-img {
+  animation: signatureInk 1.8s cubic-bezier(0.4, 0, 0.3, 1) 0.9s forwards;
+}
+@keyframes signatureInk { from { --ink: 0%; } to { --ink: 112%; } }
+@property --ink { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="home"] .home-signature-img { animation: none; --ink: 112%; }
+}
+/* Project titles 32px; project descriptions and About paragraphs 14px. */
+body[data-page="home"] .work-big-text { font-size: 32px; }
+html body[data-page="home"] .work-row-main.work-big .work-row-desc,
+html body[data-page="home"] .work-column--about .about-block-text { font-size: 14px; }
+/* Signature inked in the page's own text colour via mask rather than a
+   filter chain, so it matches every theme exactly. */
+body[data-page="home"] .home-signature-img { display: none; }
+body[data-page="home"] .home-signature-ink {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1970 / 737;
+  background: var(--text);
+  -webkit-mask-image:
+    url('../images/signature.svg?v=1'),
+    linear-gradient(to right, #000 0%, #000 calc(var(--ink, 0%) - 6%), transparent var(--ink, 0%));
+  mask-image:
+    url('../images/signature.svg?v=1'),
+    linear-gradient(to right, #000 0%, #000 calc(var(--ink, 0%) - 6%), transparent var(--ink, 0%));
+  -webkit-mask-size: 100% 100%, 100% 100%;
+  mask-size: 100% 100%, 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+body[data-page="home"] .site-footer.is-in-view .home-signature-ink {
+  animation: signatureInk 1.8s cubic-bezier(0.4, 0, 0.3, 1) 0.9s forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="home"] .home-signature-ink { animation: none; --ink: 112%; }
+}
+body[data-page="home"] .home-signature { width: 170px; opacity: 0.5; }
+body[data-page="home"] .home-photo { margin-bottom: 136px; }
+/* The 50% lives on the ink itself, under the wrapper's fade-up. */
+body[data-page="home"] .home-signature { opacity: 1; }
+body[data-page="home"] .home-signature-ink { opacity: 0.5; }
+body[data-page="home"] .home-photo { margin-bottom: 176px; }
+
+/* Signature set in a script face instead of the traced image; it still
+   inks in left to right once the footer is in view. */
+body[data-page="home"] .home-signature-ink { display: none; }
+body[data-page="home"] .home-signature { width: auto; }
+body[data-page="home"] .home-signature-text {
+  display: inline-block;
+  font-family: 'Mrs Saint Delafield', 'Caveat', cursive;
+  font-size: 46px;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: var(--text);
+  opacity: 0.5;
+  padding-right: 0.2em;
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(var(--ink, 0%) - 8%), transparent var(--ink, 0%));
+  mask-image: linear-gradient(to right, #000 0%, #000 calc(var(--ink, 0%) - 8%), transparent var(--ink, 0%));
+}
+body[data-page="home"] .site-footer.is-in-view .home-signature-text {
+  animation: signatureInk 1.6s cubic-bezier(0.4, 0, 0.3, 1) 0.9s forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="home"] .home-signature-text { animation: none; --ink: 112%; }
+}
+body[data-page="home"] .home-signature-text {
+  font-family: 'Homemade Apple', 'Caveat', cursive;
+  font-size: 30px;
+  letter-spacing: 0;
+}
+/* Room for the script's ascenders and tails so the mask never clips them. */
+body[data-page="home"] .home-signature-text {
+  line-height: 1.6;
+  padding: 0.15em 0.4em 0.25em 0.1em;
+  margin-left: -0.1em;
+}
+body[data-page="home"] .home-signature { overflow: visible; }
+
+/* Signature: the new mark, traced to vector, in the page ink, inking in
+   left to right. */
+body[data-page="home"] .home-signature-text { display: none; }
+body[data-page="home"] .home-signature { width: 120px; }
+body[data-page="home"] .home-signature-ink {
+  display: block;
+  aspect-ratio: 1970 / 1242;
+  -webkit-mask-image:
+    url('../images/signature.svg?v=2'),
+    linear-gradient(to right, #000 0%, #000 calc(var(--ink, 0%) - 8%), transparent var(--ink, 0%));
+  mask-image:
+    url('../images/signature.svg?v=2'),
+    linear-gradient(to right, #000 0%, #000 calc(var(--ink, 0%) - 8%), transparent var(--ink, 0%));
+}
+/* "Miro" in the hero links out, dressed like the surrounding emphasis. */
+body[data-page="home"] .home-statement-text .hero-link {
+  color: inherit;
+  text-decoration: none;
+}
+body[data-page="home"] .home-statement-text .hero-link strong {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.12em;
+  transition: text-decoration-color 0.25s ease;
+}
+body[data-page="home"] .home-statement-text .hero-link:hover strong,
+body[data-page="home"] .home-statement-text .hero-link:focus-visible strong {
+  text-decoration-color: color-mix(in srgb, var(--text) 35%, transparent);
+}
+
+/* About me: the small caps label row and dashed rule above its heading,
+   matching Selected; the heading in two lines, the second muted. The
+   hairline divider above the section goes, since the label row is the
+   divider now. */
+body[data-page="home"] .home-statement--about::before { display: none; }
+body[data-page="home"] .home-statement--about { padding-top: 0; }
+body[data-page="home"] .home-statement-label,
+body[data-page="home"] .home-statement-rule {
+  display: flex;
+}
+body[data-page="home"] .home-statement-rule { display: block; margin-bottom: 40px; }
+body[data-page="home"] .home-statement--about .home-statement-text { font-size: 32px; line-height: 1.15; }
+body[data-page="home"] .home-statement--about .home-statement-text strong { color: var(--text); }
+body[data-page="home"] .home-statement--about .home-statement-label.animate-in { animation-delay: 0s !important; }
+body[data-page="home"] .home-statement--about .home-statement-rule.animate-in { animation-delay: 0.15s !important; }
+body[data-page="home"] .home-statement--about .home-statement-text { animation-delay: 0.3s !important; }
+/* Signature a little to the left. */
+body[data-page="home"] .home-signature { margin-left: -14px; }
+
+/* ── Selected rows: no "Miro", the text block slides right on hover ──── */
+body[data-page="home"] .work-row-main.work-big .work-big-co { display: none; }
+body[data-page="home"] .work-row-main.work-big .work-big-text,
+body[data-page="home"] .work-row-main.work-big .work-row-desc {
+  transition: translate 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+@media (hover: hover) {
+  html body[data-page="home"] .work-column--interactive .work-list .work-row-main.work-big:hover > .work-big-text,
+  html body[data-page="home"] .work-column--interactive .work-list .work-row-main.work-big.is-active > .work-big-text { translate: 14px 0 !important; }
+  html body[data-page="home"] .work-column--interactive .work-list .work-row-main.work-big:hover > .work-row-desc,
+  html body[data-page="home"] .work-column--interactive .work-list .work-row-main.work-big.is-active > .work-row-desc { translate: 14px 0 !important; }
+}
+
+/* ── Inline stacks in the About heading ────────────────────────────────
+   Flags and logos as overlapping squircles with a soft shadow, sitting
+   inline with the text. */
+body[data-page="home"] .hero-stack {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: -0.16em;
+  margin: 0 0.06em 0 0.08em;
+}
+body[data-page="home"] .hero-stack img {
+  width: 0.95em;
+  height: 0.95em;
+  border-radius: 0.28em;
+  object-fit: cover;
+  background: #fff;
+  box-shadow: 0 0 0 2px var(--bg), 0 2px 6px rgba(0, 0, 0, 0.18);
+  margin-left: -0.32em;
+  position: relative;
+}
+body[data-page="home"] .hero-stack img:first-child { margin-left: 0; }
+body[data-page="home"] .hero-stack img:nth-child(1) { z-index: 3; }
+body[data-page="home"] .hero-stack img:nth-child(2) { z-index: 2; }
+body[data-page="home"] .hero-stack img:nth-child(3) { z-index: 1; }
+
+/* ── Footer centred, the line art above the title ─────────────────── */
+body[data-page="home"] .site-footer .site-footer-inner {
+  align-items: center;
+  text-align: center;
+}
+body[data-page="home"] .site-footer .site-footer-line { text-align: center; }
+body[data-page="home"] .site-footer .site-footer-actions { justify-content: center; }
+body[data-page="home"] .home-signature { margin-left: 0; }
+body[data-page="home"] .footer-line-art {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding: 0 0 28px;
+}
+body[data-page="home"] .footer-line-art .about-line-art-group { justify-content: center; }
+body[data-page="home"] .footer-line-art .about-line-art-image { width: min(136px, 36vw); animation: none; opacity: 1; }
+body[data-page="home"] .footer-line-art .about-line-art-dog { width: calc(min(136px, 36vw) * 0.5); }
+body[data-page="home"] .footer-line-art .about-line-art-dog { opacity: 0.62; }
+/* More room between the end of Selected work and About me. */
+html body[data-page="home"] .work-column.work-column--experience .work-column-inner { padding-bottom: 136px; }
+
+
+/* ── Three small polaroids above About me ──────────────────────────────
+   The hero print's mount, grain and shadow at a smaller size, no fold:
+   Jessie looping, me with a pup, and a game of football. They lean a
+   little each way and lift on hover. */
+body[data-page="home"] .about-prints {
+  display: flex;
+  justify-content: flex-start;
+  gap: 18px;
+  margin: 0 0 44px;
+}
+body[data-page="home"] .about-print {
+  margin: 0;
+  width: 168px;
+  flex: none;
+  filter: var(--photo-shadow);
+  rotate: var(--lean, 0deg);
+  transition: rotate 0.5s cubic-bezier(0.22, 1, 0.36, 1), translate 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+body[data-page="home"] .about-print--a { --lean: -2.5deg; }
+body[data-page="home"] .about-print--b { --lean: 1.5deg; translate: 0 6px; }
+body[data-page="home"] .about-print--c { --lean: -1deg; }
+body[data-page="home"] .about-print:hover { rotate: 0deg; translate: 0 -4px; }
+body[data-page="home"] .about-print-sheet {
+  position: relative;
+  display: block;
+  padding: 9px 9px 9px;
+  background: #ffffff;
+  border-radius: 3px;
+  isolation: isolate;
+}
+html[data-theme="dark"] body[data-page="home"] .about-print-sheet { background: #2f3033; }
+body[data-page="home"] .about-print-sheet::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 8%, transparent);
+  pointer-events: none;
+  z-index: 3;
+}
+body[data-page="home"] .about-print-media {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 2px;
+  background: #0d0c0b;
+}
+body[data-page="home"] .about-print-sheet::after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border-radius: 2px;
+  z-index: 2;
+  pointer-events: none;
+  background: url('../images/bg-texture.png') repeat;
+  background-size: 128px auto;
+  image-rendering: pixelated;
+  mix-blend-mode: multiply;
+  opacity: 0.22;
+}
+html[data-theme="dark"] body[data-page="home"] .about-print-sheet::after { mix-blend-mode: screen; opacity: 0.16; }
+/* Same seasonal grade as the hero print. */
+html[data-theme="normal"] body[data-page="home"] .about-print-media { filter: sepia(0.3) saturate(1.3) contrast(1.04) brightness(1.06) hue-rotate(-12deg); }
+html[data-theme="spring"] body[data-page="home"] .about-print-media { filter: saturate(1.05) brightness(1.1) contrast(0.95) hue-rotate(28deg) sepia(0.04); }
+html[data-theme="autumn"] body[data-page="home"] .about-print-media { filter: sepia(0.42) saturate(1.18) contrast(0.96) brightness(1.02) hue-rotate(-8deg); }
+html[data-theme="dark"] body[data-page="home"] .about-print-media { filter: saturate(0.25) contrast(1.08) brightness(0.92) hue-rotate(190deg) sepia(0.15); }
+body[data-page="home"] .home-statement--about .about-prints.animate-in { animation-delay: 0s !important; }
+body[data-page="home"] .home-statement--about .home-statement-label.animate-in { animation-delay: 0.25s !important; }
+body[data-page="home"] .home-statement--about .home-statement-rule.animate-in { animation-delay: 0.4s !important; }
+body[data-page="home"] .home-statement--about .home-statement-text { animation-delay: 0.55s !important; }
+@media (max-width: 640px) {
+  body[data-page="home"] .about-print { width: 30%; }
+  body[data-page="home"] .about-prints { gap: 10px; }
+}
+/* Prints sit between the rule and the heading, overlapping a little,
+   with a lighter shadow. */
+body[data-page="home"] .about-prints { gap: 0; margin: 0 0 36px; }
+body[data-page="home"] .about-print { width: 160px; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.08)) drop-shadow(0 6px 12px rgba(0, 0, 0, 0.08)); }
+body[data-page="home"] .about-print + .about-print { margin-left: -22px; }
+body[data-page="home"] .about-print--a { z-index: 1; }
+body[data-page="home"] .about-print--b { z-index: 2; }
+body[data-page="home"] .about-print--c { z-index: 1; }
+body[data-page="home"] .about-print:hover { z-index: 3; }
+body[data-page="home"] .home-statement-rule { margin-bottom: 36px; }
+body[data-page="home"] .home-statement--about .about-prints.animate-in { animation-delay: 0.4s !important; }
+body[data-page="home"] .home-statement--about .home-statement-text { animation-delay: 0.65s !important; }
+/* Prints below the heading, four across; spring shows them ungraded. */
+body[data-page="home"] .about-prints { margin: 36px 0 0; }
+body[data-page="home"] .about-print { width: 150px; }
+body[data-page="home"] .about-print--d { --lean: 2deg; z-index: 1; translate: 0 4px; }
+html[data-theme="spring"] body[data-page="home"] .about-print-media { filter: none; }
+body[data-page="home"] .home-statement--about .home-statement-text { animation-delay: 0.4s !important; }
+body[data-page="home"] .home-statement--about .about-prints.animate-in { animation-delay: 0.65s !important; }
+/* Four prints span the column exactly: (580 + 3*22) / 4 at the default
+   overlap, done as a flexible share so it holds at any column width. */
+body[data-page="home"] .about-prints { width: 100%; }
+body[data-page="home"] .about-print {
+  width: calc((100% + 3 * 22px) / 4);
+  flex: 0 0 auto;
+}
+/* Line art at the foot of the footer, under the buttons. */
+body[data-page="home"] .footer-line-art { padding: 56px 0 0; }
+body[data-page="home"] .site-footer .site-footer-actions.animate-in { animation-delay: 0.5s !important; }
+body[data-page="home"] .site-footer .footer-line-art.animate-in { animation-delay: 0.75s !important; }
+/* Winter: prints ungraded too (hero and About). */
+html[data-theme="dark"] body[data-page="home"] .home-photo img,
+html[data-theme="dark"] body[data-page="home"] .about-print-media { filter: none; }
+html[data-theme="dark"] body[data-page="home"] .home-photo-blur { filter: blur(7px); }
+/* Frame a step wider still around the same 580px column. */
+body[data-page="home"] .page-frame { --frame-w: min(800px, calc(100vw - 24px)); }
+body[data-page="home"] .page-frame,
+body[data-page="home"] .progressive-blur { width: min(800px, calc(100vw - 24px)); }
+@media (max-width: 640px) { body[data-page="home"] .progressive-blur { width: auto; } }
+/* Footer left-aligned again, the signature back under the buttons. */
+body[data-page="home"] .site-footer .site-footer-inner { align-items: flex-start; text-align: left; }
+body[data-page="home"] .site-footer .site-footer-line { text-align: left; }
+body[data-page="home"] .site-footer .site-footer-actions { justify-content: flex-start; }
+body[data-page="home"] .home-signature { width: 120px; margin: 48px 0 0 -14px; }
+body[data-page="home"] .home-signature-ink { display: block; aspect-ratio: 1970 / 1242; opacity: 0.5; }
+body[data-page="home"] .site-footer .home-signature.animate-in { animation-delay: 0.75s !important; }
+/* Experience intro: same dress as the About one; the old hairline above
+   the contrib column goes, and About's paragraphs get room before it. */
+body[data-page="home"] .home-statement--experience { margin: 0 0 36px; padding-top: 0; }
+body[data-page="home"] .home-statement--experience .home-statement-text { font-size: 32px; line-height: 1.15; }
+body[data-page="home"] .home-statement--experience .home-statement-label.animate-in { animation-delay: 0s !important; }
+body[data-page="home"] .home-statement--experience .home-statement-rule.animate-in { animation-delay: 0.15s !important; }
+body[data-page="home"] .home-statement--experience .home-statement-text { animation-delay: 0.3s !important; }
+html body[data-page="home"] .work-column.work-column--about:not(.work-column--contrib) .work-column-inner { padding-bottom: 120px; }
+/* The footer's divider is a squiggle: a repeating sine wave drawn as an
+   SVG stroke, in the same light ink, fading in like the hairlines did. */
+body[data-page="home"] .site-footer::before {
+  height: 8px;
+  background: none;
+  -webkit-mask: none;
+  mask: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 8' preserveAspectRatio='none'%3E%3Cpath d='M0 4 Q6 0 12 4 T24 4' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-size: 24px 8px;
+  background-repeat: repeat-x;
+  background-position: 0 50%;
+  /* Tint the black stroke to the page ink via a mask over a colour. */
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 8' preserveAspectRatio='none'%3E%3Cpath d='M0 4 Q6 0 12 4 T24 4' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 8' preserveAspectRatio='none'%3E%3Cpath d='M0 4 Q6 0 12 4 T24 4' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E");
+  -webkit-mask-size: 24px 8px;
+  mask-size: 24px 8px;
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+  -webkit-mask-position: 0 50%;
+  mask-position: 0 50%;
+  background-image: none;
+  background-color: color-mix(in srgb, var(--text) 18%, transparent);
+  translate: -50% -3px;
+}
+html body[data-page="home"] .home-statement--experience .home-statement-text { font-size: 32px; }
+html body[data-page="home"] .home-hero--board ~ .home-statement.home-statement--experience .home-statement-text { font-size: 32px; }
+/* Order swap: Experience's roles get the room before About; About's
+   paragraphs sit directly above the footer. */
+html body[data-page="home"] .work-column.work-column--contrib .work-column-inner { padding-bottom: 120px; }
+html body[data-page="home"] .work-column.work-column--about:not(.work-column--contrib) .work-column-inner { padding-bottom: 80px; }
+/* The About paragraphs get the same room above the footer squiggle. */
+html body[data-page="home"] .work-column.work-column--about:not(.work-column--contrib) .work-column-inner { padding-bottom: 80px; }
+html body[data-page="home"] .work-column.site-footer { padding-top: 80px; }
+/* Order restored: About then Experience; spacing to match. */
+html body[data-page="home"] .work-column.work-column--about:not(.work-column--contrib) .work-column-inner { padding-bottom: 120px; }
+html body[data-page="home"] .work-column.work-column--contrib .work-column-inner { padding-bottom: 80px; }
