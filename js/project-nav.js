@@ -155,6 +155,15 @@ function initQuoteReveal(el) {
       return;
     }
     document.body.classList.add('page-is-leaving');
+    // The frame starts resizing toward the destination's width as the page
+    // fades, so the arriving page's frame picks up where this one left off.
+    {
+      const dest = new URL(href, window.location.href).pathname.split('/').filter(Boolean)[0];
+      const toProject = !!(dest && window.PROJECTS?.[dest]);
+      const fromProject = document.body.dataset.page === 'project';
+      if (toProject && !fromProject) document.body.classList.add('frame-to-project');
+      if (!toProject && fromProject) document.body.classList.add('frame-to-home');
+    }
     // Heading home: the close button slides out and the toolbar slides over
     // into its home-page corner (CSS). Leaving home for a project, the
     // toolbar slides left to where it sits on a project page, and the flag
@@ -332,14 +341,8 @@ function initQuoteReveal(el) {
     if (navPrimary && !prefersReducedMotion()) navPrimary.classList.add('nav-returning');
     // The project page's frame carries over and eases out here, on the same
     // 0.7s curve it eased in on, then goes.
-    if (!prefersReducedMotion() && window.matchMedia('(min-width: 769px)').matches) {
-      const frame = document.createElement('div');
-      frame.className = 'pc-back-frame pc-back-frame--leaving';
-      frame.setAttribute('aria-hidden', 'true');
-      document.body.appendChild(frame);
-      frame.addEventListener('animationend', () => frame.remove(), { once: true });
-      setTimeout(() => frame.remove(), 1200);
-    }
+    // (The old rounded inset frame no longer carries over: the hairline
+    // page frame does that job now.)
   }
 
   // Stipple shading on the hairline drawings: each plate's silhouette is
@@ -758,12 +761,7 @@ function initQuoteReveal(el) {
     // Hovering the back button eases in a framed outline round the page,
     // nudged in from the left edge: a hint of the card being let go (CSS).
     const backBtn = document.getElementById('project-back');
-    if (backBtn && !document.querySelector('.pc-back-frame')) {
-      const frame = document.createElement('div');
-      frame.className = 'pc-back-frame';
-      frame.setAttribute('aria-hidden', 'true');
-      document.body.appendChild(frame);
-    }
+    // The old rounded inset frame is gone; the page frame replaces it.
 
     // Hovering the back button shows "Back home" in the season nudge's
     // glass card, pointing up at the button.
@@ -862,7 +860,7 @@ function initQuoteReveal(el) {
         if (prefersReducedMotion()) {
           window.history.back();
         } else {
-          document.body.classList.add('page-is-leaving');
+          document.body.classList.add('page-is-leaving', 'frame-to-home');
           window.setTimeout(() => window.history.back(), PROJECT_TRANSITION_MS);
         }
       } else {

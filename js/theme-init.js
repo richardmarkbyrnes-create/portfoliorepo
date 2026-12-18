@@ -1,9 +1,9 @@
 (function () {
   var THEME_KEY = 'portfolio-theme';
   var BG = {
-    normal: '#fafbf7',
+    normal: '#fdfaee',
     dark: '#151516',
-    spring: '#ffffff',
+    spring: '#f7f9fb',
     autumn: '#fcf7ef',
     'pastel-blue': '#e8f4fc',
     'pastel-pink': '#fce8f0',
@@ -113,6 +113,24 @@
   }
 
   markPageEntering();
+
+  // The frame's settle-in from the screen edges is a first-arrival moment:
+  // it plays on a fresh load or refresh, not when moving between home and a
+  // project within the site (project-nav.js flags those departures).
+  (function markFrameSettled() {
+    try {
+      var root = document.documentElement;
+      var fromHome = sessionStorage.getItem('portfolio-from-home');
+      var fromProject = sessionStorage.getItem('portfolio-project-leave');
+      var hop = sessionStorage.getItem('portfolio-project-hop');
+      if (fromHome || fromProject || hop) root.classList.add('frame-settled');
+      // Between home and a project the frame changes width (800 vs 880): the
+      // arriving page starts at the other page's width and eases to its own.
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduce && fromHome) root.classList.add('frame-from-home');
+      if (!reduce && fromProject) root.classList.add('frame-from-project');
+    } catch (err) { /* storage blocked */ }
+  })();
 
   // The corner controls move between home and a project: the close button
   // only exists on project pages, and the toolbar sits further left there to

@@ -24,24 +24,24 @@
    layout, font and sizing tokens here are shared by every theme. */
 html:not([data-theme]),
 [data-theme="normal"] {
-  --bg: #f7f9fb;
-  --note-halo: rgba(247, 249, 251, 0.95);
-  --text: #2f3f4f;
-  --text-body: #273543;
-  --text-muted: #4f6478;
-  --text-subtle: #3a4d60;
-  --text-light: #7c8fa2;
+  --bg: #fdfaee;
+  --note-halo: rgba(253, 250, 238, 0.95);
+  --text: #3d3a2c;
+  --text-body: #322f23;
+  --text-muted: #6a6450;
+  --text-subtle: #4c4835;
+  --text-light: #94906f;
   /* Secondary text at caption sizes: --text-light darkened until it clears
      4.5:1 on the page; --text-light itself stays for the 36px headlines. */
-  --text-secondary: #5f7386;
-  --text-nav: #3a4d60;
+  --text-secondary: #726d55;
+  --text-nav: #4c4835;
   --text-detail: #040506;
-  --text-resume-header: #3f5468;
-  --surface: #f9fbfd;
-  --surface-muted: #f9fbfd;
+  --text-resume-header: #52503a;
+  --surface: #fefcf3;
+  --surface-muted: #fefcf3;
   --border-color: #ffffff;
-  --nav-bg: rgba(247, 249, 251, 0.62);
-  --theme-popover-bg: rgba(247, 249, 251, 0.48);
+  --nav-bg: rgba(253, 250, 238, 0.62);
+  --theme-popover-bg: rgba(253, 250, 238, 0.48);
   --nav-glass-border: rgba(253, 252, 248, 0.55);
   /* One ink per project, sampled from that project's hero wash. Shared by the work
      rows on the home page and the chrome on the project pages, so the two agree. */
@@ -52,17 +52,17 @@ html:not([data-theme]),
   --ink-green: #3b7c68;
   --ink-orange: #b0602a;
   --nav-shadow: 0 2px 12px rgba(0, 0, 0, 0.07), 0 1px 2px rgba(0, 0, 0, 0.04);
-  --nav-active-bg: rgba(247, 249, 251, 0.5);
+  --nav-active-bg: rgba(253, 250, 238, 0.5);
   --nav-active-shadow: 0 2px 10px rgba(0, 0, 0, 0.076), 0 1px 6px rgba(0, 0, 0, 0.048);
   --nav-hover-bg: rgba(0, 0, 0, 0.03);
-  --nav-text-active: #121b23;
-  --nav-text-inactive: #728699;
+  --nav-text-active: #1c1a12;
+  --nav-text-inactive: #8a856a;
   --nav-pill-home: transparent;
   --nav-pill-about: transparent;
   --nav-pill-resume: transparent;
-  --hero-glow: rgba(247, 249, 251, 0.5);
+  --hero-glow: rgba(253, 250, 238, 0.5);
   --texture-opacity: 1;
-  --switcher-bg: rgba(247, 249, 251, 0.72);
+  --switcher-bg: rgba(253, 250, 238, 0.72);
   --switcher-hover: rgba(0, 0, 0, 0.05);
   --white: #ffffff;
   /* White mount around framed photos; goes dark-grey on the dark canvas. */
@@ -77,7 +77,7 @@ html:not([data-theme]),
   --content-wide: 924px;
   --content-text: 435px;
   --about-content: 390px;
-  --line-art-stroke: #36495b;
+  --line-art-stroke: #4a4634;
   --content-resume: 480px;
   --resume-paper: #ffffff;
   --resume-paper-border: rgba(0, 0, 0, 0.1);
@@ -115,26 +115,26 @@ html:not([data-theme]),
    spring, a warm brown for autumn); summer wears the plain light theme.
    (The texture palettes are set separately, in texture-block.js.) */
 [data-theme="spring"] {
-  --bg: #ffffff;
-  --note-halo: rgba(255, 255, 255, 0.95);
-  --text: #333f4d;
-  --text-body: #2b3542;
-  --text-muted: #586676;
-  --text-subtle: #3e4c5c;
-  --text-light: #818c98;
-  --text-secondary: #6b7683;
-  --text-nav: #3e4c5c;
-  --text-resume-header: #445161;
-  --surface: #ffffff;
-  --surface-muted: #ffffff;
-  --nav-bg: rgba(251, 250, 247, 0.62);
-  --theme-popover-bg: rgba(251, 250, 247, 0.48);
-  --nav-active-bg: rgba(251, 250, 247, 0.5);
-  --nav-text-active: #0c0f13;
-  --nav-text-inactive: #758291;
-  --hero-glow: rgba(251, 250, 247, 0.5);
-  --switcher-bg: rgba(251, 250, 247, 0.72);
-  --line-art-stroke: #3b3935;
+  --bg: #f7f9fb;
+  --note-halo: rgba(247, 249, 251, 0.95);
+  --text: #2f3f4f;
+  --text-body: #273543;
+  --text-muted: #4f6478;
+  --text-subtle: #3a4d60;
+  --text-light: #7c8fa2;
+  --text-secondary: #5f7386;
+  --text-nav: #3a4d60;
+  --text-resume-header: #3f5468;
+  --surface: #f9fbfd;
+  --surface-muted: #f9fbfd;
+  --nav-bg: rgba(247, 249, 251, 0.62);
+  --theme-popover-bg: rgba(247, 249, 251, 0.48);
+  --nav-active-bg: rgba(247, 249, 251, 0.5);
+  --nav-text-active: #121b23;
+  --nav-text-inactive: #728699;
+  --hero-glow: rgba(247, 249, 251, 0.5);
+  --switcher-bg: rgba(247, 249, 251, 0.72);
+  --line-art-stroke: #36495b;
 }
 
 [data-theme="autumn"] {
@@ -10870,8 +10870,8 @@ html body[data-page="home"] .work-column--snake .snake-status {
    it. Dark keeps its light highlight. */
 :root,
 [data-theme="normal"] {
-  --selection-bg: #cfe8c9;
-  --selection-color: #1f3323;
+  --selection-bg: #f3e6a8;
+  --selection-color: #3a3218;
 }
 
 [data-theme="spring"] {
@@ -16802,8 +16802,8 @@ html[data-theme="dark"] .pc-next-pill--card .pc-next-thumbs { background: none; 
   view-transition-name: theme-ring;
 }
 /* A touch more saturated than each season's page wash, so it reads. */
-html:not([data-theme]), html[data-theme="normal"] { --theme-edge: #d3e6f4; }
-html[data-theme="spring"] { --theme-edge: #f4ecc4; }
+html:not([data-theme]), html[data-theme="normal"] { --theme-edge: #f4ecc4; }
+html[data-theme="spring"] { --theme-edge: #d3e6f4; }
 html[data-theme="autumn"] { --theme-edge: #f7dcc2; }
 html[data-theme="dark"] { --theme-edge: #4b5667; }
 ::view-transition-group(theme-ring),
@@ -17132,7 +17132,7 @@ body[data-page="home"] .footer-orbit {
 /* A second role at the same company follows straight on: no rule between
    and no second mark, just the space where one would sit, so the titles
    stay aligned. */
-.contrib-row--same { padding-top: 4px; }
+.contrib-row--same { padding-top: 22px; }
 html body .contrib-logo.contrib-logo--blank,
 html[data-theme="dark"] body .contrib-logo.contrib-logo--blank {
   background: none;
@@ -21510,3 +21510,63 @@ html body.has-frame[data-page="project"] .pc-detail,
 html body.has-frame[data-page="project"] .pc-locked,
 html body.has-frame[data-page="project"] .pc-image-row,
 html body.has-frame[data-page="project"] .pc-polaroids { max-width: calc(min(880px, 100vw - 24px) - 48px); }
+/* Footer trio a touch right (Jessie still inside the footer's clip), dogs
+   a shade fainter than the portrait. */
+body[data-page="home"] .footer-portrait { right: -24px; }
+body[data-page="home"] .footer-portrait .footer-portrait-dog { opacity: 0.08; }
+/* Arriving from within the site: the frame is already in place, no settle. */
+html.frame-settled body.has-frame .page-frame { animation: none !important; }
+
+/* ── Frame morph between home and project ──────────────────────────────
+   Leaving: the frame eases toward the destination's width during the page
+   fade. Arriving: it starts at the previous page's width and eases to its
+   own, so the two halves read as one continuous resize. */
+@media (min-width: 641px) {
+  /* The resize happens once, on the arriving page only; the leaving page
+     keeps its width so the two halves never fight. */
+  html.frame-settled:not(.frame-from-home):not(.frame-from-project) body.has-frame .page-frame { animation: none !important; }
+  html.frame-from-home body.has-frame[data-page="project"] .page-frame {
+    animation: frameFromHome 0.6s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+  }
+  html.frame-from-project body.has-frame[data-page="home"] .page-frame {
+    animation: frameFromProject 0.6s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+  }
+  @keyframes frameFromHome { from { width: min(800px, calc(100vw - 24px)); } to { width: min(880px, calc(100vw - 24px)); } }
+  @keyframes frameFromProject { from { width: min(880px, calc(100vw - 24px)); } to { width: min(800px, calc(100vw - 24px)); } }
+}
+
+/* The surround grain is anchored to the edge each strip shares with the
+   frame, so it travels with the frame during the resize instead of
+   re-tiling. (No fixed attachment or layer promotion here: inside the
+   translated frame those made the strips flash during the morph.) */
+@media (min-width: 641px) {
+  body.has-frame .page-frame-side--left  { background-position: right top; }
+  body.has-frame .page-frame-side--right { background-position: left top; }
+  body.has-frame .page-frame-side--top    { background-position: 100vmax bottom; }
+  body.has-frame .page-frame-side--bottom { background-position: 100vmax top; }
+}
+/* Locale badge a touch lighter. */
+html body[data-page="home"] .home-board-top .locale-badge { color: color-mix(in srgb, var(--text-secondary, var(--text-muted)) 70%, var(--bg)); }
+
+/* The old rounded inset frame on project pages is retired. */
+html body .pc-back-frame,
+html body .pc-back-frame--leaving { display: none !important; }
+
+/* Experience dots a step smaller, kept on the same left edge. */
+body[data-page="home"] .contrib-logo--dots svg { width: 14px; height: 14px; }
+
+/* The footer's clip reaches a little past the column so Jessie, nudged
+   right, is not cut off; the clip still stops the trio adding page height. */
+body[data-page="home"] .site-footer { overflow-clip-margin: 32px; }
+
+/* The hand-drawn ring, arrow and label take the season's colour in summer
+   (a warm yellow) and autumn (a burnt orange); spring and winter stay white. */
+html:not([data-theme]) body[data-page="home"] .home-photo-ring,
+html:not([data-theme]) body[data-page="home"] .home-photo-arrow,
+html[data-theme="normal"] body[data-page="home"] .home-photo-ring,
+html[data-theme="normal"] body[data-page="home"] .home-photo-arrow { stroke: #f6d24a; }
+html:not([data-theme]) body[data-page="home"] .home-photo-label,
+html[data-theme="normal"] body[data-page="home"] .home-photo-label { fill: #f6d24a; }
+html[data-theme="autumn"] body[data-page="home"] .home-photo-ring,
+html[data-theme="autumn"] body[data-page="home"] .home-photo-arrow { stroke: #f08a3c; }
+html[data-theme="autumn"] body[data-page="home"] .home-photo-label { fill: #f08a3c; }
