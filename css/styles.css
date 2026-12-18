@@ -21570,3 +21570,22 @@ html[data-theme="normal"] body[data-page="home"] .home-photo-label { fill: #f6d2
 html[data-theme="autumn"] body[data-page="home"] .home-photo-ring,
 html[data-theme="autumn"] body[data-page="home"] .home-photo-arrow { stroke: #f08a3c; }
 html[data-theme="autumn"] body[data-page="home"] .home-photo-label { fill: #f08a3c; }
+
+/* About copy: the links sit in the same grey as the text around them and
+   keep their faint dotted underline so they still read as clickable; the
+   full ink only comes on hover. */
+html body[data-page="home"] .work-column--about .about-block-text .about-link {
+  color: inherit;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+}
+html body[data-page="home"] .work-column--about .about-block-text .about-link:hover {
+  color: var(--text);
+  text-decoration-color: var(--text);
+}
+html body[data-page="home"] .work-column--about .about-block-text .about-tool { color: inherit; font-weight: inherit; }
+
+
+/* About copy in a fixed blue-slate on the light themes (winter keeps its own). */
+html:not([data-theme="dark"]) body[data-page="home"] .work-column--about .about-block-text { color: #5f7386; }
+/* About: a little more air between the title, the prints and the copy. */
+body[data-page="home"] .about-prints { margin: 48px 0 12px; }
