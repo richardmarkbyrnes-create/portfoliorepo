@@ -21637,3 +21637,10 @@ body[data-page="home"] .footer-stamp {
   color: color-mix(in srgb, var(--text-secondary, var(--text-muted)) 70%, var(--bg));
 }
 body[data-page="home"] .site-footer .footer-stamp.animate-in { animation-delay: 0.75s !important; }
+
+/* Spring's prints match summer's: ungraded. (Summer is the default theme and
+   carries no data-theme attribute, so its grade rules never apply and the
+   hero polaroid and About prints show the plain photo.) */
+html[data-theme="spring"] body[data-page="home"] .home-photo img,
+html[data-theme="spring"] body[data-page="home"] .about-print-media { filter: none; }
+html[data-theme="spring"] body[data-page="home"] .home-photo-blur { filter: blur(7px); }
