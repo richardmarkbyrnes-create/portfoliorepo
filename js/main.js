@@ -2079,9 +2079,10 @@ function initThemeBurst() {
   return;
   // eslint-disable-next-line no-unreachable
   if (document.body.dataset.page !== 'project') return;
+  // A cup for the teas, a mug for Coffee and Black.
   const GLYPHS = {
-    coconut: '🥥', lemon: '🍋', lime: '🍈', peach: '🍑', watermelon: '🍉', mango: '🥭',
-    blueberry: '🫐', plum: '🍇', cherry: '🍒', blackberry: '●', normal: '●',
+    coconut: '🍵', lemon: '🍵', lime: '🍵', peach: '🍵', watermelon: '🍵', mango: '☕',
+    blueberry: '🍵', plum: '🍵', cherry: '🍵', blackberry: '☕', normal: '🍵',
   };
   // Listens in the capture phase so it runs before the theme is applied, and
   // stays quiet when the season picked is already the one in play.

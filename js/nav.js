@@ -1,171 +1,24 @@
 (function () {
-  // The site's themes are fruit colourways. Each id is the data-theme value
-  // the CSS token block keys off; `season` is the underlying season the
+  // The site's themes are colourways named after teas. Each id (the older
+  // fruit names, kept so stored picks and the CSS token blocks still match)
+  // is the data-theme value the CSS keys off; `season` is the underlying season the
   // landscape, stickers and dark-mode rules still run on (set as
   // data-season); `scheme` drives color-scheme. bg/fg/strong paint the
   // preview card in the menu.
   const THEMES = [
-    { id: 'coconut', label: 'Coconut', season: 'spring', scheme: 'light', bg: '#ffffff', fg: '#5c5c62', strong: '#121214' },
-    { id: 'lemon', label: 'Lemon', season: 'normal', scheme: 'light', bg: '#fff6c7', fg: '#857a2a', strong: '#3a3406' },
-    { id: 'lime', label: 'Lime', season: 'spring', scheme: 'light', bg: '#c9e265', fg: '#3f6a28', strong: '#10260a' },
-    { id: 'peach', label: 'Peach', season: 'autumn', scheme: 'light', bg: '#ffe3d0', fg: '#a55f40', strong: '#4a2110', accent: '#6f9a4a' },
-    { id: 'watermelon', label: 'Watermelon', season: 'spring', scheme: 'light', bg: '#ffd9df', fg: '#3b7a48', strong: '#1b4a24', accent: '#e8657a' },
-    { id: 'mango', label: 'Mango', season: 'dark', scheme: 'dark', bg: '#2a1a08', fg: '#c98a36', strong: '#ffd27e' },
-    { id: 'blueberry', label: 'Blueberry', season: 'dark', scheme: 'dark', bg: '#1e2f80', fg: '#a9b6ee', strong: '#ffffff' },
-    { id: 'plum', label: 'Plum', season: 'dark', scheme: 'dark', bg: '#2a1b3d', fg: '#b3a0c9', strong: '#faf5ff' },
-    { id: 'cherry', label: 'Cherry', season: 'dark', scheme: 'dark', bg: '#5a1a2e', fg: '#d4a3b2', strong: '#fff7f9' },
-    { id: 'blackberry', label: 'Blackberry', season: 'dark', scheme: 'dark', bg: '#141216', fg: '#a59fab', strong: '#f9f7fb', accent: '#6f9a7c' },
+    { id: 'coconut', label: 'Jasmine', season: 'spring', scheme: 'light', bg: '#fbf9f3', fg: '#666a72', strong: '#1a1918' },
+    { id: 'lemon', label: 'Chamomile', season: 'normal', scheme: 'light', bg: '#f7ebbd', fg: '#846e36', strong: '#3e310d' },
+    { id: 'lime', label: 'Matcha', season: 'spring', scheme: 'light', bg: '#bdd083', fg: '#496e37', strong: '#193013' },
+    { id: 'peach', label: 'Chai', season: 'autumn', scheme: 'light', bg: '#eedac2', fg: '#956444', strong: '#3c2212' },
+    { id: 'watermelon', label: 'Hibiscus', season: 'spring', scheme: 'light', bg: '#f5cdd6', fg: '#974261', strong: '#69203c' },
+    { id: 'mango', label: 'Coffee', season: 'dark', scheme: 'dark', bg: '#3b2416', fg: '#d1ae8a', strong: '#faefdf' },
+    { id: 'blueberry', label: 'Earl Grey', season: 'dark', scheme: 'dark', bg: '#2a3556', fg: '#a9b5e3', strong: '#ffffff' },
+    { id: 'plum', label: 'Lavender', season: 'dark', scheme: 'dark', bg: '#3a2e5c', fg: '#b2a6cd', strong: '#ffffff' },
+    { id: 'cherry', label: 'Rooibos', season: 'dark', scheme: 'dark', bg: '#6e2a1e', fg: '#d4ae9a', strong: '#fff5ee' },
+    { id: 'blackberry', label: 'Black', season: 'dark', scheme: 'dark', bg: '#141213', fg: '#a8a09e', strong: '#f9f6f5' },
   ];
 
-  // Each fruit as a little dot-matrix drawing for its preview card, in the
-  // footer stickers' notation: '#' is a dot in the card's strong colour,
-  // 'o' a dot in its accent (or, failing that, its text colour), '.' empty.
-  const FRUIT_ART = {
-    coconut: [
-      '...#####...',
-      '..#######..',
-      '.#########.',
-      '.###.#.###.',
-      '###########',
-      '#####.#####',
-      '###########',
-      '.#########.',
-      '.#########.',
-      '..#######..',
-      '...#####...',
-    ],
-    lemon: [
-      '...........',
-      '...........',
-      '..#######..',
-      '.#oo######.',
-      '#o#########',
-      '###########',
-      '###########',
-      '.#########.',
-      '..#######..',
-      '...........',
-      '...........',
-    ],
-    lime: [
-      '...#####...',
-      '..#oo.oo#..',
-      '.#ooo.ooo#.',
-      '#oooo.oooo#',
-      '#oooo.oooo#',
-      '#.........#',
-      '#oooo.oooo#',
-      '#oooo.oooo#',
-      '.#ooo.ooo#.',
-      '..#oo.oo#..',
-      '...#####...',
-    ],
-    peach: [
-      '......ooo..',
-      '.....oo....',
-      '..###o###..',
-      '.####.####.',
-      '###########',
-      '###########',
-      '###########',
-      '.#########.',
-      '.#########.',
-      '..#######..',
-      '...#####...',
-    ],
-    watermelon: [
-      '...........',
-      '...........',
-      'ooooooooooo',
-      '#oo#ooo#oo#',
-      '#ooooooooo#',
-      '.#oo#o#oo#.',
-      '.#ooooooo#.',
-      '..#oo#oo#..',
-      '...#ooo#...',
-      '....###....',
-      '...........',
-    ],
-    mango: [
-      '..#........',
-      '...##......',
-      '...#####...',
-      '..#######..',
-      '.#########.',
-      '.##########',
-      '..#########',
-      '...########',
-      '....######.',
-      '......###..',
-      '...........',
-    ],
-    blueberry: [
-      '...#####...',
-      '..#.###.#..',
-      '.##.#.#.##.',
-      '###.....###',
-      '####.#.####',
-      '###########',
-      '###########',
-      '.#########.',
-      '.#########.',
-      '..#######..',
-      '...#####...',
-    ],
-    plum: [
-      '.....o.....',
-      '.....o.....',
-      '...##.##...',
-      '..###.###..',
-      '.#########.',
-      '###########',
-      '###########',
-      '###########',
-      '.#########.',
-      '..#######..',
-      '...#####...',
-    ],
-    cherry: [
-      '.....o.....',
-      '....o.o....',
-      '...o...o...',
-      '..o.....o..',
-      '.###...###.',
-      '#####.#####',
-      '#####.#####',
-      '#####.#####',
-      '.###...###.',
-      '...........',
-      '...........',
-    ],
-    blackberry: [
-      '....o.o....',
-      '...#.#.#...',
-      '..#.#.#.#..',
-      '.#.#.#.#.#.',
-      '..#.#.#.#..',
-      '.#.#.#.#.#.',
-      '..#.#.#.#..',
-      '...#.#.#...',
-      '....#.#....',
-      '.....#.....',
-      '...........',
-    ],
-  };
-
-  // The dots as an SVG: one circle per cell, so the drawing reads as a
-  // dot-matrix print rather than pixel art.
-  function fruitDots(art, strong, accent) {
-    const rows = art.length;
-    const cols = art[0].length;
-    const dots = [];
-    art.forEach((row, y) => [...row].forEach((c, x) => {
-      if (c === '.') return;
-      dots.push(`<circle cx="${x + 0.5}" cy="${y + 0.5}" r="0.36" fill="${c === '#' ? strong : accent}"/>`);
-    }));
-    return `<svg class="theme-card-fruit" viewBox="0 0 ${cols} ${rows}" aria-hidden="true">${dots.join('')}</svg>`;
-  }
-  // Older visitors have a season stored; carry them to the nearest fruit.
+  // Older visitors have a season stored; carry them to the nearest theme.
   const LEGACY_THEMES = { spring: 'coconut', normal: 'lemon', autumn: 'peach', dark: 'blackberry' };
 
   const THEME_STORAGE_KEY = 'portfolio-theme';
@@ -206,7 +59,7 @@
   function getStoredTheme() {
     const stored = localStorage.getItem(THEME_STORAGE_KEY);
     if (LEGACY_THEMES[stored]) return LEGACY_THEMES[stored];
-    // Coconut for anyone who hasn't picked a theme yet.
+    // Jasmine (white) for anyone who hasn't picked a theme yet.
     return THEMES.some((theme) => theme.id === stored) ? stored : 'coconut';
   }
 
@@ -223,7 +76,7 @@
   }
 
   // The theme switcher: the button shows a two-tone chip of the current
-  // colourway and opens a glass panel of preview cards, one per fruit, each
+  // colourway and opens a glass panel of preview cards, one per theme, each
   // painted in its own colours with a miniature of the hero line (hover on
   // a pointer, click or tap anywhere). Picking one is handled in main.js
   // (site-theme-select), which runs the reveal.
@@ -232,7 +85,7 @@
     return `
       <div class="nav-theme" id="nav-theme">
         <button class="nav-icon-btn nav-label-btn theme-toggle" id="theme-toggle" type="button" aria-label="Change theme" aria-haspopup="dialog" aria-expanded="false" aria-controls="nav-theme-menu">
-          <span class="theme-toggle-icons theme-toggle-chip" aria-hidden="true"></span>
+          <span class="theme-toggle-icons theme-toggle-chip" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           <span class="nav-btn-label" id="theme-toggle-label">${(THEMES.find((t) => t.id === current) || THEMES[0]).label}</span>
         </button>
       </div>
@@ -246,7 +99,7 @@
     const current = getStoredTheme();
     const options = THEMES.map((t, i) => `
           <button class="season-option theme-card${t.id === current ? ' is-active' : ''}" type="button" role="radio" aria-checked="${t.id === current}" aria-label="${t.label}" data-theme-id="${t.id}" style="--i:${i};--card-bg:${t.bg};--card-fg:${t.fg};--card-strong:${t.strong}">
-            <span class="theme-card-preview" aria-hidden="true">${FRUIT_ART[t.id] ? fruitDots(FRUIT_ART[t.id], t.strong, t.accent || t.fg) : ''}</span>
+            <span class="theme-card-preview" aria-hidden="true"><i class="theme-card-dot theme-card-dot--strong"></i><i class="theme-card-dot theme-card-dot--strong"></i><i class="theme-card-dot"></i><i class="theme-card-dot"></i></span>
             <span class="theme-card-name" aria-hidden="true">${t.label}</span>
           </button>`).join('');
     return `
