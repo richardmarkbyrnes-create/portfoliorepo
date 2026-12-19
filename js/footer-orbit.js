@@ -39,7 +39,7 @@
     dark: { sun: '#e9e9ec', moon: true, glow: '#4c4c53', ground: '#3e4654', rim: '#8793a6', sky: ['#2b2b2f', '#232326', '#1c1c1f', '#161618'] },
   };
   const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
-  const themeId = () => document.documentElement.getAttribute('data-theme') || 'normal';
+  const themeId = () => document.documentElement.getAttribute('data-season') || 'normal';
   const toPal = (s) => ({
     sun: hex(s.sun), glow: hex(s.glow), ground: hex(s.ground), rim: hex(s.rim), sky: s.sky.map(hex), moon: s.moon ? 1 : 0,
   });
@@ -498,7 +498,7 @@
     const dirn = ORDER.indexOf(next) >= ORDER.indexOf(seasonId) ? 1 : -1;
     sweep = { from, to: target, dir: dirn, start: performance.now() };
     seasonId = next;
-  }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-season'] });
 
   // The sun follows the pointer over the block (fine pointers only).
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce) {

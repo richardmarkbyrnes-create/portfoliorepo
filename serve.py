@@ -353,7 +353,7 @@ class DeckHandler(SimpleHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    port = 8080
+    port = int(os.environ.get("PORT", "8080"))
     server = HTTPServer(("localhost", port), DeckHandler)
     print(f"Serving at http://localhost:{port} (cache disabled, deck editing on)")
     server.serve_forever()

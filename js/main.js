@@ -1,11 +1,12 @@
-const { THEMES, THEME_STORAGE_KEY, getStoredTheme } = window.SiteNav;
+const { THEMES, THEME_STORAGE_KEY, getStoredTheme, getTheme } = window.SiteNav;
 
 function applyTheme(themeId) {
-  if (themeId === 'normal') {
-    document.documentElement.removeAttribute('data-theme');
-  } else {
-    document.documentElement.setAttribute('data-theme', themeId);
-  }
+  const theme = getTheme(themeId);
+  themeId = theme.id;
+  // The fruit picks the colour tokens; its season drives the landscape,
+  // stickers and the dark-mode rules.
+  document.documentElement.setAttribute('data-theme', themeId);
+  document.documentElement.setAttribute('data-season', theme.season);
   localStorage.setItem(THEME_STORAGE_KEY, themeId);
 
   document.querySelectorAll('.theme-option, .season-option, .pc-menu-swatch').forEach((button) => {
@@ -13,15 +14,15 @@ function applyTheme(themeId) {
     // theme's colours from the CSS.
     const isActive = (button.dataset.themeId || button.dataset.theme) === themeId;
     button.classList.toggle('is-active', isActive);
-    button.setAttribute(button.getAttribute('role') === 'menuitemradio' ? 'aria-checked' : 'aria-selected', isActive ? 'true' : 'false');
+    const role = button.getAttribute('role');
+    button.setAttribute(role === 'menuitemradio' || role === 'radio' ? 'aria-checked' : 'aria-selected', isActive ? 'true' : 'false');
   });
   // The season's name beside the toggle icon, retyped: the old name is
   // deleted a character at a time, then the new one typed in.
   const label = document.getElementById('theme-toggle-label');
   const match = THEMES.find((theme) => theme.id === themeId);
   if (label && match) retypeLabel(label, match.label);
-  // Light text scheme for the three light seasons, dark for winter.
-  document.documentElement.style.colorScheme = themeId === 'dark' ? 'dark' : 'light';
+  document.documentElement.style.colorScheme = theme.scheme === 'dark' ? 'dark' : 'light';
   // The head script pins the page colour inline before first paint; keep it
   // in step with the theme, or the old colour shows past the end of the page.
   const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
@@ -172,7 +173,7 @@ function initThemeSwitcher() {
     playTapAnimation(toggle.querySelector('.theme-toggle-icons'), 'is-tapped');
     const season = (window.SiteNav?.THEMES || []).find((t) => t.id === id);
     status.textContent = '';
-    setTimeout(() => { status.textContent = `Season: ${season ? season.label : id}`; }, 50);
+    setTimeout(() => { status.textContent = `Theme: ${season ? season.label : id}`; }, 50);
   });
 }
 
@@ -2078,7 +2079,10 @@ function initThemeBurst() {
   return;
   // eslint-disable-next-line no-unreachable
   if (document.body.dataset.page !== 'project') return;
-  const GLYPHS = { spring: '✿', normal: '☀', autumn: '❦', dark: '❄' };
+  const GLYPHS = {
+    coconut: '🥥', lemon: '🍋', lime: '🍈', peach: '🍑', watermelon: '🍉', mango: '🥭',
+    blueberry: '🫐', plum: '🍇', cherry: '🍒', blackberry: '●', normal: '●',
+  };
   // Listens in the capture phase so it runs before the theme is applied, and
   // stays quiet when the season picked is already the one in play.
   document.addEventListener('site-theme-select', (event) => {
