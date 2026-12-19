@@ -1,30 +1,31 @@
 (function () {
   var THEME_KEY = 'portfolio-theme';
-  var BG = {
-    normal: '#fdfaee',
-    dark: '#151516',
-    spring: '#f7f9fb',
-    autumn: '#fcf7ef',
-    'pastel-blue': '#e8f4fc',
-    'pastel-pink': '#fce8f0',
-    'pastel-yellow': '#fcf6e8',
-    'pastel-green': '#e8fbf0',
+  // Mirrors THEMES in nav.js: page colour and the season each fruit runs
+  // on (the landscape, stickers and dark-mode rules key off data-season).
+  var FRUITS = {
+    coconut: { bg: '#ffffff', season: 'spring' },
+    lemon: { bg: '#fff6c7', season: 'normal' },
+    lime: { bg: '#c9e265', season: 'spring' },
+    peach: { bg: '#ffe3d0', season: 'autumn' },
+    watermelon: { bg: '#ffd9df', season: 'spring' },
+    mango: { bg: '#2a1a08', season: 'dark' },
+    blueberry: { bg: '#1e2f80', season: 'dark' },
+    plum: { bg: '#2a1b3d', season: 'dark' },
+    cherry: { bg: '#5a1a2e', season: 'dark' },
+    blackberry: { bg: '#141216', season: 'dark' },
   };
+  var LEGACY = { spring: 'coconut', normal: 'lemon', autumn: 'peach', dark: 'blackberry' };
 
   function applyStoredTheme() {
-    // Spring is the default season for a first visit.
-    var theme = localStorage.getItem(THEME_KEY) || 'spring';
+    var stored = localStorage.getItem(THEME_KEY);
+    var theme = LEGACY[stored] || (FRUITS[stored] ? stored : 'coconut');
     var root = document.documentElement;
+    var fruit = FRUITS[theme];
 
-    if (theme !== 'normal') {
-      root.setAttribute('data-theme', theme);
-    } else {
-      root.removeAttribute('data-theme');
-    }
-
-    var bg = BG[theme] || BG.normal;
-    root.style.backgroundColor = bg;
-    root.style.colorScheme = theme === 'dark' ? 'dark' : 'light';
+    root.setAttribute('data-theme', theme);
+    root.setAttribute('data-season', fruit.season);
+    root.style.backgroundColor = fruit.bg;
+    root.style.colorScheme = fruit.season === 'dark' ? 'dark' : 'light';
   }
 
   applyStoredTheme();

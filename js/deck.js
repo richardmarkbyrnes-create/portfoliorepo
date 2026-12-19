@@ -57,8 +57,8 @@
   const THEME_KEY = 'deck-theme';
 
   function applyTheme(dark) {
-    if (dark) document.documentElement.setAttribute('data-theme', 'dark');
-    else document.documentElement.removeAttribute('data-theme');
+    if (dark) { document.documentElement.setAttribute('data-theme', 'dark'); document.documentElement.setAttribute('data-season', 'dark'); }
+    else { document.documentElement.removeAttribute('data-theme'); document.documentElement.removeAttribute('data-season'); }
   }
 
   let dark = false;

@@ -257,11 +257,11 @@
   };
 
   function kindColorsForTheme() {
-    return document.documentElement.getAttribute('data-theme') === 'dark' ? DARK_KIND_COLORS : null;
+    return document.documentElement.getAttribute('data-season') === 'dark' ? DARK_KIND_COLORS : null;
   }
 
   function paletteForTheme() {
-    const theme = document.documentElement.getAttribute('data-theme');
+    const theme = document.documentElement.getAttribute('data-season');
     if (!theme || theme === 'normal') return GRAY_PALETTE;
     return THEME_PALETTES[theme] || PASTEL_COLORS;
   }
@@ -553,7 +553,7 @@
       const burstAmt = burstFactor(now);
       // The top band reads louder on the dark canvas than the light one, so it
       // is dimmed a little there (the bottom band, already faded, is left be).
-      const themeDim = !flipY && document.documentElement.getAttribute('data-theme') === 'dark' ? 0.65 : 1;
+      const themeDim = !flipY && document.documentElement.getAttribute('data-season') === 'dark' ? 0.65 : 1;
       // The band closing each project page sits under the docked next-project
       // pill, so it stays quieter than the home page's.
       const sectionDim = section.classList.contains('pc-bottom-ascii') ? 0.6 : 1;
@@ -793,7 +793,7 @@
 
     themeObserver.observe(document.documentElement, {
       attributes: true,
-      attributeFilter: ['data-theme'],
+      attributeFilter: ['data-season'],
     });
 
     if (flipY && 'IntersectionObserver' in window) {

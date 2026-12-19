@@ -824,7 +824,7 @@ body[data-deck-slide="1"] .intro-glow {
 
 /* The dark canvas needs less of it — the same wash reads much stronger against
    near-black than it does on the paper. */
-html[data-theme="dark"] body[data-deck-slide="1"] .intro-glow {
+html[data-season="dark"] body[data-deck-slide="1"] .intro-glow {
   opacity: 0.75;
 }
 
@@ -880,11 +880,11 @@ body[data-deck-slide="1"] .cradle-mark--corner {
   filter: invert(1);
 }
 
-html[data-theme="dark"] .cradle-mark--corner:not(.cradle-mark--mono) {
+html[data-season="dark"] .cradle-mark--corner:not(.cradle-mark--mono) {
   display: none;
 }
 
-html[data-theme="dark"] .cradle-mark--mono {
+html[data-season="dark"] .cradle-mark--mono {
   display: block;
 }
 
@@ -901,7 +901,7 @@ html[data-theme="dark"] .cradle-mark--mono {
   opacity: 0.15;
 }
 
-html[data-theme="dark"] .cradle-mark--corner.cradle-mark--bw {
+html[data-season="dark"] .cradle-mark--corner.cradle-mark--bw {
   display: block;
   filter: invert(1);
 }
@@ -1340,7 +1340,7 @@ body.deck-is-resizing {
    paper rather than carrying a cream rectangle of its own. On the dark canvas
    black ink would disappear, so it inverts to white — the same one-asset trick
    the mono corner mark uses. */
-[data-theme="dark"] .slide-side-art[src*="unplugged"] {
+[data-season="dark"] .slide-side-art[src*="unplugged"] {
   filter: invert(1);
 }
 
@@ -1599,11 +1599,11 @@ body.deck-is-editing [contenteditable="true"]:empty::before {
   display: none;
 }
 
-[data-theme="dark"] .slide-diagram--light {
+[data-season="dark"] .slide-diagram--light {
   display: none;
 }
 
-[data-theme="dark"] .slide-diagram--dark {
+[data-season="dark"] .slide-diagram--dark {
   display: block;
 }
 
@@ -1735,7 +1735,7 @@ body.deck-is-editing [contenteditable="true"]:empty::before {
 
 /* Black ink on transparent, so it disappears against the dark canvas without
    being flipped. */
-[data-theme="dark"] .slide-riser {
+[data-season="dark"] .slide-riser {
   filter: invert(1);
 }
 
@@ -1841,7 +1841,7 @@ body.deck-is-editing [contenteditable="true"]:empty::before {
   margin-bottom: 22px;
 }
 
-[data-theme="dark"] .slide-panel-art {
+[data-season="dark"] .slide-panel-art {
   filter: invert(1);
 }
 

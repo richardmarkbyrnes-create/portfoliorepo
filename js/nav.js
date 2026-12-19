@@ -1,13 +1,172 @@
 (function () {
-  // The four seasons are the site's themes. Summer is the plain light theme
-  // ('normal') and winter the dark one ('dark'); spring and autumn are light
-  // with a tint. The ids stay the data-theme values the CSS keys off.
+  // The site's themes are fruit colourways. Each id is the data-theme value
+  // the CSS token block keys off; `season` is the underlying season the
+  // landscape, stickers and dark-mode rules still run on (set as
+  // data-season); `scheme` drives color-scheme. bg/fg/strong paint the
+  // preview card in the menu.
   const THEMES = [
-    { id: 'spring', label: 'Spring', short: 'Spring' },
-    { id: 'normal', label: 'Summer', short: 'Summer' },
-    { id: 'autumn', label: 'Autumn', short: 'Autumn' },
-    { id: 'dark', label: 'Winter', short: 'Winter' },
+    { id: 'coconut', label: 'Coconut', season: 'spring', scheme: 'light', bg: '#ffffff', fg: '#5c5c62', strong: '#121214' },
+    { id: 'lemon', label: 'Lemon', season: 'normal', scheme: 'light', bg: '#fff6c7', fg: '#857a2a', strong: '#3a3406' },
+    { id: 'lime', label: 'Lime', season: 'spring', scheme: 'light', bg: '#c9e265', fg: '#3f6a28', strong: '#10260a' },
+    { id: 'peach', label: 'Peach', season: 'autumn', scheme: 'light', bg: '#ffe3d0', fg: '#a55f40', strong: '#4a2110', accent: '#6f9a4a' },
+    { id: 'watermelon', label: 'Watermelon', season: 'spring', scheme: 'light', bg: '#ffd9df', fg: '#3b7a48', strong: '#1b4a24', accent: '#e8657a' },
+    { id: 'mango', label: 'Mango', season: 'dark', scheme: 'dark', bg: '#2a1a08', fg: '#c98a36', strong: '#ffd27e' },
+    { id: 'blueberry', label: 'Blueberry', season: 'dark', scheme: 'dark', bg: '#1e2f80', fg: '#a9b6ee', strong: '#ffffff' },
+    { id: 'plum', label: 'Plum', season: 'dark', scheme: 'dark', bg: '#2a1b3d', fg: '#b3a0c9', strong: '#faf5ff' },
+    { id: 'cherry', label: 'Cherry', season: 'dark', scheme: 'dark', bg: '#5a1a2e', fg: '#d4a3b2', strong: '#fff7f9' },
+    { id: 'blackberry', label: 'Blackberry', season: 'dark', scheme: 'dark', bg: '#141216', fg: '#a59fab', strong: '#f9f7fb', accent: '#6f9a7c' },
   ];
+
+  // Each fruit as a little dot-matrix drawing for its preview card, in the
+  // footer stickers' notation: '#' is a dot in the card's strong colour,
+  // 'o' a dot in its accent (or, failing that, its text colour), '.' empty.
+  const FRUIT_ART = {
+    coconut: [
+      '...#####...',
+      '..#######..',
+      '.#########.',
+      '.###.#.###.',
+      '###########',
+      '#####.#####',
+      '###########',
+      '.#########.',
+      '.#########.',
+      '..#######..',
+      '...#####...',
+    ],
+    lemon: [
+      '...........',
+      '...........',
+      '..#######..',
+      '.#oo######.',
+      '#o#########',
+      '###########',
+      '###########',
+      '.#########.',
+      '..#######..',
+      '...........',
+      '...........',
+    ],
+    lime: [
+      '...#####...',
+      '..#oo.oo#..',
+      '.#ooo.ooo#.',
+      '#oooo.oooo#',
+      '#oooo.oooo#',
+      '#.........#',
+      '#oooo.oooo#',
+      '#oooo.oooo#',
+      '.#ooo.ooo#.',
+      '..#oo.oo#..',
+      '...#####...',
+    ],
+    peach: [
+      '......ooo..',
+      '.....oo....',
+      '..###o###..',
+      '.####.####.',
+      '###########',
+      '###########',
+      '###########',
+      '.#########.',
+      '.#########.',
+      '..#######..',
+      '...#####...',
+    ],
+    watermelon: [
+      '...........',
+      '...........',
+      'ooooooooooo',
+      '#oo#ooo#oo#',
+      '#ooooooooo#',
+      '.#oo#o#oo#.',
+      '.#ooooooo#.',
+      '..#oo#oo#..',
+      '...#ooo#...',
+      '....###....',
+      '...........',
+    ],
+    mango: [
+      '..#........',
+      '...##......',
+      '...#####...',
+      '..#######..',
+      '.#########.',
+      '.##########',
+      '..#########',
+      '...########',
+      '....######.',
+      '......###..',
+      '...........',
+    ],
+    blueberry: [
+      '...#####...',
+      '..#.###.#..',
+      '.##.#.#.##.',
+      '###.....###',
+      '####.#.####',
+      '###########',
+      '###########',
+      '.#########.',
+      '.#########.',
+      '..#######..',
+      '...#####...',
+    ],
+    plum: [
+      '.....o.....',
+      '.....o.....',
+      '...##.##...',
+      '..###.###..',
+      '.#########.',
+      '###########',
+      '###########',
+      '###########',
+      '.#########.',
+      '..#######..',
+      '...#####...',
+    ],
+    cherry: [
+      '.....o.....',
+      '....o.o....',
+      '...o...o...',
+      '..o.....o..',
+      '.###...###.',
+      '#####.#####',
+      '#####.#####',
+      '#####.#####',
+      '.###...###.',
+      '...........',
+      '...........',
+    ],
+    blackberry: [
+      '....o.o....',
+      '...#.#.#...',
+      '..#.#.#.#..',
+      '.#.#.#.#.#.',
+      '..#.#.#.#..',
+      '.#.#.#.#.#.',
+      '..#.#.#.#..',
+      '...#.#.#...',
+      '....#.#....',
+      '.....#.....',
+      '...........',
+    ],
+  };
+
+  // The dots as an SVG: one circle per cell, so the drawing reads as a
+  // dot-matrix print rather than pixel art.
+  function fruitDots(art, strong, accent) {
+    const rows = art.length;
+    const cols = art[0].length;
+    const dots = [];
+    art.forEach((row, y) => [...row].forEach((c, x) => {
+      if (c === '.') return;
+      dots.push(`<circle cx="${x + 0.5}" cy="${y + 0.5}" r="0.36" fill="${c === '#' ? strong : accent}"/>`);
+    }));
+    return `<svg class="theme-card-fruit" viewBox="0 0 ${cols} ${rows}" aria-hidden="true">${dots.join('')}</svg>`;
+  }
+  // Older visitors have a season stored; carry them to the nearest fruit.
+  const LEGACY_THEMES = { spring: 'coconut', normal: 'lemon', autumn: 'peach', dark: 'blackberry' };
 
   const THEME_STORAGE_KEY = 'portfolio-theme';
 
@@ -46,8 +205,9 @@
 
   function getStoredTheme() {
     const stored = localStorage.getItem(THEME_STORAGE_KEY);
-    // Spring for anyone who hasn't picked a season yet.
-    return THEMES.some((theme) => theme.id === stored) ? stored : 'spring';
+    if (LEGACY_THEMES[stored]) return LEGACY_THEMES[stored];
+    // Coconut for anyone who hasn't picked a theme yet.
+    return THEMES.some((theme) => theme.id === stored) ? stored : 'coconut';
   }
 
   // Menu icons, one per season (the sun and moon double as summer and winter).
@@ -62,29 +222,39 @@
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
 
-  // The season switcher: the button shows the current season's icon and
-  // opens a small glass menu of all four (hover on a pointer, click or tap
-  // anywhere). Picking one is handled in main.js (site-theme-select), which
-  // runs the reveal.
+  // The theme switcher: the button shows a two-tone chip of the current
+  // colourway and opens a glass panel of preview cards, one per fruit, each
+  // painted in its own colours with a miniature of the hero line (hover on
+  // a pointer, click or tap anywhere). Picking one is handled in main.js
+  // (site-theme-select), which runs the reveal.
   function renderThemeSwitcher() {
     const current = getStoredTheme();
-    const options = THEMES.map((t) => `
-            <button class="nav-contact-item season-option${t.id === current ? ' is-active' : ''}" type="button" role="menuitemradio" aria-checked="${t.id === current}" data-theme-id="${t.id}">
-              <span class="nav-icon">${OPTION_ICONS[t.id]}</span><span>${t.label}</span>
-            </button>`).join('');
     return `
       <div class="nav-theme" id="nav-theme">
-        <button class="nav-icon-btn nav-label-btn theme-toggle" id="theme-toggle" type="button" aria-label="Change season" aria-haspopup="true" aria-expanded="false" aria-controls="nav-theme-menu">
-          <span class="theme-toggle-icons" aria-hidden="true">
-            ${SPRING_ICON}
-            ${SUN_LINE_ICON.replace('<svg ', '<svg class="theme-toggle-sun" ')}
-            ${AUTUMN_ICON}
-            ${SNOW_ICON.replace('<svg ', '<svg class="theme-toggle-moon" ')}
-          </span>
-          <span class="nav-btn-label" id="theme-toggle-label">${(THEMES.find((t) => t.id === current) || THEMES[1]).label}</span>
+        <button class="nav-icon-btn nav-label-btn theme-toggle" id="theme-toggle" type="button" aria-label="Change theme" aria-haspopup="dialog" aria-expanded="false" aria-controls="nav-theme-menu">
+          <span class="theme-toggle-icons theme-toggle-chip" aria-hidden="true"></span>
+          <span class="nav-btn-label" id="theme-toggle-label">${(THEMES.find((t) => t.id === current) || THEMES[0]).label}</span>
         </button>
-        <div class="nav-contact-menu nav-theme-menu" id="nav-theme-menu">
-          <div class="nav-contact-panel" role="menu" aria-label="Season">${options}
+      </div>
+    `;
+  }
+
+  // The picker itself: a sheet that rises from the foot of the window with
+  // the fruit cards in one scrolling row, behind a dimmed backdrop. It lives
+  // at the end of <body> so no frame or toolbar stacking gets in its way.
+  function renderThemeSheet() {
+    const current = getStoredTheme();
+    const options = THEMES.map((t, i) => `
+          <button class="season-option theme-card${t.id === current ? ' is-active' : ''}" type="button" role="radio" aria-checked="${t.id === current}" aria-label="${t.label}" data-theme-id="${t.id}" style="--i:${i};--card-bg:${t.bg};--card-fg:${t.fg};--card-strong:${t.strong}">
+            <span class="theme-card-preview" aria-hidden="true">${FRUIT_ART[t.id] ? fruitDots(FRUIT_ART[t.id], t.strong, t.accent || t.fg) : ''}</span>
+            <span class="theme-card-name" aria-hidden="true">${t.label}</span>
+          </button>`).join('');
+    return `
+      <div class="theme-sheet" id="nav-theme-menu" role="dialog" aria-modal="true" aria-label="Pick a theme" aria-hidden="true">
+        <div class="theme-sheet-backdrop" data-theme-sheet-close></div>
+        <div class="theme-sheet-panel">
+          <span class="theme-sheet-handle" aria-hidden="true"></span>
+          <div class="theme-cards nav-theme-menu" role="radiogroup" aria-label="Theme">${options}
           </div>
         </div>
       </div>
@@ -129,53 +299,86 @@
     });
   }
 
+  // The theme button opens the sheet; it closes on a tap on the backdrop
+  // or Escape. Arrow keys walk the cards and
+  // Tab stays inside the sheet while it's open.
   function initThemeMenu() {
     const wrap = document.getElementById('nav-theme');
     const btn = document.getElementById('theme-toggle');
     if (!wrap || !btn) return;
-    const setOpen = (open) => {
+    document.body.insertAdjacentHTML('beforeend', renderThemeSheet());
+    const sheet = document.getElementById('nav-theme-menu');
+    if (!sheet) return;
+    const cards = () => [...sheet.querySelectorAll('.season-option')];
+    const isOpen = () => sheet.classList.contains('is-open');
+
+    const setOpen = (open, { focus = true } = {}) => {
+      if (open === isOpen()) return;
+      sheet.classList.toggle('is-open', open);
+      sheet.setAttribute('aria-hidden', String(!open));
       wrap.classList.toggle('is-open', open);
       btn.setAttribute('aria-expanded', String(open));
+      document.body.classList.toggle('theme-sheet-open', open);
+      if (open) {
+        const active = sheet.querySelector('.season-option.is-active') || cards()[0];
+        if (active) {
+          active.scrollIntoView({ inline: 'center', block: 'nearest' });
+          if (focus) active.focus({ preventScroll: true });
+        }
+      } else if (focus) {
+        btn.focus();
+      }
     };
-    wireMenuKeys(wrap, btn, '.season-option', setOpen);
-    // With a mouse the menu is hover-only: a click doesn't latch it open
-    // (and the button gives up focus, or :focus would hold it). Keyboard
-    // presses (detail 0) and touch screens still toggle it.
-    const hoverOnly = window.matchMedia('(hover: hover) and (pointer: fine)');
+
     btn.addEventListener('click', (event) => {
       event.stopPropagation();
-      if (hoverOnly.matches && event.detail > 0) {
-        btn.blur();
-        return;
-      }
-      setOpen(!wrap.classList.contains('is-open'));
+      setOpen(!isOpen(), { focus: event.detail === 0 });
     });
-    wrap.querySelectorAll('.season-option').forEach((opt) => {
+
+    sheet.querySelectorAll('[data-theme-sheet-close]').forEach((el) => {
+      el.addEventListener('click', () => setOpen(false));
+    });
+
+    cards().forEach((opt) => {
       opt.addEventListener('click', (event) => {
         event.stopPropagation();
-        setOpen(false);
-        // Close the hover-open state too until the pointer comes back.
-        wrap.classList.add('is-picked');
-        // A keyboard pick hands focus back to the button; a mouse pick drops
-        // it (or :focus-within would hold the menu open under the pointer).
-        if (event.detail === 0) {
-          wrap.classList.add('is-dismissed');
-          btn.focus();
-        } else {
-          opt.blur();
-        }
+        cards().forEach((o) => {
+          const on = o === opt;
+          o.classList.toggle('is-active', on);
+          o.setAttribute('aria-checked', String(on));
+        });
         document.dispatchEvent(new CustomEvent('site-theme-select', { detail: { id: opt.dataset.themeId, origin: btn } }));
+        // The tray stays up after a pick, so themes can be tried in turn;
+        // it closes on the backdrop or Escape.
       });
     });
-    wrap.addEventListener('pointerleave', () => wrap.classList.remove('is-picked'));
-    document.addEventListener('click', (event) => {
-      if (!wrap.contains(event.target)) setOpen(false);
+
+    sheet.addEventListener('keydown', (event) => {
+      const list = cards();
+      const i = list.indexOf(document.activeElement);
+      let next = null;
+      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = i < 0 ? list[0] : list[(i + 1) % list.length];
+      else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = i < 0 ? list[list.length - 1] : list[(i - 1 + list.length) % list.length];
+      else if (event.key === 'Home') next = list[0];
+      else if (event.key === 'End') next = list[list.length - 1];
+      else if (event.key === 'Tab') {
+        const focusable = [...sheet.querySelectorAll('button')];
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+        return;
+      }
+      if (!next) return;
+      event.preventDefault();
+      next.focus({ preventScroll: true });
+      next.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: 'smooth' });
     });
+
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && wrap.classList.contains('is-open')) {
+      if (event.key === 'Escape' && isOpen()) {
         event.stopPropagation();
         setOpen(false);
-        btn.focus();
       }
     });
   }
@@ -319,6 +522,7 @@
     THEMES,
     THEME_STORAGE_KEY,
     getStoredTheme,
+    getTheme: (id) => THEMES.find((t) => t.id === id) || THEMES[0],
     renderNav,
   };
 

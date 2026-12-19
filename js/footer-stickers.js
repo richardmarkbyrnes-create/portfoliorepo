@@ -73,7 +73,7 @@
     ],
   };
 
-  const theme = () => document.documentElement.getAttribute('data-theme') || 'normal';
+  const theme = () => document.documentElement.getAttribute('data-season') || 'normal';
   const setFor = () => SETS[theme()] || SETS.normal;
 
   // Each sticker as an SVG: the art's cells, with a one-cell rim around
@@ -336,5 +336,5 @@
   if ('ResizeObserver' in window) new ResizeObserver(fit).observe(document.body);
 
   // Season switch: the same stickers, redrawn in the new season's set.
-  new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ['data-season'] });
 })();

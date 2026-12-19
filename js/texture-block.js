@@ -383,7 +383,7 @@
     winter: { label: 'Winter', colors: ['#a6a6aa', '#cfcfd3', '#e9e9ec', '#fcfcfd'], dark: ['#3e4654', '#8793a6', '#2b2b2f', '#232326', '#1c1c1f', '#161618'] },
   };
   const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
-  const isDark = () => document.documentElement.getAttribute('data-theme') === 'dark';
+  const isDark = () => document.documentElement.getAttribute('data-season') === 'dark';
   // Always six stops: four-colour seasons get their two middle sky bands
   // filled in between the horizon and top colours.
   function paletteFor(name) {
@@ -398,7 +398,7 @@
   // The season follows the site theme (the switcher in the nav): spring and
   // autumn are their own themes, the plain light theme is summer and the
   // dark theme is winter.
-  const seasonFromTheme = () => ({ spring: 'spring', autumn: 'autumn', dark: 'winter' })[document.documentElement.getAttribute('data-theme')] || 'summer';
+  const seasonFromTheme = () => ({ spring: 'spring', autumn: 'autumn', dark: 'winter' })[document.documentElement.getAttribute('data-season')] || 'summer';
   let season = seasonFromTheme();
   let current = paletteFor(season);
 
@@ -577,7 +577,7 @@
     sweepTo(paletteFor(next), dirn);
     particles.show(next);
   })
-    .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    .observe(document.documentElement, { attributes: true, attributeFilter: ['data-season'] });
 
   // Drawn at the screen's resolution (capped), so the grain in the shader is
   // crisp and the separate overlay layer isn't needed.

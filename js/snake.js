@@ -170,7 +170,7 @@
   let colours = null;
   function readColours() {
     const css = getComputedStyle(document.documentElement);
-    const theme = document.documentElement.getAttribute('data-theme') || 'normal';
+    const theme = document.documentElement.getAttribute('data-season') || 'normal';
     // Theme colours as plain rgb, via a probe element that resolves them.
     const rgb = (value) => {
       const probe = document.createElement('span');
@@ -742,7 +742,7 @@
 
   // New theme, new colours.
   new MutationObserver(() => { colours = null; draw(performance.now()); })
-    .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    .observe(document.documentElement, { attributes: true, attributeFilter: ['data-season'] });
 
   window.addEventListener('resize', size);
   reset();
