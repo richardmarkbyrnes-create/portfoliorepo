@@ -22352,3 +22352,38 @@ body[data-page="home"] .animate-on-scroll-root.is-in-view .about-print-ring {
 @media (prefers-reduced-motion: reduce) {
   body[data-page="home"] .about-print-ring { animation: none; stroke-dashoffset: 0; }
 }
+
+/* ── Toolbar rides the frame's settle on a fresh load ──────────────────
+   The frame starts the width of the window and eases in to its own
+   (frameSettle: home 1.6s from 2.6s, project 1.2s from 0.3s). The toolbar,
+   anchored 14px off the frame's right edge, is hidden until that settle
+   begins, then blur-fades in and travels inward on the frame's own curve
+   and clock, so the two land together. Arrivals from within the site
+   (frame-settled) have no settle, so no ride: the plain drop-in stays. */
+@media (min-width: 641px) {
+  @keyframes navRideSettleHome {
+    from { left: calc(100vw - 108px); }
+    to   { left: min(calc(50% + min(800px, 100vw - 24px) / 2 + 14px), calc(100vw - 108px)); }
+  }
+  @keyframes navRideSettleProject {
+    from { left: calc(100vw - 108px); }
+    to   { left: min(calc(50% + min(940px, 100vw - 24px) / 2 + 14px), calc(100vw - 108px)); }
+  }
+  @keyframes navSettleFade {
+    from { opacity: 0; filter: blur(8px); }
+    to   { opacity: 1; filter: blur(0); }
+  }
+  html:not(.frame-settled) body.has-frame .nav-primary:not(.nav-details) {
+    animation:
+      navSettleFade 0.7s cubic-bezier(0.22, 1, 0.36, 1) 2.6s both,
+      navRideSettleHome 1.6s cubic-bezier(0.33, 0, 0.1, 1) 2.6s both;
+  }
+  html:not(.frame-settled) body.has-frame[data-page="project"] .nav-primary:not(.nav-details) {
+    animation:
+      navSettleFade 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both,
+      navRideSettleProject 1.2s cubic-bezier(0.33, 0, 0.1, 1) 0.3s both;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html:not(.frame-settled) body.has-frame .nav-primary:not(.nav-details) { animation: navDropIn 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+  }
+}
