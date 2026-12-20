@@ -69,7 +69,7 @@ window.PROJECTS = {
     status: 'Shipped',
     headline: 'Designing Proactive\nInsights Automations',
     team: 'Miro · Insights',
-    intro: 'Turning manual querying into scheduled, recurring insight workflows that come to you.',
+    intro: 'Turning manual querying into scheduled insight workflows that come to you.',
     teamMembers: [
       { name: 'Richard Byrnes', photo: 'images/team-richard.webp', role: 'Lead designer' },
       { name: 'Kosta Bolgov', photo: 'images/team-kosta.webp', role: 'Product' },
@@ -138,7 +138,7 @@ window.PROJECTS = {
     status: 'Shipped',
     headline: 'Bringing Rich Customer\nData to the Canvas',
     team: 'Miro · Insights',
-    intro: 'Insight cards that surface feedback, usage and sentiment right where teams already work.',
+    intro: 'Insight cards that bring feedback, usage and sentiment onto the canvas.',
     teamMembers: [
       { name: 'Richard Byrnes', photo: 'images/team-richard.webp', role: 'Lead designer' },
       { name: 'Wiz', photo: 'images/team-wiz.jpg', role: 'Product' },
