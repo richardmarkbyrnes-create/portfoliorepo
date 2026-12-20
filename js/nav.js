@@ -281,10 +281,27 @@
     const wrap = document.getElementById('nav-contact');
     const btn = document.getElementById('nav-contact-btn');
     if (!wrap || !btn) return;
+    const menu = wrap.querySelector('.nav-contact-menu');
+    // The menu opens to the right of the button; when that would run past
+    // the window's edge it is slid back left just enough to stay inside
+    // (CSS reads --contact-shift). Measured whenever it is about to show.
+    const EDGE = 12;
+    const OVERHANG = 6; // the menu's left: -6px
+    const fitMenu = () => {
+      if (!menu) return;
+      const left = wrap.getBoundingClientRect().left - OVERHANG;
+      const overflow = left + menu.offsetWidth - (window.innerWidth - EDGE);
+      wrap.style.setProperty('--contact-shift', `${overflow > 0 ? -overflow : 0}px`);
+    };
     const setOpen = (open) => {
+      if (open) fitMenu();
       wrap.classList.toggle('is-open', open);
       btn.setAttribute('aria-expanded', String(open));
     };
+    wrap.addEventListener('pointerenter', fitMenu);
+    wrap.addEventListener('focusin', fitMenu);
+    window.addEventListener('resize', fitMenu);
+    fitMenu();
     wireMenuKeys(wrap, btn, '.nav-contact-item', setOpen);
     // With a mouse the menu is hover-only: a click doesn't latch it open
     // (and the button gives up focus, or :focus would hold it). Keyboard
