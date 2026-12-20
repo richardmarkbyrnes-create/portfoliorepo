@@ -96,10 +96,11 @@ function setThemeWithReveal(themeId, origin) {
     return;
   }
 
-  // Blooms down from the top centre of the window, whichever control
-  // triggered it, so the new season falls over the page like daylight.
-  const x = innerWidth / 2;
-  const y = 0;
+  // Blooms out from the control that triggered it: the picked card in the
+  // theme tray, or the toolbar button for a keyboard cycle.
+  const r = origin.getBoundingClientRect();
+  const x = r.left + r.width / 2;
+  const y = r.top + r.height / 2;
   // Far enough to reach the farthest corner of the viewport.
   const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
 
