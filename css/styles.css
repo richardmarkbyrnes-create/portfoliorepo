@@ -22387,3 +22387,48 @@ body[data-page="home"] .animate-on-scroll-root.is-in-view .about-print-ring {
     html:not(.frame-settled) body.has-frame .nav-primary:not(.nav-details) { animation: navDropIn 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
   }
 }
+
+/* ── Next-project pill docks across the frame's foot ───────────────────
+   On framed project pages the pill becomes a bar: it spans the inside
+   width of the centre frame and sits flush on its bottom edge, square-
+   cornered and flat, with a top hairline in the frame's own colour so it
+   reads as part of the frame. One thumbnail at the left, the project name
+   beside it, "Jump to next project" and the chevron at the far right. The
+   slide-in/out and hover are unchanged. */
+@media (min-width: 641px) {
+  html body[data-page="project"].has-frame .pc-next-pill--card,
+  html body[data-page="project"].has-frame .pc-next-pill--card:hover,
+  html body[data-page="project"].has-frame .pc-next-pill--card:not(.is-docked),
+  html body[data-page="project"].has-frame .pc-next-pill--card.is-docked:hover,
+  html body[data-page="project"].has-frame .pc-next-pill--card.is-docked:focus-visible {
+    width: calc(min(940px, 100vw - 24px) - 2px);
+    max-width: none;
+    box-sizing: border-box;
+    bottom: 21px;
+    border: 0;
+    border-top: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+    border-radius: 0;
+    box-shadow: none;
+    /* The page's own colour let through a little and the content behind
+       blurred into it: a band of frosted sheet rather than a card. */
+    background: color-mix(in srgb, var(--bg) 72%, transparent);
+    backdrop-filter: blur(14px) saturate(1.3);
+    -webkit-backdrop-filter: blur(14px) saturate(1.3);
+    justify-content: space-between;
+  }
+  html body[data-page="project"].has-frame .pc-next-pill--card::before { display: none; }
+  /* One preview, not the fanned pair. */
+  html body[data-page="project"].has-frame .pc-next-pill--card .pc-next-thumbs { width: 34px; }
+  html body[data-page="project"].has-frame .pc-next-pill--card .pc-next-thumb--b { display: none; }
+  html body[data-page="project"].has-frame .pc-next-pill--card .pc-next-thumb--a { --tilt: 0deg; --dx: 0px; --dy: 0px; left: 0; bottom: auto; top: 50%; translate: 0 -50%; }
+  /* Name at the left, the call to action at the far right. */
+  html body[data-page="project"].has-frame .pc-next-pill--card .pc-next-copy {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+  }
+}
