@@ -22499,3 +22499,28 @@ html body[data-page="project"] .pc-page .pc-sketch--textonly.pc-sketch .pc-sketc
 html body[data-page="project"] .pc-page .pc-sketch-caption .pc-lead-muted {
   color: var(--text-light);
 }
+
+/* ── Hover preview: square corners with frame handles ──────────────────
+   The preview frame and its image drop their radius, and four 7px square
+   handles sit on the frame's corners, drawn like the centre frame's. The
+   frame no longer clips so the handles can hang past its edge. */
+html body .project-preview-frame {
+  border-radius: 0;
+  overflow: visible;
+}
+html body .project-preview-img {
+  border-radius: 0;
+}
+html body .project-preview-corner {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: var(--bg);
+  border: 1px solid color-mix(in srgb, var(--text) 30%, transparent);
+  box-sizing: border-box;
+  z-index: 2;
+}
+html body .project-preview-corner--tl { top: -5px; left: -5px; }
+html body .project-preview-corner--tr { top: -5px; right: -5px; }
+html body .project-preview-corner--bl { bottom: -5px; left: -5px; }
+html body .project-preview-corner--br { bottom: -5px; right: -5px; }
