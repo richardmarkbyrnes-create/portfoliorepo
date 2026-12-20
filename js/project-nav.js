@@ -502,9 +502,16 @@ function initQuoteReveal(el) {
     const lead = document.getElementById('pc-lead');
     if (lead) {
       const text = project.headline || project.intro || project.title;
-      // Titles read in a single weight now — no muted accent word.
+      // One weight throughout; a project can grey a run of the title with
+      // headlineMuted (a substring of headline).
       const specials = [];
+      if (project.headlineMuted) specials.push({ word: project.headlineMuted, className: 'pc-lead-muted' });
       if (project.headlineScramble) specials.push({ word: project.headlineScramble, className: 'pc-lead-scramble' });
+      // headlineIcon: { before: 'Word', src } sets a small logo tile in the
+      // title just ahead of that word (first occurrence).
+      if (project.headlineIcon && project.headlineIcon.before) {
+        specials.push({ word: project.headlineIcon.before, icon: project.headlineIcon.src });
+      }
 
       const matches = specials
         .map((s) => ({ ...s, idx: text.indexOf(s.word) }))
@@ -524,6 +531,19 @@ function initQuoteReveal(el) {
       matches.forEach((m) => {
         if (m.idx < pos) return;
         if (m.idx > pos) appendText(text.slice(pos, m.idx));
+        if (m.icon) {
+          const img = document.createElement('img');
+          img.className = 'pc-lead-logo';
+          img.src = m.icon;
+          img.alt = '';
+          img.width = 32;
+          img.height = 32;
+          img.decoding = 'async';
+          lead.appendChild(img);
+          appendText(m.word);
+          pos = m.idx + m.word.length;
+          return;
+        }
         const span = document.createElement('span');
         span.className = m.className;
         span.textContent = m.word;
@@ -550,13 +570,17 @@ function initQuoteReveal(el) {
       const meta = document.createElement('p');
       meta.className = 'pc-lead-meta';
       meta.id = 'pc-lead-meta';
-      meta.textContent = [project.company, project.year, project.status]
+      // A project whose title already names the company can leave it off
+      // the meta line (metaCompany: false).
+      meta.textContent = [project.metaCompany === false ? '' : project.company, project.year, project.status]
         .filter(Boolean).join(' \u00b7 ');
       lead.before(meta);
     }
 
     // Two-line summary under the title, styled like the home hero subtext.
-    if (lead && project.intro) {
+    // A project can drop it with noSummary (the intro still feeds the
+    // details panel).
+    if (lead && project.intro && !project.noSummary) {
       let summary = document.getElementById('pc-lead-summary');
       if (!summary) {
         summary = document.createElement('p');

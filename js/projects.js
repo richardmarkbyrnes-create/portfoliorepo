@@ -100,9 +100,15 @@ window.PROJECTS = {
     company: 'Miro',
     year: '2025',
     status: 'Shipped',
-    headline: 'Conversational Customer\nInsights Retrieval',
+    headline: 'Ask Miro Insights\nInstant, Cited Answers from Customer Feedback',
+    headlineMuted: 'Instant, Cited Answers from Customer Feedback',
+    headlineIcon: { before: 'Miro', src: 'images/miro-icon.png' },
+    // The title says Miro; the meta line above it needn't.
+    metaCompany: false,
     team: 'Miro · Insights',
     intro: 'An AI chat companion that turns customer feedback into instant, cited answers.',
+    // The title carries the summary now; none under it.
+    noSummary: true,
     teamMembers: [
       { name: 'Richard Byrnes', photo: 'images/team-richard.webp', role: 'Lead designer' },
       { name: 'Kosta Bolgov', photo: 'images/team-kosta.webp', role: 'Product' },

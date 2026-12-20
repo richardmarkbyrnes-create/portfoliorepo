@@ -22435,3 +22435,67 @@ body[data-page="home"] .animate-on-scroll-root.is-in-view .about-print-ring {
     gap: 16px;
   }
 }
+
+/* A greyed run inside a project title (headlineMuted in projects.js) keeps
+   the title's size and setting: only its colour changes. The generic
+   .pc-lead-muted rules above size it for captions, not headings. */
+html body[data-page="project"] .pc-lead .pc-lead-muted {
+  display: inline;
+  margin: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  color: var(--text-light);
+}
+
+/* A logo tile set into a project title (headlineIcon in projects.js):
+   sized to the cap height, a white edge and a soft lift, sitting just
+   ahead of its word. */
+html body[data-page="project"] .pc-lead .pc-lead-logo {
+  display: inline-block;
+  width: 0.78em;
+  height: 0.78em;
+  margin: 0 0.16em 0 0.02em;
+  vertical-align: -0.02em;
+  border-radius: 0.2em;
+  border: 2px solid #ffffff;
+  box-sizing: border-box;
+  object-fit: cover;
+  /* The icon file has transparent pixels; a solid white behind it keeps
+     the page from showing through. */
+  background: #ffffff;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.08),
+    0 4px 10px -3px rgba(0, 0, 0, 0.18);
+}
+
+/* ── Ask Insights hero frame: edge to edge inside the centre frame ─────
+   The grey hero frame spans the frame's full inner width (the same width
+   the docked next-project bar uses) and drops its corners. It is pulled
+   out of the content column with a symmetric negative margin so the
+   entrance animation's transform is untouched. */
+html body[data-page="project"].has-frame .pc-image--loop.pc-image--scene {
+  --hero-bleed-w: calc(min(940px, 100vw - 24px) - 2px);
+  width: var(--hero-bleed-w);
+  max-width: none;
+  margin-left: calc(50% - var(--hero-bleed-w) / 2);
+  margin-right: calc(50% - var(--hero-bleed-w) / 2);
+  border-radius: 0;
+  border: 0;
+  border-top: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+}
+
+/* ── Section headings read like the hero title ─────────────────────────
+   The lead sentence in each Problem / Solution heading is set in the text
+   colour; the follow-on span keeps the muted grey, matching the hero
+   title and the home page headings. */
+html body[data-page="project"] .pc-page .pc-sketch-caption,
+html body[data-page="project"] .pc-page .pc-sketch .pc-sketch-caption,
+html body[data-page="project"] .pc-page .pc-diagram .pc-sketch-caption,
+html body[data-page="project"] .pc-page .pc-sketch--textonly.pc-sketch .pc-sketch-caption {
+  color: var(--text);
+}
+html body[data-page="project"] .pc-page .pc-sketch-caption .pc-lead-muted {
+  color: var(--text-light);
+}
