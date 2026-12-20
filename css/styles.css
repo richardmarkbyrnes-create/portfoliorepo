@@ -22416,6 +22416,9 @@ body[data-page="home"] .animate-on-scroll-root.is-in-view .about-print-ring {
     -webkit-backdrop-filter: blur(14px) saturate(1.3);
     justify-content: space-between;
   }
+  /* Inside the frame now, so beneath its hairline and corner handles
+     (470) rather than the 480 the floating pill used over the surround. */
+  html body[data-page="project"].has-frame .pc-next-pill--card { z-index: 465; }
   html body[data-page="project"].has-frame .pc-next-pill--card::before { display: none; }
   /* One preview, not the fanned pair. */
   html body[data-page="project"].has-frame .pc-next-pill--card .pc-next-thumbs { width: 34px; }
