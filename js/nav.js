@@ -200,7 +200,8 @@
           o.classList.toggle('is-active', on);
           o.setAttribute('aria-checked', String(on));
         });
-        document.dispatchEvent(new CustomEvent('site-theme-select', { detail: { id: opt.dataset.themeId, origin: btn } }));
+        // The reveal blooms out from the card that was picked.
+        document.dispatchEvent(new CustomEvent('site-theme-select', { detail: { id: opt.dataset.themeId, origin: opt } }));
         // The tray stays up after a pick, so themes can be tried in turn;
         // it closes on the backdrop or Escape.
       });
