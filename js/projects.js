@@ -91,7 +91,7 @@ window.PROJECTS = {
   },
   'ask-ai': {
     // Two shots for the next-project pill's thumbnails.
-    nextShots: ['images/ask-ai-preview-loop.webp?v=8', 'images/ask-ai-ui-1.webp'],
+    nextShots: ['images/ask-ai-preview-loop.webp?v=9', 'images/ask-ai-ui-1.webp'],
     // Shown in the project details panel.
     contribution: 'Led design across the whole product: the conversational model, the cited-answer format, and the landing experience, prototyped and tested with research and product teams before and after launch.',
     // How long the work ran; shown as the Timeline in the details panel.
@@ -117,7 +117,7 @@ window.PROJECTS = {
       { name: 'Frank Lopez', photo: 'images/team-frank.jpg', role: 'Engineer' },
     ],
     // Hero is a looping video set in the page markup; hover preview needs a still.
-    previewImage: 'images/ask-ai-preview-loop.webp?v=8',
+    previewImage: 'images/ask-ai-preview-loop.webp?v=9',
     previewAspect: '600 / 364',
     heroAspect: '1716 / 1044',
     paragraphs: [
