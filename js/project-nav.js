@@ -175,8 +175,13 @@ function initQuoteReveal(el) {
       try { sessionStorage.setItem('portfolio-project-hop', '1'); } catch (e) { /* storage blocked */ }
       document.body.classList.add('is-hopping');
     }
+    // Any route from a project to a non-project page counts as leaving: the
+    // home page reads the flag before first paint and skips its entrance.
+    const headingHome = document.body.dataset.page === 'project' && !(hopTarget && window.PROJECTS?.[hopTarget]);
+    if (leaveProject || headingHome) {
+      try { sessionStorage.setItem(LEAVE_KEY, '1'); } catch (e) { /* storage blocked */ }
+    }
     if (leaveProject) {
-      sessionStorage.setItem(LEAVE_KEY, '1');
       document.body.classList.add('is-leaving-home');
     } else if (document.body.dataset.page === 'home') {
       const target = new URL(href, window.location.href).pathname.split('/').filter(Boolean)[0];
@@ -881,6 +886,8 @@ function initQuoteReveal(el) {
     // Shared nav actions for the arrow keys and the bottom pill.
     const goBack = () => {
       if (window.history.length > 1) {
+        // Going back lands on the previous page without a fresh entrance.
+        try { sessionStorage.setItem(LEAVE_KEY, '1'); } catch (e) { /* storage blocked */ }
         if (prefersReducedMotion()) {
           window.history.back();
         } else {
@@ -1067,6 +1074,14 @@ function initQuoteReveal(el) {
     // Restored from bfcache: the head script doesn't run again, so the page
     // would come back with its entrance already spent. Replay it, and the
     // in-page reveals with it, so coming back reads the same as arriving.
+    // The home page is the exception: its entrance plays on a fresh load or
+    // refresh only, so a restore from history keeps it as it was. The leave
+    // flag the project page set is spent here, since the head script never
+    // ran to read it.
+    if (event.persisted && document.body.dataset.page === 'home') {
+      try { sessionStorage.removeItem(LEAVE_KEY); } catch (e) { /* storage blocked */ }
+      return;
+    }
     if (event.persisted && !prefersReducedMotion()) {
       const root = document.documentElement;
       root.classList.remove('page-entering');

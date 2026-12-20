@@ -22524,3 +22524,79 @@ html body .project-preview-corner--tl { top: -5px; left: -5px; }
 html body .project-preview-corner--tr { top: -5px; right: -5px; }
 html body .project-preview-corner--bl { bottom: -5px; left: -5px; }
 html body .project-preview-corner--br { bottom: -5px; right: -5px; }
+
+/* ── Home entrance plays once per arrival from outside ─────────────────
+   Coming back from a project (the head script flags it as .from-project
+   before first paint), the home page is shown settled: no staggered
+   fade-ups, no hero colour settle, no ring draw-on. A fresh load or a
+   refresh still plays the full entrance. */
+html.from-project body[data-page="home"] .animate-in {
+  animation: none !important;
+  opacity: 1 !important;
+}
+html.from-project body[data-page="home"] .hero-title--home .hero-title-muted {
+  animation: none;
+  color: var(--text-light);
+}
+html.from-project body[data-page="home"] .home-photo-ring {
+  animation: none;
+  stroke-dashoffset: 0;
+}
+html.from-project body[data-page="home"] .about-print-ring {
+  animation: none;
+  stroke-dashoffset: 0;
+}
+
+/* ── Toolbar icons: bare glyphs ────────────────────────────────────────
+   The top-right buttons lose their frosted plate and shadow in every
+   state and theme; only the icon remains, darkening on hover. */
+html body .nav-primary .nav-icon-btn.nav-label-btn,
+html body[data-page] .nav-primary .nav-icon-btn.nav-label-btn,
+html body .nav-primary .nav-theme:hover .nav-icon-btn.nav-label-btn,
+html body .nav-primary .nav-contact:hover .nav-icon-btn.nav-label-btn,
+html body[data-page] .nav-primary .nav-theme:hover .nav-icon-btn.nav-label-btn,
+html body[data-page] .nav-primary .nav-contact:hover .nav-icon-btn.nav-label-btn,
+html body[data-page] .nav-primary .nav-icon-btn.nav-label-btn:hover,
+html body[data-page] .nav-primary .nav-icon-btn.nav-label-btn[aria-expanded="true"],
+html[data-season="dark"] body .nav-primary .nav-icon-btn.nav-label-btn,
+html[data-season="dark"] body[data-page] .nav-primary .nav-icon-btn.nav-label-btn,
+html[data-season="dark"] body[data-page] .nav-primary .nav-theme:hover .nav-icon-btn.nav-label-btn,
+html[data-season="dark"] body[data-page] .nav-primary .nav-contact:hover .nav-icon-btn.nav-label-btn {
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* Hover (and the open tray) tints the button's square with a faint wash
+   of the text colour, so it reads as a button without a plate at rest. */
+html body .nav-primary .nav-theme:hover .nav-icon-btn.nav-label-btn,
+html body .nav-primary .nav-contact:hover .nav-icon-btn.nav-label-btn,
+html body[data-page] .nav-primary .nav-theme:hover .nav-icon-btn.nav-label-btn,
+html body[data-page] .nav-primary .nav-contact:hover .nav-icon-btn.nav-label-btn,
+html body[data-page] .nav-primary .nav-icon-btn.nav-label-btn:hover,
+html body[data-page] .nav-primary .nav-icon-btn.nav-label-btn[aria-expanded="true"],
+html[data-season="dark"] body[data-page] .nav-primary .nav-theme:hover .nav-icon-btn.nav-label-btn,
+html[data-season="dark"] body[data-page] .nav-primary .nav-contact:hover .nav-icon-btn.nav-label-btn,
+html[data-season="dark"] body[data-page] .nav-primary .nav-icon-btn.nav-label-btn[aria-expanded="true"] {
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+}
+html body .nav-primary .nav-icon-btn.nav-label-btn,
+html body[data-page] .nav-primary .nav-icon-btn.nav-label-btn {
+  transition: background 0.2s ease, color 0.2s ease, translate 0.2s ease;
+}
+
+/* ── Project media: the spring landscape behind the cut-outs ───────────
+   The hero footage and the detail shots sit on the spring scene from the
+   earlier versions, in every season and theme. */
+html body[data-page="project"] .pc-detail.pc-detail--scene,
+html body[data-page="project"] .pc-image--loop.pc-image--scene,
+html[data-theme] body[data-page="project"] .pc-detail.pc-detail--scene,
+html[data-theme] body[data-page="project"] .pc-image--loop.pc-image--scene,
+html[data-season] body[data-page="project"] .pc-detail.pc-detail--scene,
+html[data-season] body[data-page="project"] .pc-image--loop.pc-image--scene {
+  background-image: url('../images/scene-spring-photo.webp?v=1');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
