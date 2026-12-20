@@ -22600,3 +22600,12 @@ html[data-season] body[data-page="project"] .pc-image--loop.pc-image--scene {
   background-position: center;
   background-repeat: no-repeat;
 }
+
+/* ── Contact menu opens to the right of its button ─────────────────────
+   Anchored by its left edge and grown from the top left. nav.js sets
+   --contact-shift to slide it back just enough to stay inside the window. */
+html body .nav-contact-menu {
+  right: auto;
+  left: calc(-6px + var(--contact-shift, 0px));
+  transform-origin: top left;
+}
