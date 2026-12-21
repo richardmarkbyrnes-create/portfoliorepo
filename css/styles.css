@@ -22609,3 +22609,69 @@ html body .nav-contact-menu {
   left: calc(-6px + var(--contact-shift, 0px));
   transform-origin: top left;
 }
+
+/* ── Experience logo tiles: thinner white ring ─────────────────────────
+   The logo fills more of its 24px tile (20px, up from 18px), leaving a
+   2px ring rather than 3px. */
+html body .contrib-logo img { width: 20px; height: 20px; border-radius: 4.5px; }
+
+/* ── Project detail shots: edge to edge, like the hero frame ───────────
+   Every detail image spans the centre frame's inner width with square
+   corners, no white border or shadow, and the same 1px hairlines above
+   and below. Vertical rhythm around each shot is unchanged. */
+html body[data-page="project"].has-frame .pc-detail,
+html body[data-project="ask-ai"].has-frame .pc-detail {
+  --hero-bleed-w: calc(min(940px, 100vw - 24px) - 2px);
+  width: var(--hero-bleed-w);
+  max-width: none;
+  margin-left: calc(50% - var(--hero-bleed-w) / 2);
+  margin-right: calc(50% - var(--hero-bleed-w) / 2);
+  border: 0;
+  border-top: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* ── Ask Insights sign-off: centred, riding up over the locked shot ────
+   The later "home footer's dress" rules left-align the block and push it
+   80px below the blurred vision shot. Here it is centred and pulled back
+   up over the shot's fade, with the wavy divider dropped since it would
+   cut across the image. */
+html body[data-project="ask-ai"] .pc-talk,
+html[data-season="dark"] body[data-project="ask-ai"] .pc-talk {
+  position: relative;
+  z-index: 2;
+  margin-top: -22vw;
+  padding-top: 0;
+}
+@media (min-width: 1200px) {
+  html body[data-project="ask-ai"] .pc-talk,
+  html[data-season="dark"] body[data-project="ask-ai"] .pc-talk { margin-top: -270px; }
+}
+@media (max-width: 768px) {
+  html body[data-project="ask-ai"] .pc-talk,
+  html[data-season="dark"] body[data-project="ask-ai"] .pc-talk { margin-top: -30vw; }
+}
+html body[data-project="ask-ai"] .pc-talk::before { display: none; }
+html body[data-project="ask-ai"] .pc-talk .site-footer-inner,
+html[data-season="dark"] body[data-project="ask-ai"] .pc-talk .site-footer-inner {
+  align-items: center;
+  text-align: center;
+}
+html body[data-project="ask-ai"] .pc-talk .pc-talk-deck { align-self: center; margin-left: auto; margin-right: auto; }
+html body[data-project="ask-ai"] .pc-talk .site-footer-line { text-align: center; }
+html body[data-project="ask-ai"] .pc-talk .pc-talk-sub { text-align: center; margin-left: auto; margin-right: auto; }
+html body[data-project="ask-ai"] .pc-talk .pc-talk-sub::after { margin-left: auto; margin-right: auto; }
+html body[data-project="ask-ai"] .pc-talk .site-footer-actions { justify-content: center; }
+
+/* ── Customer quotes back in the serif ─────────────────────────────────
+   The quote text returns to Bespoke Serif (self-hosted, declared at the
+   top of this sheet); the attribution line stays in the sans. */
+html body[data-page="project"] .pc-quote-text {
+  font-family: 'Bespoke Serif', Georgia, serif;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
