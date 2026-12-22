@@ -38,11 +38,8 @@ window.PROJECTS = {
     status: 'Shipped',
     headline: 'Unblocking Personal\nExpression with Gen AI',
     team: 'Miro · Growth & Adoption',
-    images: [
-      'images/custom-stickers-hero.webp?v=2',
-    ],
-    heroAspect: '2812 / 1796',
-    heroFit: 'contain',
+    // The hero is footage laid over the landscape (custom-stickers/index.html).
+    heroAspect: '1716 / 1044',
     // Hover preview on the home page, in a frame its own shape.
     previewImage: 'images/custom-stickers-preview.webp?v=3',
     previewAspect: '3286 / 2056',
