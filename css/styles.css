@@ -22785,3 +22785,15 @@ html body[data-project="custom-stickers"].has-frame .pc-loop.pc-loop {
   background-position: center;
 }
 html body[data-project="custom-stickers"] .pc-loop video { border-radius: 0; clip-path: none; }
+
+/* Custom Stickers sits on the summer landscape instead of spring. */
+html body[data-project="custom-stickers"] .pc-detail.pc-detail--scene,
+html body[data-project="custom-stickers"] .pc-image--loop.pc-image--scene,
+html[data-theme] body[data-project="custom-stickers"] .pc-detail.pc-detail--scene,
+html[data-theme] body[data-project="custom-stickers"] .pc-image--loop.pc-image--scene,
+html[data-season] body[data-project="custom-stickers"] .pc-detail.pc-detail--scene,
+html[data-season] body[data-project="custom-stickers"] .pc-image--loop.pc-image--scene,
+html body[data-project="custom-stickers"].has-frame .pc-loop,
+html body[data-project="custom-stickers"].has-frame .pc-loop.pc-loop {
+  background-image: url('../images/scene-summer-photo.webp?v=1');
+}

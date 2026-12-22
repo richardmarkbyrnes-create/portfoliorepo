@@ -551,7 +551,11 @@ function initQuoteReveal(el) {
         }
         const span = document.createElement('span');
         span.className = m.className;
-        span.textContent = m.word;
+        // A "\n" inside the run breaks the line, as in the plain text.
+        m.word.split('\n').forEach((part, i) => {
+          if (i > 0) span.appendChild(document.createElement('br'));
+          if (part) span.appendChild(document.createTextNode(part));
+        });
         lead.appendChild(span);
         pos = m.idx + m.word.length;
       });

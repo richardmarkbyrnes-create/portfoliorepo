@@ -36,7 +36,10 @@ window.PROJECTS = {
     company: 'Miro',
     year: '2026',
     status: 'Shipped',
-    headline: 'Unblocking Personal\nExpression with Gen AI',
+    headline: 'Custom Miro Stickers\nUnblocking Personal\nExpression with Gen AI',
+    headlineMuted: 'Unblocking Personal\nExpression with Gen AI',
+    headlineIcon: { before: 'Miro', src: 'images/miro-icon.png' },
+    noSummary: true,
     team: 'Miro · Growth & Adoption',
     // The hero is footage laid over the landscape (custom-stickers/index.html).
     heroAspect: '1716 / 1044',
