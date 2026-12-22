@@ -22750,3 +22750,13 @@ html body[data-page="home"] .work-row-main.work-big .work-row-desc { grid-column
 /* Outranks the Experience-column rule that put the description in column 2. */
 html body[data-page="home"] .work-column--experience .work-row-main.work-big:not(.work-row-main--feature) .work-big-text,
 html body[data-page="home"] .work-column--experience .work-row-main.work-big:not(.work-row-main--feature) .work-row-desc { grid-column: 1; }
+
+/* Quote blocks centred: the block sits on the column's centre line and
+   its text and attribution are centred within it. */
+html body[data-page="project"] .pc-quote {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+html body[data-page="project"] .pc-quote-text,
+html body[data-page="project"] .pc-quote-by { text-align: center; }
