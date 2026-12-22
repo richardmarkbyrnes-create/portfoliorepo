@@ -577,7 +577,8 @@ function initQuoteReveal(el) {
       meta.id = 'pc-lead-meta';
       // A project whose title already names the company can leave it off
       // the meta line (metaCompany: false).
-      meta.textContent = [project.metaCompany === false ? '' : project.company, project.year, project.status]
+      // A project can also spell the line out in full (metaLine).
+      meta.textContent = project.metaLine || [project.metaCompany === false ? '' : project.company, project.year, project.status]
         .filter(Boolean).join(' \u00b7 ');
       lead.before(meta);
     }
