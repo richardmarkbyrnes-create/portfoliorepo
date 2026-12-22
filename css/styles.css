@@ -22670,8 +22670,61 @@ html body[data-project="ask-ai"] .pc-talk .site-footer-actions { justify-content
    top of this sheet); the attribution line stays in the sans. */
 html body[data-page="project"] .pc-quote-text {
   font-family: 'Bespoke Serif', Georgia, serif;
+  font-size: 21px;
   font-weight: 400;
   font-style: normal;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+
+/* ── Body paragraphs a touch narrower ──────────────────────────────────
+   The Problem / Solution copy is held to a shorter measure, left-aligned
+   under its heading, so the lines sit well inside the column. */
+html body[data-page="project"] .pc-page .pc-desc,
+html body[data-page="project"] .pc-desc {
+  max-width: 86%;
+  margin-left: 0;
+  margin-right: auto;
+}
+@media (max-width: 640px) {
+  html body[data-page="project"] .pc-page .pc-desc,
+  html body[data-page="project"] .pc-desc { max-width: none; }
+}
+
+/* Section headers (label, number, dashed rule) and their titles share the
+   paragraphs' shorter measure: 86% of the column, flush left. */
+html body[data-page="project"] .pc-page .pc-sketch-caption,
+html body[data-page="project"] .pc-page .pc-sketch .pc-sketch-caption,
+html body[data-page="project"] .pc-page .pc-diagram .pc-sketch-caption,
+html body[data-page="project"] .pc-page .pc-sketch--textonly.pc-sketch .pc-sketch-caption {
+  width: 86cqi;
+  margin-left: calc((100% - 100cqi) / 2);
+}
+@media (max-width: 640px) {
+  html body[data-page="project"] .pc-page .pc-sketch-caption,
+  html body[data-page="project"] .pc-page .pc-sketch .pc-sketch-caption,
+  html body[data-page="project"] .pc-page .pc-diagram .pc-sketch-caption,
+  html body[data-page="project"] .pc-page .pc-sketch--textonly.pc-sketch .pc-sketch-caption { width: 100%; margin-left: 0; }
+}
+
+/* Body paragraphs set justified, with hyphenation on so the word spacing
+   stays even. */
+html body[data-page="project"] .pc-page .pc-desc,
+html body[data-page="project"] .pc-desc {
+  text-align: justify;
+  text-wrap: pretty;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+/* The quote block takes the paragraphs' measure: 86% of the column, flush
+   left, so it ends on the same right edge as the copy above it. */
+html body[data-page="project"] .pc-quote {
+  width: 86%;
+  max-width: 86%;
+  margin-left: 0;
+  margin-right: auto;
+}
+@media (max-width: 640px) {
+  html body[data-page="project"] .pc-quote { width: 100%; max-width: none; }
 }
