@@ -22735,3 +22735,18 @@ html body[data-page="project"] .pc-lead-meta {
   font-size: 13px;
   letter-spacing: 0.01em;
 }
+
+/* ── Selected work: no glyphs ──────────────────────────────────────────
+   The dot-matrix icons are gone from the rows, so the grid is a single
+   column and the title and description start at the column's left edge. */
+html body[data-page="home"] .work-row-main.work-big,
+html body[data-page="home"] .work-column--experience .work-row-main.work-big,
+html body[data-page="home"] .work-column--interactive .work-list .work-row-main.work-big {
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 0;
+}
+html body[data-page="home"] .work-row-main.work-big .work-big-text,
+html body[data-page="home"] .work-row-main.work-big .work-row-desc { grid-column: 1; }
+/* Outranks the Experience-column rule that put the description in column 2. */
+html body[data-page="home"] .work-column--experience .work-row-main.work-big:not(.work-row-main--feature) .work-big-text,
+html body[data-page="home"] .work-column--experience .work-row-main.work-big:not(.work-row-main--feature) .work-row-desc { grid-column: 1; }
