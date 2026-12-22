@@ -105,6 +105,7 @@ window.PROJECTS = {
     headlineIcon: { before: 'Miro', src: 'images/miro-icon.png' },
     // The title says Miro; the meta line above it needn't.
     metaCompany: false,
+    metaLine: 'Shipped \u00b7 Lead Designer',
     team: 'Miro · Insights',
     intro: 'An AI chat companion that turns customer feedback into instant, cited answers.',
     // The title carries the summary now; none under it.

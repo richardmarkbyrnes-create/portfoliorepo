@@ -22728,3 +22728,10 @@ html body[data-page="project"] .pc-quote {
 @media (max-width: 640px) {
   html body[data-page="project"] .pc-quote { width: 100%; max-width: none; }
 }
+
+/* Hero meta line in sentence case, a size up, with the caps tracking eased. */
+html body[data-page="project"] .pc-lead-meta {
+  text-transform: none;
+  font-size: 13px;
+  letter-spacing: 0.01em;
+}
