@@ -91,7 +91,7 @@ window.PROJECTS = {
   },
   'ask-ai': {
     // Two shots for the next-project pill's thumbnails.
-    nextShots: ['images/ask-ai-preview-loop.webp?v=10', 'images/ask-ai-ui-1.webp'],
+    nextShots: ['images/ask-ai-preview-loop.webp?v=10', 'images/ask-ai-ui-1.webp?v=4'],
     // Shown in the project details panel.
     contribution: 'Led design across the whole product: the conversational model, the cited-answer format, and the landing experience, prototyped and tested with research and product teams before and after launch.',
     // How long the work ran; shown as the Timeline in the details panel.
