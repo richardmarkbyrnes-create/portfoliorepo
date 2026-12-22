@@ -22760,3 +22760,28 @@ html body[data-page="project"] .pc-quote {
 }
 html body[data-page="project"] .pc-quote-text,
 html body[data-page="project"] .pc-quote-by { text-align: center; }
+
+/* ── Custom Stickers: media dressed like Ask Insights ──────────────────
+   The hero is footage over the landscape (shared .pc-image--scene rules).
+   The detail video wrapper is a full-bleed scene too, so its video drops
+   the rounded clip; the loop figure follows the same full-bleed recipe. */
+html body[data-project="custom-stickers"] .pc-image--loop.pc-image--scene .pc-hero-video { aspect-ratio: 16 / 9; }
+html body[data-project="custom-stickers"] .pc-detail--video video { clip-path: none; border-radius: 0; }
+html body[data-project="custom-stickers"].has-frame .pc-detail--video { line-height: 0; }
+html body[data-project="custom-stickers"].has-frame .pc-loop,
+html body[data-project="custom-stickers"].has-frame .pc-loop.pc-loop {
+  --hero-bleed-w: calc(min(940px, 100vw - 24px) - 2px);
+  width: var(--hero-bleed-w);
+  max-width: none;
+  margin-left: calc(50% - var(--hero-bleed-w) / 2);
+  margin-right: calc(50% - var(--hero-bleed-w) / 2);
+  border: 0;
+  border-top: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+  border-radius: 0;
+  box-shadow: none;
+  background-image: url('../images/scene-spring-photo.webp?v=1');
+  background-size: cover;
+  background-position: center;
+}
+html body[data-project="custom-stickers"] .pc-loop video { border-radius: 0; clip-path: none; }
