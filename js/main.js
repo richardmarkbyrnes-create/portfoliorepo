@@ -331,6 +331,12 @@ function initSmoothScroll() {
 function initSmoothWheel() {
   if (prefersReducedMotion()) return;
   if (!window.matchMedia('(pointer: fine)').matches) return;
+  // Lite mode, and Windows generally: the browser's own wheel scrolling is
+  // already eased there, and taking it over (preventDefault plus a scrollTo
+  // loop) only moves scrolling onto the main thread, which is where the lag
+  // comes from on a modest machine.
+  if (document.documentElement.classList.contains('lite')) return;
+  if (/^Win/i.test((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '') || /Windows/i.test(navigator.userAgent || '')) return;
 
   const EASE = 0.08;
   let target = window.scrollY;
@@ -525,6 +531,9 @@ function initProjectPreview() {
     if (!project) return null;
     // previewImage wins — some heroes are built up on the page (empty board plus
     // animated stickers) and don't read as a still.
+    // Lite mode takes the still over an animated loop: a 500-frame webp
+    // is decoded on the CPU, frame by frame, while it's on screen.
+    if (document.documentElement.classList.contains('lite') && project.previewImageStill) return project.previewImageStill;
     if (project.previewImage) return project.previewImage;
     const images = project.images || (project.heroImage ? [project.heroImage] : []);
     return images[0] || null;

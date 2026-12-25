@@ -30,9 +30,39 @@
 
   applyStoredTheme();
 
+  // Lite mode: the site leans on backdrop blurs, blend modes, a drawn
+  // cursor and a scroll easer, which Windows laptops on integrated graphics
+  // (and anything with few cores or little memory) render as lag. Decided
+  // here, before first paint, from the signals the browser gives: core
+  // count, memory, platform and pixel density. ?lite=1 / ?lite=0 pins it
+  // for testing (remembered until the other is passed).
+  (function markLite() {
+    try {
+      var root = document.documentElement;
+      var q = new URLSearchParams(location.search).get('lite');
+      if (q === '1' || q === '0') localStorage.setItem('portfolio-lite', q);
+      var stored = localStorage.getItem('portfolio-lite');
+      var lite;
+      if (stored === '1' || stored === '0') {
+        lite = stored === '1';
+      } else {
+        var ua = navigator.userAgent || '';
+        var plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+        var windows = /^Win/i.test(plat) || /Windows/i.test(ua);
+        var cores = navigator.hardwareConcurrency || 8;
+        var mem = navigator.deviceMemory || 8;
+        var dpr = window.devicePixelRatio || 1;
+        lite = cores <= 4 || mem <= 4 || (windows && (dpr <= 1.5 || cores <= 8));
+      }
+      if (lite) root.classList.add('lite');
+      window.__siteLite = !!lite;
+    } catch (err) { /* storage or UA blocked: full mode */ }
+  })();
+
   // The drawn cursor (magnet-cursor.js) hides the native one; flag it here
-  // in the head so the native pointer never flashes between pages.
-  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  // in the head so the native pointer never flashes between pages. Lite
+  // mode keeps the native pointer: a drawn one is only ever a frame behind.
+  if (!window.__siteLite && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     document.documentElement.classList.add('has-site-cursor');
     // A throwaway layer over the whole page from the very first paint, so
     // the first thing under the pointer already has `cursor: none`: the

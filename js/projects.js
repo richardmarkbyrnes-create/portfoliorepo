@@ -120,6 +120,7 @@ window.PROJECTS = {
     ],
     // Hero is a looping video set in the page markup; hover preview needs a still.
     previewImage: 'images/ask-ai-preview-loop.webp?v=10',
+    previewImageStill: 'images/ask-ai-preview-still.webp?v=1',
     previewAspect: '600 / 364',
     heroAspect: '1716 / 1044',
     paragraphs: [

@@ -6,8 +6,10 @@
 // toward the sun. Fine pointers only; text fields keep their own caret.
 (() => {
   if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  // Motion paused (the toolbar button): the native pointer stays.
-  if (document.documentElement.classList.contains('motion-paused')) {
+  // Motion paused (the toolbar button) or lite mode (theme-init.js, for
+  // machines that can't keep a drawn cursor on the mouse): the native
+  // pointer stays.
+  if (document.documentElement.classList.contains('motion-paused') || document.documentElement.classList.contains('lite')) {
     document.documentElement.classList.remove('has-site-cursor');
     document.getElementById('cursor-veil')?.remove();
     window.__siteCursorOff = true;
