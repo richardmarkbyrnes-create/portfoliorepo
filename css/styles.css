@@ -799,11 +799,11 @@ body {
 body::before {
   content: '';
   display: block;
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  /* Viewport-sized, not document-sized: the grain is a repeating tile, so
+     pinning it to the window looks the same and the compositor blends one
+     screen of it per frame instead of the whole page. */
+  position: fixed;
+  inset: 0;
   background-image: url('../images/bg-texture.png');
   background-repeat: repeat;
   background-size: 128px auto;
@@ -22533,6 +22533,16 @@ html body .project-preview-corner--br { bottom: -5px; right: -5px; }
 html.from-project body[data-page="home"] .animate-in {
   animation: none !important;
   opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+}
+html.from-project body[data-page="home"] .home-photo-arrow {
+  animation: none;
+  stroke-dashoffset: 0;
+}
+html.from-project body[data-page="home"] .home-photo-label {
+  animation: none;
+  opacity: 1;
 }
 html.from-project body[data-page="home"] .hero-title--home .hero-title-muted {
   animation: none;
@@ -22796,4 +22806,104 @@ html[data-season] body[data-project="custom-stickers"] .pc-image--loop.pc-image-
 html body[data-project="custom-stickers"].has-frame .pc-loop,
 html body[data-project="custom-stickers"].has-frame .pc-loop.pc-loop {
   background-image: url('../images/scene-stickers.webp?v=2');
+}
+
+/* ── Project close button: blur-fades out in place, tooltip centred ────
+   Leaving a project, the X stays put and dissolves (opacity + blur) in
+   every leaving state, including the slide-left variant above. Its
+   tooltip hangs from the button's centre with the arrow centred too. */
+html body[data-page="project"].page-is-leaving .pc-back,
+html body[data-page="project"].page-is-leaving .pc-back.pc-back--home,
+html body[data-page="project"].page-is-leaving.is-leaving-home .pc-back.pc-back--home {
+  opacity: 0;
+  filter: blur(6px);
+  transform: none;
+  translate: none;
+  transition:
+    opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Project to project the X still holds still (the hop rule above). */
+html body[data-page="project"].page-is-leaving.is-hopping .pc-back,
+html body[data-page="project"].page-is-leaving.is-hopping .pc-back.pc-back--home {
+  opacity: 1;
+  filter: none;
+  transition: none;
+}
+html body .pc-back .pc-back-tip {
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  transform-origin: top center;
+}
+html body .pc-back .pc-back-tip::before {
+  left: 50%;
+  right: auto;
+  margin-left: -4.5px;
+}
+
+/* ── Selected work: arrives with the rest of the page ─────────────────
+   The label, rule and rows were queued behind a ~2.4–3s delay left over
+   from the old hero-first choreography, so the list surfaced well after
+   About and Experience. Now it follows the same beat as those sections,
+   and when returning from a project it is simply there (the rows have
+   their own fadeUp, not .animate-in, so the from-project rule missed
+   them). */
+html body[data-page="home"] .work-column--experience .work-section-label.animate-in { animation-delay: 0s !important; }
+html body[data-page="home"] .work-column--experience .work-column-rule.animate-in { animation-delay: 0.15s !important; }
+html body[data-page="home"] .work-column--experience .work-row { animation-delay: calc(0.3s + var(--r, 0) * 0.12s); }
+html.from-project body[data-page="home"] .work-column--experience .work-row {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+
+/* ── Lite mode ─────────────────────────────────────────────────────────
+   theme-init.js adds html.lite on machines that render the site's
+   heavier effects as lag: Windows laptops on integrated graphics, anything
+   with few cores or little memory (?lite=1 forces it). The design holds;
+   what goes is the per-frame GPU work: backdrop blurs, the blended and
+   filtered grain, blur in the entrance animations, the animated hero
+   grain, and filters on playing video. The drawn cursor, the wheel easer
+   and the animated hover preview step aside in the scripts. */
+html.lite *,
+html.lite *::before,
+html.lite *::after {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+/* The edge blurs become a plain fade into the page colour: one layer, no
+   sampling. The layer keeps its opacity ramp so it still eases in. */
+html.lite .progressive-blur .layer { display: none; }
+html.lite .progressive-blur .layer.blur-8 {
+  display: block;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  background: linear-gradient(var(--blur-direction, to top), var(--bg) 0%, color-mix(in srgb, var(--bg) 70%, transparent) 40%, transparent 100%);
+}
+/* Toolbar and menus: the blur gave them their legibility over content;
+   a near-solid page colour does the same job. */
+html.lite .nav-primary,
+html.lite .nav-contact-menu,
+html.lite .theme-sheet,
+html.lite .pc-back,
+html.lite .pc-details-card { background-color: color-mix(in srgb, var(--bg) 94%, transparent); }
+/* Grain: still there, but flat. A blend mode plus a filter over the whole
+   viewport is a full-screen pass every frame. */
+html.lite body::before {
+  mix-blend-mode: normal !important;
+  filter: none !important;
+  opacity: 0.035 !important;
+}
+html[data-season="dark"].lite body::before { opacity: 0.05 !important; }
+html.lite .pc-image--loop.pc-image--scene::after { animation: none; }
+html.lite .dog-photo-polaroid-photo img,
+html.lite .dog-photo-polaroid-photo video { filter: none; }
+/* Entrances fade and rise without the blur (a blur animating on thirty
+   elements at once is the costliest second of the page). */
+@media (prefers-reduced-motion: no-preference) {
+  html.lite body .animate-in { animation-name: fadeUpNoBlur !important; }
+  html.lite body .animate-on-scroll-root:not(.is-in-view) .animate-in { filter: none; }
+  html.lite body[data-page="home"] .work-column--experience .work-row { animation-name: fadeUpNoBlur; }
 }
