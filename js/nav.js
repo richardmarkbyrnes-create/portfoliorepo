@@ -7,10 +7,10 @@
   // preview card in the menu.
   const THEMES = [
     { id: 'coconut', label: 'Jasmine', season: 'spring', scheme: 'light', bg: '#fbf9f3', fg: '#666a72', strong: '#1a1918' },
-    { id: 'lemon', label: 'Chamomile', season: 'normal', scheme: 'light', bg: '#f7ebbd', fg: '#846e36', strong: '#3e310d' },
-    { id: 'lime', label: 'Matcha', season: 'spring', scheme: 'light', bg: '#bdd083', fg: '#496e37', strong: '#193013' },
-    { id: 'peach', label: 'Chai', season: 'autumn', scheme: 'light', bg: '#eedac2', fg: '#956444', strong: '#3c2212' },
-    { id: 'watermelon', label: 'Hibiscus', season: 'spring', scheme: 'light', bg: '#f5cdd6', fg: '#974261', strong: '#69203c' },
+    { id: 'lemon', label: 'Chamomile', season: 'normal', scheme: 'light', bg: '#fcf6df', fg: '#846e36', strong: '#3e310d' },
+    { id: 'lime', label: 'Matcha', season: 'spring', scheme: 'light', bg: '#dae4b9', fg: '#496e37', strong: '#193013' },
+    { id: 'peach', label: 'Chai', season: 'autumn', scheme: 'light', bg: '#f6ecdf', fg: '#956444', strong: '#3c2212' },
+    { id: 'watermelon', label: 'Hibiscus', season: 'spring', scheme: 'light', bg: '#fae5ea', fg: '#974261', strong: '#69203c' },
     { id: 'mango', label: 'Coffee', season: 'dark', scheme: 'dark', bg: '#3b2416', fg: '#d1ae8a', strong: '#faefdf' },
     { id: 'blueberry', label: 'Earl Grey', season: 'dark', scheme: 'dark', bg: '#2a3556', fg: '#a9b5e3', strong: '#ffffff' },
     { id: 'plum', label: 'Lavender', season: 'dark', scheme: 'dark', bg: '#3a2e5c', fg: '#b2a6cd', strong: '#ffffff' },
@@ -85,7 +85,7 @@
     return `
       <div class="nav-theme" id="nav-theme">
         <button class="nav-icon-btn nav-label-btn theme-toggle" id="theme-toggle" type="button" aria-label="Change theme" aria-haspopup="dialog" aria-expanded="false" aria-controls="nav-theme-menu">
-          <span class="theme-toggle-icons theme-toggle-chip" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="theme-toggle-icons theme-toggle-brush" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="theme-brush-handle" d="M9.06 11.9l8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"/><path class="theme-brush-tip" d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"/></svg></span>
           <span class="nav-btn-label" id="theme-toggle-label">${(THEMES.find((t) => t.id === current) || THEMES[0]).label}</span>
         </button>
       </div>
