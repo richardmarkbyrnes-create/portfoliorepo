@@ -399,10 +399,10 @@ html:not([data-season]),
    winter. Only the colours that carry the fruit are set here. The card
    previews in the theme menu repeat bg/fg/strong from THEMES in nav.js. */
 [data-theme="coconut"] {
-  --bg: #fbf9f3;
+  --bg: #fdfcfa;
   --photo-mount: #ffffff;
-  --photo-mark: #fbf9f3;
-  --note-halo: rgba(251, 249, 243, 0.95);
+  --photo-mark: #fdfcfa;
+  --note-halo: rgba(253, 252, 250, 0.95);
   --text: #262420;
   --text-body: #1a1918;
   --text-muted: #636b7b;
@@ -411,7 +411,7 @@ html:not([data-season]),
   --text-secondary: #707a8a;
   --text-nav: #414857;
   --text-resume-header: #4c5462;
-  --surface: #fbf9f3;
+  --surface: #fdfcfa;
   --surface-muted: #efeeef;
   --nav-bg: rgba(251, 249, 243, 0.62);
   --theme-popover-bg: rgba(251, 249, 243, 0.48);
@@ -422,7 +422,7 @@ html:not([data-season]),
   --switcher-bg: rgba(251, 249, 243, 0.72);
   --line-art-stroke: #343330;
   --selection-bg: #262420;
-  --selection-color: #fbf9f3;
+  --selection-color: #fdfcfa;
 }
 
 [data-theme="lemon"] {
@@ -22580,7 +22580,7 @@ html[data-theme] body[data-page="project"] .pc-detail.pc-detail--scene,
 html[data-theme] body[data-page="project"] .pc-image--loop.pc-image--scene,
 html[data-season] body[data-page="project"] .pc-detail.pc-detail--scene,
 html[data-season] body[data-page="project"] .pc-image--loop.pc-image--scene {
-  background-image: url('../images/scene-spring-photo.webp?v=1');
+  background-image: url('../images/scene-pixel-sky.webp?v=1');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -22765,7 +22765,7 @@ html body[data-project="custom-stickers"].has-frame .pc-loop.pc-loop {
   border-bottom: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
   border-radius: 0;
   box-shadow: none;
-  background-image: url('../images/scene-spring-photo.webp?v=1');
+  background-image: url('../images/scene-pixel-sky.webp?v=1');
   background-size: cover;
   background-position: center;
 }
@@ -22930,11 +22930,12 @@ html body[data-page="home"] .xp-row {
   font-size: 14px;
   line-height: 1.4;
   letter-spacing: 0;
+  font-weight: 400;
   color: var(--text-light);
   animation-delay: calc(var(--i, 0) * 0.14s);
 }
 html body[data-page="home"] .xp-what { min-width: 0; }
-html body[data-page="home"] .xp-co { color: var(--text); font-weight: 500; }
+html body[data-page="home"] .xp-co { color: var(--text); font-weight: 400; }
 html body[data-page="home"] .xp-years {
   flex-shrink: 0;
   font-variant-numeric: tabular-nums;
@@ -22953,3 +22954,74 @@ html body[data-page="home"] .home-statement--experience .about-prints--xp.animat
 html body[data-page="home"] .footer-portrait .footer-portrait-dog { display: none; }
 html body[data-page="home"] .footer-portrait .footer-portrait-art { width: 200px; }
 html body[data-page="home"] .footer-portrait { right: 28px; }
+
+/* ── Statement sections: section name as a grey first line ─────────────
+   Experience and About drop the small-caps label and dashed rule. The
+   section name sits directly above the heading in the heading's own
+   type, in grey; the heading itself is all ink. */
+html body[data-page="home"] .home-statement--experience .home-statement-label,
+html body[data-page="home"] .home-statement--about .home-statement-label { display: none; }
+/* The dashed rule stays as the divider into each section, with room
+   below it before the grey section line. */
+html body[data-page="home"] .home-statement--experience .home-statement-rule,
+html body[data-page="home"] .home-statement--about .home-statement-rule { margin-bottom: 40px; }
+html body[data-page="home"] .home-statement--experience .home-statement-text,
+html body[data-page="home"] .home-statement--experience .home-statement-text strong,
+html body[data-page="home"] .home-statement--about .home-statement-text,
+html body[data-page="home"] .home-statement--about .home-statement-text strong { color: var(--text); }
+html body[data-page="home"] .home-statement--experience .home-statement-text .home-statement-kicker,
+html body[data-page="home"] .home-statement--about .home-statement-text .home-statement-kicker { color: var(--text-light); }
+
+/* ── Selected: the same grey section line, no small label or rule ─────── */
+html body[data-page="home"] .work-column--interactive .work-kicker {
+  color: var(--text-light);
+  font-size: 32px;
+  margin: 0 0 14px;
+}
+html body[data-page="home"] .work-column--interactive .work-kicker.animate-in { animation-delay: 1.6s !important; }
+
+/* ── Experience: a short paragraph under the heading ───────────────────
+   Set like the About bio (the bio's rules are scoped to its own column),
+   between the heading and the prints. */
+html body[data-page="home"] .home-statement--experience .xp-block { margin-top: 34px; }
+html body[data-page="home"] .home-statement--experience .xp-block .about-block-text {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: -0.015em;
+  color: var(--text-light);
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+html body[data-page="home"] .home-statement--experience .xp-block .about-link { color: var(--text); }
+html body[data-page="home"] .home-statement--experience .about-prints--xp.animate-in { animation-delay: 0.45s !important; }
+html body[data-page="home"] .home-statement--experience .xp-block .about-block-text.animate-in { animation-delay: 0.6s !important; }
+/* More room between the Selected divider and the first project. */
+html body[data-page="home"] .work-column--interactive .work-column-rule { margin-bottom: 40px; }
+
+/* ── Bio paragraphs all in grey: links and tool names included ───────── */
+html body[data-page="home"] .work-column--about .about-block-text .about-link,
+html body[data-page="home"] .work-column--about .about-block-text .about-tool,
+html body[data-page="home"] .home-statement--experience .xp-block .about-link { color: inherit; }
+
+/* ── Hero title at 36px ─────────────────────────────────────────────── */
+@media (min-width: 641px) {
+  html body[data-page="home"] .home-hero--board ~ .home-statement:not(.home-statement--work):not(.home-statement--about):not(.home-statement--experience) .home-statement-text,
+  html body[data-page="home"] .home-hero--board .home-statement-text { font-size: 36px; }
+}
+
+/* ── Project media: three pixel skies, taken in turn ───────────────────
+   project-nav.js numbers every scene block on the page in order
+   (data-scene 0, 1, 2, 0 …) so consecutive cut-outs sit on different
+   landscapes. Custom Stickers keeps its own scene (ruled later). */
+html body[data-page="project"] .pc-detail.pc-detail--scene[data-scene="1"],
+html body[data-page="project"] .pc-image--loop.pc-image--scene[data-scene="1"] {
+  background-image: url('../images/scene-pixel-cloud.webp?v=1');
+}
+html body[data-page="project"] .pc-detail.pc-detail--scene[data-scene="2"],
+html body[data-page="project"] .pc-image--loop.pc-image--scene[data-scene="2"] {
+  background-image: url('../images/scene-pixel-birds.webp?v=1');
+}

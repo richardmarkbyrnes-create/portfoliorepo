@@ -6,7 +6,7 @@
   // data-season); `scheme` drives color-scheme. bg/fg/strong paint the
   // preview card in the menu.
   const THEMES = [
-    { id: 'coconut', label: 'Jasmine', season: 'spring', scheme: 'light', bg: '#fbf9f3', fg: '#636b7b', strong: '#1a1918' },
+    { id: 'coconut', label: 'Jasmine', season: 'spring', scheme: 'light', bg: '#fdfcfa', fg: '#636b7b', strong: '#1a1918' },
     { id: 'lemon', label: 'Chamomile', season: 'normal', scheme: 'light', bg: '#fcf6df', fg: '#846e36', strong: '#3e310d' },
     { id: 'lime', label: 'Matcha', season: 'spring', scheme: 'light', bg: '#dae4b9', fg: '#496e37', strong: '#193013' },
     { id: 'peach', label: 'Chai', season: 'autumn', scheme: 'light', bg: '#f6ecdf', fg: '#956444', strong: '#3c2212' },
