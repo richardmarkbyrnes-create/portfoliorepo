@@ -22317,10 +22317,6 @@ html[data-season="dark"] .theme-sheet-panel {
   .theme-sheet .theme-card { scale: 1; }
 }
 
-/* Footer portrait (the line-art of Richard and the dogs, bottom right)
-   retired. The markup stays for now so the footer's spacing is unchanged. */
-body[data-page="home"] .footer-portrait { display: none !important; }
-
 /* ── Doodles on the about prints ───────────────────────────────────────
    A scribbled ring round Richard on the football print, in the hero
    ring's pen: the mark colour, round caps, a touch of shadow. It draws on
@@ -22916,3 +22912,44 @@ html body[data-page="home"] .home-statement-text.is-staged .hero-word { animatio
 html body[data-page="home"] .work-column--experience .work-section-label.animate-in { animation-delay: 1.6s !important; }
 html body[data-page="home"] .work-column--experience .work-column-rule.animate-in { animation-delay: 1.7s !important; }
 html body[data-page="home"] .work-column--experience .work-row { animation-delay: calc(1.8s + var(--r, 0) * 0.12s); }
+
+/* ── Experience: a plain list ──────────────────────────────────────────
+   One line per role: company in ink, role in grey after a comma, years
+   on the right. No logos, no blurbs. */
+html body[data-page="home"] .xp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 36px 0 40px;
+}
+html body[data-page="home"] .xp-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+  font-size: 14px;
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: var(--text-light);
+  animation-delay: calc(var(--i, 0) * 0.14s);
+}
+html body[data-page="home"] .xp-what { min-width: 0; }
+html body[data-page="home"] .xp-co { color: var(--text); font-weight: 500; }
+html body[data-page="home"] .xp-years {
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ── Experience: three prints under the heading ────────────────────────
+   The About section's polaroids, reused: team dinner, the Austin
+   barbecue, the game show. Sit below the heading and above the roles. */
+html body[data-page="home"] .home-statement--experience .about-prints--xp {
+  margin: 40px 0 0;
+}
+html body[data-page="home"] .home-statement--experience .about-prints--xp.animate-in { animation-delay: 0.45s !important; }
+
+/* ── Footer portrait: Richard alone, a size down ──────────────────────── */
+html body[data-page="home"] .footer-portrait .footer-portrait-dog { display: none; }
+html body[data-page="home"] .footer-portrait .footer-portrait-art { width: 200px; }
+html body[data-page="home"] .footer-portrait { right: 28px; }
