@@ -1276,3 +1276,12 @@ function initQuoteReveal(el) {
   document.addEventListener('click', () => { if (open) setOpen(false); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) { setOpen(false); btn.focus({ preventScroll: true }); } });
 })();
+
+// Project scenes: number the scene-backed blocks in page order so the CSS
+// can rotate them through the three pixel landscapes.
+(() => {
+  if (document.body.dataset.project === 'custom-stickers') return;
+  document.querySelectorAll('.pc-image--scene, .pc-detail--scene').forEach((el, i) => {
+    el.dataset.scene = String(i % 3);
+  });
+})();
