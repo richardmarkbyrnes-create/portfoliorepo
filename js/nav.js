@@ -11,7 +11,7 @@
     { id: 'lime', label: 'Matcha', season: 'spring', scheme: 'light', bg: '#dae4b9', fg: '#496e37', strong: '#193013' },
     { id: 'peach', label: 'Chai', season: 'autumn', scheme: 'light', bg: '#f6ecdf', fg: '#956444', strong: '#3c2212' },
     { id: 'watermelon', label: 'Hibiscus', season: 'spring', scheme: 'light', bg: '#fae5ea', fg: '#974261', strong: '#69203c' },
-    { id: 'mango', label: 'Coffee', season: 'dark', scheme: 'dark', bg: '#3b2416', fg: '#d1ae8a', strong: '#faefdf' },
+    { id: 'mango', label: 'Coffee', season: 'dark', scheme: 'dark', bg: '#2c1a10', fg: '#d1ae8a', strong: '#faefdf' },
     { id: 'blueberry', label: 'Earl Grey', season: 'dark', scheme: 'dark', bg: '#2a3556', fg: '#a9b5e3', strong: '#ffffff' },
     { id: 'plum', label: 'Lavender', season: 'dark', scheme: 'dark', bg: '#3a2e5c', fg: '#b2a6cd', strong: '#ffffff' },
     { id: 'cherry', label: 'Rooibos', season: 'dark', scheme: 'dark', bg: '#6e2a1e', fg: '#d4ae9a', strong: '#fff5ee' },
