@@ -22907,3 +22907,8 @@ html.lite .dog-photo-polaroid-photo video { filter: none; }
   html.lite body .animate-on-scroll-root:not(.is-in-view) .animate-in { filter: none; }
   html.lite body[data-page="home"] .work-column--experience .work-row { animation-name: fadeUpNoBlur; }
 }
+
+/* ── Hero: only the first line in ink ──────────────────────────────────
+   "Heyo, I'm Richard." full stop included; the rest, Miro too, in the
+   muted grey. The Miro link keeps its hover underline. */
+html body[data-page="home"] .home-statement .home-statement-text .hero-link strong { color: inherit; }
