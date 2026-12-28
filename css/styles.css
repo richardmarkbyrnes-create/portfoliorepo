@@ -405,19 +405,19 @@ html:not([data-season]),
   --note-halo: rgba(251, 249, 243, 0.95);
   --text: #262420;
   --text-body: #1a1918;
-  --text-muted: #666a72;
-  --text-subtle: #43474e;
-  --text-light: #8e939c;
-  --text-secondary: #74787f;
-  --text-nav: #43474e;
-  --text-resume-header: #4f535a;
+  --text-muted: #636b7b;
+  --text-subtle: #414857;
+  --text-light: #8a93a6;
+  --text-secondary: #707a8a;
+  --text-nav: #414857;
+  --text-resume-header: #4c5462;
   --surface: #fbf9f3;
   --surface-muted: #efeeef;
   --nav-bg: rgba(251, 249, 243, 0.62);
   --theme-popover-bg: rgba(251, 249, 243, 0.48);
   --nav-active-bg: rgba(251, 249, 243, 0.5);
   --nav-text-active: #191817;
-  --nav-text-inactive: #8c919a;
+  --nav-text-inactive: #8893a6;
   --hero-glow: rgba(251, 249, 243, 0.5);
   --switcher-bg: rgba(251, 249, 243, 0.72);
   --line-art-stroke: #343330;
@@ -22892,36 +22892,6 @@ html.lite .dog-photo-polaroid-photo video { filter: none; }
    muted grey. The Miro link keeps its hover underline. */
 html body[data-page="home"] .home-statement .home-statement-text .hero-link strong { color: inherit; }
 
-/* ── Theme switcher: a paintbrush, its tip dipped in the current theme ──
-   Handle in the text colour; the bristles filled with the theme's
-   secondary tone (its own tint, where the page colour would vanish into
-   the page behind it). Tilts a little while the tray is open. */
-html body .nav-primary .nav-icon-btn.theme-toggle .theme-toggle-brush,
-html body .nav-primary .nav-icon-btn.theme-toggle .theme-toggle-brush svg {
-  width: 20px;
-  height: 20px;
-}
-html body .nav-primary .theme-toggle .theme-toggle-brush {
-  display: block;
-  rotate: 0deg;
-  transition: rotate 0.4s cubic-bezier(0.32, 0.72, 0, 1);
-}
-html body .nav-primary .theme-toggle[aria-expanded="true"] .theme-toggle-brush { rotate: -14deg; }
-html body .nav-primary .theme-toggle .theme-toggle-brush svg {
-  position: static;
-  display: block;
-  width: 100%;
-  height: 100%;
-  opacity: 1;
-  transform: none;
-  filter: none;
-  overflow: visible;
-}
-html body .nav-primary .theme-toggle .theme-brush-tip {
-  fill: var(--text-muted);
-  transition: fill 0.3s ease;
-}
-
 /* ── Selected rows flush with the column ───────────────────────────────
    The old pill rows bled 8px past the column and padded it back; the big
    rows dropped the padding but kept the bleed, so their titles sat 8px
@@ -22930,3 +22900,19 @@ html body[data-page="home"] .work-column--interactive .work-list .work-row-main.
   margin-inline: 0;
   padding-inline: 0;
 }
+
+/* ── Entrances linger longer ───────────────────────────────────────────
+   The blur-and-rise on arriving text runs about 40% longer, so it reads
+   as a settle rather than a snap. The first-visit hero intro stretches
+   with it; the Selected rows' own fade matches. */
+html body .animate-in { --fade-dur: 1.75s; }
+html.hero-intro body .animate-in { --fade-dur: 2.2s; }
+html body[data-page="home"] .work-column--experience .work-row { animation-duration: 1.75s; }
+html body[data-page="home"] .home-statement-text.is-staged .hero-word { animation-duration: 1.3s; }
+
+/* ── Selected: label and number lead the first row by a beat ──────────
+   The block waits for the hero's words, then the label and rule come in
+   just ahead of the first project rather than alongside the hero. */
+html body[data-page="home"] .work-column--experience .work-section-label.animate-in { animation-delay: 1.6s !important; }
+html body[data-page="home"] .work-column--experience .work-column-rule.animate-in { animation-delay: 1.7s !important; }
+html body[data-page="home"] .work-column--experience .work-row { animation-delay: calc(1.8s + var(--r, 0) * 0.12s); }
