@@ -22921,3 +22921,12 @@ html body .nav-primary .theme-toggle .theme-brush-tip {
   fill: var(--text-muted);
   transition: fill 0.3s ease;
 }
+
+/* ── Selected rows flush with the column ───────────────────────────────
+   The old pill rows bled 8px past the column and padded it back; the big
+   rows dropped the padding but kept the bleed, so their titles sat 8px
+   left of the Selected label and rule. */
+html body[data-page="home"] .work-column--interactive .work-list .work-row-main.work-big {
+  margin-inline: 0;
+  padding-inline: 0;
+}
