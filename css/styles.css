@@ -539,10 +539,10 @@ html:not([data-season]),
 }
 
 [data-theme="mango"] {
-  --bg: #3b2416;
+  --bg: #2c1a10;
   --photo-mount: #ffffff;
   --photo-mark: #f2cfa5;
-  --note-halo: rgba(59, 36, 22, 0.95);
+  --note-halo: rgba(44, 26, 16, 0.95);
   --text: #e9c6a0;
   --text-body: #f8e4cd;
   --text-muted: #d1ae8a;
@@ -569,7 +569,7 @@ html:not([data-season]),
   --resume-paper: #492f20;
   --line-art-stroke: #e9c6a0;
   --selection-bg: #e9c6a0;
-  --selection-color: #3b2416;
+  --selection-color: #2c1a10;
 }
 
 [data-theme="blueberry"] {

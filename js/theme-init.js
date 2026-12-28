@@ -8,7 +8,7 @@
     lime: { bg: '#dae4b9', season: 'spring' },
     peach: { bg: '#f6ecdf', season: 'autumn' },
     watermelon: { bg: '#fae5ea', season: 'spring' },
-    mango: { bg: '#2a1a08', season: 'dark' },
+    mango: { bg: '#2c1a10', season: 'dark' },
     blueberry: { bg: '#1e2f80', season: 'dark' },
     plum: { bg: '#2a1b3d', season: 'dark' },
     cherry: { bg: '#5a1a2e', season: 'dark' },
