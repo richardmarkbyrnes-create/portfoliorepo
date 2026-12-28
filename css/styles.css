@@ -426,10 +426,10 @@ html:not([data-season]),
 }
 
 [data-theme="lemon"] {
-  --bg: #f7ebbd;
+  --bg: #fcf6df;
   --photo-mount: #ffffff;
   --photo-mark: #ebcd5e;
-  --note-halo: rgba(247, 235, 189, 0.95);
+  --note-halo: rgba(252, 246, 223, 0.95);
   --text: #5c4a1a;
   --text-body: #493a10;
   --text-muted: #846e36;
@@ -445,18 +445,18 @@ html:not([data-season]),
   --nav-active-bg: rgba(250, 243, 211, 0.5);
   --nav-text-active: #3e310d;
   --nav-text-inactive: #a69057;
-  --hero-glow: rgba(247, 235, 189, 0.5);
-  --switcher-bg: rgba(247, 235, 189, 0.72);
+  --hero-glow: rgba(252, 246, 223, 0.5);
+  --switcher-bg: rgba(252, 246, 223, 0.72);
   --line-art-stroke: #5c4a1a;
   --selection-bg: #5c4a1a;
-  --selection-color: #f7ebbd;
+  --selection-color: #fcf6df;
 }
 
 [data-theme="lime"] {
-  --bg: #bdd083;
+  --bg: #dae4b9;
   --photo-mount: #ffffff;
   --photo-mark: #c8dc8a;
-  --note-halo: rgba(189, 208, 131, 0.95);
+  --note-halo: rgba(218, 228, 185, 0.95);
   --text: #2a4420;
   --text-body: #1e3915;
   --text-muted: #496e37;
@@ -474,21 +474,21 @@ html:not([data-season]),
   --nav-active-bg: rgba(214, 226, 174, 0.5);
   --nav-text-active: #193013;
   --nav-text-inactive: #668d50;
-  --hero-glow: rgba(189, 208, 131, 0.5);
-  --switcher-bg: rgba(189, 208, 131, 0.72);
+  --hero-glow: rgba(218, 228, 185, 0.5);
+  --switcher-bg: rgba(218, 228, 185, 0.72);
   --white: #ccdb9d;
   --frame-border: #dbe5b7;
   --resume-paper: #e4ebc8;
   --line-art-stroke: #2a4420;
   --selection-bg: #2a4420;
-  --selection-color: #bdd083;
+  --selection-color: #dae4b9;
 }
 
 [data-theme="peach"] {
-  --bg: #eedac2;
+  --bg: #f6ecdf;
   --photo-mount: #ffffff;
   --photo-mark: #deb28a;
-  --note-halo: rgba(238, 218, 194, 0.95);
+  --note-halo: rgba(246, 236, 223, 0.95);
   --text: #6a3f26;
   --text-body: #4f2d19;
   --text-muted: #956444;
@@ -504,18 +504,18 @@ html:not([data-season]),
   --nav-active-bg: rgba(243, 229, 210, 0.5);
   --nav-text-active: #3c2212;
   --nav-text-inactive: #a08165;
-  --hero-glow: rgba(238, 218, 194, 0.5);
-  --switcher-bg: rgba(238, 218, 194, 0.72);
+  --hero-glow: rgba(246, 236, 223, 0.5);
+  --switcher-bg: rgba(246, 236, 223, 0.72);
   --line-art-stroke: #6a3f26;
   --selection-bg: #6a3f26;
-  --selection-color: #eedac2;
+  --selection-color: #f6ecdf;
 }
 
 [data-theme="watermelon"] {
-  --bg: #f5cdd6;
+  --bg: #fae5ea;
   --photo-mount: #ffffff;
   --photo-mark: #e295b3;
-  --note-halo: rgba(245, 205, 214, 0.95);
+  --note-halo: rgba(250, 229, 234, 0.95);
   --text: #7a2342;
   --text-body: #5e1b33;
   --text-muted: #974261;
@@ -531,11 +531,11 @@ html:not([data-season]),
   --nav-active-bg: rgba(247, 216, 223, 0.5);
   --nav-text-active: #69203c;
   --nav-text-inactive: #ad7087;
-  --hero-glow: rgba(245, 205, 214, 0.5);
-  --switcher-bg: rgba(245, 205, 214, 0.72);
+  --hero-glow: rgba(250, 229, 234, 0.5);
+  --switcher-bg: rgba(250, 229, 234, 0.72);
   --line-art-stroke: #7a2342;
   --selection-bg: #7a2342;
-  --selection-color: #f5cdd6;
+  --selection-color: #fae5ea;
 }
 
 [data-theme="mango"] {
@@ -22509,6 +22509,10 @@ html.from-project body[data-page="home"] .animate-in {
   animation: none !important;
   opacity: 1 !important;
   transform: none !important;
+}
+/* Clearing the entrance blur, except on the polaroid, whose drop shadow
+   is itself a filter and would go with it. */
+html.from-project body[data-page="home"] .animate-in:not(.home-photo) {
   filter: none !important;
 }
 html.from-project body[data-page="home"] .home-photo-arrow {
@@ -22887,3 +22891,33 @@ html.lite .dog-photo-polaroid-photo video { filter: none; }
    "Heyo, I'm Richard." full stop included; the rest, Miro too, in the
    muted grey. The Miro link keeps its hover underline. */
 html body[data-page="home"] .home-statement .home-statement-text .hero-link strong { color: inherit; }
+
+/* ── Theme switcher: a paintbrush, its tip dipped in the current theme ──
+   Handle in the text colour; the bristles filled with the theme's
+   secondary tone (its own tint, where the page colour would vanish into
+   the page behind it). Tilts a little while the tray is open. */
+html body .nav-primary .nav-icon-btn.theme-toggle .theme-toggle-brush,
+html body .nav-primary .nav-icon-btn.theme-toggle .theme-toggle-brush svg {
+  width: 20px;
+  height: 20px;
+}
+html body .nav-primary .theme-toggle .theme-toggle-brush {
+  display: block;
+  rotate: 0deg;
+  transition: rotate 0.4s cubic-bezier(0.32, 0.72, 0, 1);
+}
+html body .nav-primary .theme-toggle[aria-expanded="true"] .theme-toggle-brush { rotate: -14deg; }
+html body .nav-primary .theme-toggle .theme-toggle-brush svg {
+  position: static;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 1;
+  transform: none;
+  filter: none;
+  overflow: visible;
+}
+html body .nav-primary .theme-toggle .theme-brush-tip {
+  fill: var(--text-muted);
+  transition: fill 0.3s ease;
+}

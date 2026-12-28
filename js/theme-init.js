@@ -4,10 +4,10 @@
   // on (the landscape, stickers and dark-mode rules key off data-season).
   var FRUITS = {
     coconut: { bg: '#ffffff', season: 'spring' },
-    lemon: { bg: '#fff6c7', season: 'normal' },
-    lime: { bg: '#c9e265', season: 'spring' },
-    peach: { bg: '#ffe3d0', season: 'autumn' },
-    watermelon: { bg: '#ffd9df', season: 'spring' },
+    lemon: { bg: '#fcf6df', season: 'normal' },
+    lime: { bg: '#dae4b9', season: 'spring' },
+    peach: { bg: '#f6ecdf', season: 'autumn' },
+    watermelon: { bg: '#fae5ea', season: 'spring' },
     mango: { bg: '#2a1a08', season: 'dark' },
     blueberry: { bg: '#1e2f80', season: 'dark' },
     plum: { bg: '#2a1b3d', season: 'dark' },
