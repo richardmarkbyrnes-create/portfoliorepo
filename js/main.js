@@ -2186,6 +2186,49 @@ function initWorkCardStrip() {
   };
   window.addEventListener('pointerup', up);
   window.addEventListener('pointercancel', up);
+
+  // Dots under the strip: one per card, the one nearest its snap position
+  // lit. Each card's resting scroll offset mirrors the CSS snap (first flush
+  // left, last flush right, the rest centred), so the active dot flips as
+  // the strip settles rather than when a card merely crosses the middle.
+  const dots = [...document.querySelectorAll('.work-dots .work-dot')];
+  const cards = [...strip.querySelectorAll('.work-card')];
+  if (!dots.length || dots.length !== cards.length) return;
+  const targets = () => {
+    const stripRect = strip.getBoundingClientRect();
+    const max = strip.scrollWidth - strip.clientWidth;
+    return cards.map((card, i) => {
+      if (i === 0) return 0;
+      if (i === cards.length - 1) return max;
+      const r = card.getBoundingClientRect();
+      const centre = r.left - stripRect.left + strip.scrollLeft + r.width / 2;
+      return Math.min(max, Math.max(0, centre - strip.clientWidth / 2));
+    });
+  };
+  const setActive = (index) => {
+    dots.forEach((dot, i) => {
+      const on = i === index;
+      dot.classList.toggle('is-active', on);
+      dot.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  };
+  let raf = 0;
+  const update = () => {
+    raf = 0;
+    const t = targets();
+    const x = strip.scrollLeft;
+    let best = 0;
+    t.forEach((pos, i) => { if (Math.abs(pos - x) < Math.abs(t[best] - x)) best = i; });
+    setActive(best);
+  };
+  strip.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+  window.addEventListener('resize', update);
+  dots.forEach((dot, i) => {
+    dot.addEventListener('click', () => {
+      strip.scrollTo({ left: targets()[i], behavior: 'smooth' });
+    });
+  });
+  update();
 }
 
 // Footage below the fold (the Selected work cards, the About prints) is
