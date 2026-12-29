@@ -20589,7 +20589,7 @@ body[data-page="home"] .work-column--experience .work-list {
 body[data-page="home"] .work-column--experience .work-group { display: contents; }
 body[data-page="home"] .work-column--experience .work-group-rule { display: none; }
 body[data-page="home"] .work-column--experience .work-row { margin: 0; padding: 0; }
-body[data-page="home"] .work-column--experience .work-row-main {
+body[data-page="home"] .work-column--experience .work-row-main:not(.work-card) {
   display: flex;
   flex-direction: column;
   align-items: stretch;
@@ -23263,3 +23263,70 @@ html.lite body[data-page="home"] .work-list--cards .work-card-media--stickers:ha
 
 /* Section numbers a step lighter than the label beside them. */
 html body[data-page="home"] .work-section-num { color: color-mix(in srgb, var(--text-light) 60%, transparent); }
+
+/* ── Card to hero: the thumbnail travels into the project page ──────────
+   Clicking a Selected work card hands its thumbnail to the project's hero
+   through a cross-document view transition (@view-transition above).
+   project-nav.js names the clicked card's media; theme-init.js flags the
+   arriving page (html.hero-handoff) so its hero takes the same name and
+   skips its own entrance, leaving the morph to carry it in. */
+html.hero-handoff body[data-page="project"] .pc-image--main { view-transition-name: project-hero; }
+html.hero-handoff body[data-page="project"] .pc-image--main.animate-in,
+html.hero-handoff.page-entering-hold body[data-page="project"] .pc-image--main.animate-in {
+  animation: none;
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
+/* The frame grows and slides on a long ease; both snapshots fill it so
+   the two aspect ratios meet without letterboxing. */
+html.hero-handoff::view-transition-group(project-hero) {
+  animation-duration: 0.95s;
+  animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+}
+/* The corners ease from the card's 14px to the hero's square edge over the
+   frame's journey, rather than switching with the snapshots. */
+@keyframes heroHandoffCorners {
+  from { border-radius: 14px; }
+  to   { border-radius: 0; }
+}
+html.hero-handoff::view-transition-image-pair(project-hero) {
+  overflow: hidden;
+  animation: heroHandoffCorners 0.95s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+html.hero-handoff::view-transition-old(project-hero),
+html.hero-handoff::view-transition-new(project-hero) {
+  height: 100%;
+  object-fit: cover;
+  transform-origin: 50% 50%;
+}
+/* Inside the travelling frame the thumbnail swells and dissolves while the
+   hero's footage settles in from a touch larger, so the swap reads as one
+   continuous zoom rather than a flat cross-fade. */
+@keyframes heroHandoffOut {
+  from { opacity: 1; transform: scale(1); }
+  to   { opacity: 0; transform: scale(1.08); }
+}
+@keyframes heroHandoffIn {
+  from { opacity: 0; transform: scale(1.06); }
+  to   { opacity: 1; transform: scale(1); }
+}
+html.hero-handoff::view-transition-old(project-hero) {
+  animation: heroHandoffOut 0.6s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+html.hero-handoff::view-transition-new(project-hero) {
+  animation: heroHandoffIn 0.75s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+/* The pages themselves cross-fade on the same long curve. */
+html.hero-handoff::view-transition-old(root),
+html.hero-handoff::view-transition-new(root) {
+  animation-duration: 0.6s;
+  animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+}
+/* On the way out, the chosen card holds still and sharp while the rest of
+   the page is captured as it is. */
+html.hero-handoff body[data-page="home"] .work-card.is-handoff .work-card-media { translate: none; }
+/* While the hero travels in, the page beneath arrives without its blur-in:
+   a full-page filter running under the morph is what made it stutter. The
+   staggered entrances are held until the transition finishes (theme-init.js). */
+html.hero-handoff.page-entering .page { animation: none; }
