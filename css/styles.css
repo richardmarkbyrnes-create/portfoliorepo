@@ -22780,7 +22780,7 @@ html[data-season] body[data-project="custom-stickers"] .pc-detail.pc-detail--sce
 html[data-season] body[data-project="custom-stickers"] .pc-image--loop.pc-image--scene,
 html body[data-project="custom-stickers"].has-frame .pc-loop,
 html body[data-project="custom-stickers"].has-frame .pc-loop.pc-loop {
-  background-image: url('../images/scene-stickers.webp?v=2');
+  background-image: url('../images/scene-stickers.webp?v=3');
 }
 
 /* ── Project close button: blur-fades out in place, tooltip centred ────
@@ -23244,7 +23244,7 @@ html body[data-page="home"] .work-list--cards .work-card-media--scene .work-card
 /* Custom Stickers card: its footage on the aerial scene it has on its own
    page, 16:9 like the hero there. */
 html body[data-page="home"] .work-list--cards .work-card-media--stickers {
-  background-image: url('../images/scene-stickers-card.webp?v=1');
+  background-image: url('../images/scene-stickers-card.webp?v=2');
 }
 html body[data-page="home"] .work-list--cards .work-card-media--stickers .work-card-video { aspect-ratio: 16 / 9; }
 /* Lite mode: the video cards show a still instead of decoding footage. */
