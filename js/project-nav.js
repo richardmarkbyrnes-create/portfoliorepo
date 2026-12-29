@@ -149,9 +149,26 @@ function initQuoteReveal(el) {
     if (page) page.style.removeProperty('--pc-scale-gap');
   }
 
-  function navigateWithFade(href, { leaveProject = false } = {}) {
+  const HERO_HANDOFF_KEY = 'portfolio-hero-handoff';
+  const supportsCrossDocTransition = () => 'onpageswap' in window && CSS.supports('view-transition-name: a');
+
+  function navigateWithFade(href, { leaveProject = false, heroHandoff = null } = {}) {
     if (prefersReducedMotion()) {
       window.location.href = href;
+      return;
+    }
+    if (heroHandoff && supportsCrossDocTransition()) {
+      // The thumbnail is lifted out as its own layer and named; the arriving
+      // page names its hero the same (theme-init.js reads the flag before
+      // first paint). No blur-out here: the transition cross-fades the pages
+      // itself while the frame travels.
+      try { sessionStorage.setItem(HERO_HANDOFF_KEY, '1'); } catch (e) { /* storage blocked */ }
+      try { sessionStorage.setItem(FROM_HOME_KEY, '1'); } catch (e) { /* storage blocked */ }
+      heroHandoff.style.viewTransitionName = 'project-hero';
+      heroHandoff.closest('.work-card')?.classList.add('is-handoff');
+      document.documentElement.classList.add('hero-handoff');
+      document.body.classList.add('frame-to-project', 'is-leaving-to-project');
+      requestAnimationFrame(() => { window.location.href = href; });
       return;
     }
     document.body.classList.add('page-is-leaving');
@@ -333,7 +350,11 @@ function initQuoteReveal(el) {
       row.addEventListener('click', (event) => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
         event.preventDefault();
-        navigateWithFade(projectHref(slug));
+        // A card's thumbnail becomes the project's hero: the two are given
+        // the same view-transition name and the browser morphs one into the
+        // other across the navigation (cross-document view transition).
+        const media = row.classList.contains('work-card') ? row.querySelector('.work-card-media') : null;
+        navigateWithFade(projectHref(slug), { heroHandoff: media });
       });
     });
   }

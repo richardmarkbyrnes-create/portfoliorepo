@@ -134,6 +134,20 @@
       root.classList.remove('page-entering-hold');
       document.dispatchEvent(new Event('page-entering-go'));
     }
+    // Arriving by the card-to-hero handoff: the in-page entrances wait until
+    // that transition has finished, so the morph runs on a quiet main thread
+    // and nothing else moves under it.
+    if (root.classList.contains('hero-handoff') && 'onpagereveal' in window) {
+      window.addEventListener('pagereveal', function (event) {
+        if (event.viewTransition) {
+          event.viewTransition.finished.then(release, release);
+        } else {
+          requestAnimationFrame(function () { requestAnimationFrame(release); });
+        }
+      }, { once: true });
+      setTimeout(release, 2500);
+      return;
+    }
     // Two frames after the DOM is in: the first frame paints the page at its
     // starting pose, the second starts the move from there.
     document.addEventListener('DOMContentLoaded', function () {
@@ -142,6 +156,18 @@
     // Backstop, so the page can never be left waiting.
     setTimeout(release, 1500);
   }
+
+  // Arriving from a Selected work card: the hero carries the same
+  // view-transition name as the card's thumbnail and skips its own entrance,
+  // so the browser can morph one into the other.
+  (function markHeroHandoff() {
+    try {
+      if (sessionStorage.getItem('portfolio-hero-handoff')) {
+        sessionStorage.removeItem('portfolio-hero-handoff');
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('hero-handoff');
+      }
+    } catch (err) { /* storage blocked */ }
+  })();
 
   markPageEntering();
 
@@ -188,6 +214,7 @@
   }
 
   markCornerHandoff();
+
 
   // The line-art illustration draws itself in once per session. Unlike the hero
   // flourish this one sits below the fold, so the flag can't be spent here on
