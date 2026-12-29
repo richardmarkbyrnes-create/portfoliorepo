@@ -23333,8 +23333,7 @@ html.hero-handoff body[data-page="home"] .work-card.is-handoff .work-card-media 
    staggered entrances are held until the transition finishes (theme-init.js). */
 html.hero-handoff.page-entering .page { animation: none; }
 
-/* One About column: the experience statement wears the About label, and the
-   second statement follows on under its prints without a label or rule. */
-body[data-page="home"] .home-statement--merged { margin-top: 72px; }
-body[data-page="home"] .home-statement--merged .home-statement-text { animation-delay: 0s !important; }
-body[data-page="home"] .home-statement--merged .about-prints.animate-in { animation-delay: 0.25s !important; }
+
+/* About statement: three sentences, each on its own block with a breath between. */
+body[data-page="home"] .home-statement--about .home-statement-line { display: block; }
+body[data-page="home"] .home-statement--about .home-statement-line + .home-statement-line { margin-top: 0.55em; }
