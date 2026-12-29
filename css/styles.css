@@ -23344,3 +23344,38 @@ body[data-page="home"] .home-statement--about .home-statement-line--loud { color
 /* Bio paragraphs a shade darker: the secondary grey nudged toward full ink. */
 html body[data-page="home"] .work-column--about .about-block-text { color: color-mix(in srgb, var(--text-secondary) 78%, var(--text)); }
 
+
+/* ── Dots under the work strip: which card is in view, and that there are
+   more. The lit dot stretches to a short pill; the rest stay faint. ─── */
+body[data-page="home"] .work-dots {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0 0;
+  animation-delay: calc(1.8s + var(--i, 0) * 0.12s);
+}
+body[data-page="home"] .work-dot {
+  appearance: none;
+  -webkit-appearance: none;
+  display: block;
+  width: 6px;
+  height: 6px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text-light) 45%, transparent);
+  cursor: pointer;
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+}
+body[data-page="home"] .work-dot:hover { background: var(--text-light); }
+body[data-page="home"] .work-dot.is-active {
+  width: 18px;
+  background: color-mix(in srgb, var(--text) 55%, var(--text-light));
+}
+body[data-page="home"] .work-dot:focus-visible {
+  outline: 2px solid var(--text-light);
+  outline-offset: 3px;
+}
+html.lite body[data-page="home"] .work-dot { transition: none; }
