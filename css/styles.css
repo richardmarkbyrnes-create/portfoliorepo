@@ -23340,3 +23340,6 @@ body[data-page="home"] .home-statement--about .home-statement-line + .home-state
 /* Colour by sentence: the opener quiet, the rest in full ink, company names quiet. */
 body[data-page="home"] .home-statement--about .home-statement-line--quiet { color: var(--text); }
 body[data-page="home"] .home-statement--about .home-statement-line--loud { color: var(--text-light); }
+
+/* Bio paragraphs a shade darker: the secondary grey nudged toward full ink. */
+html body[data-page="home"] .work-column--about .about-block-text { color: color-mix(in srgb, var(--text-secondary) 78%, var(--text)); }
