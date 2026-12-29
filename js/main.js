@@ -1801,6 +1801,7 @@ initRecordNotes();
 initRecordPeek();
 initProjectRowDetails();
 initWorkCardStrip();
+initDeferredVideos();
 initSmoothScroll();
 initSmoothWheel();
 initKeyboardNav();
@@ -2185,4 +2186,30 @@ function initWorkCardStrip() {
   };
   window.addEventListener('pointerup', up);
   window.addEventListener('pointercancel', up);
+}
+
+// Footage below the fold (the Selected work cards, the About prints) is
+// marked up with data-src and preload="none": nothing is fetched until the
+// video comes within a screen of the viewport, then it loads and plays.
+// Without IntersectionObserver everything loads at once, as before.
+function initDeferredVideos() {
+  const videos = [...document.querySelectorAll('video[data-src]')];
+  if (!videos.length) return;
+  const start = (video) => {
+    if (!video.dataset.src) return;
+    video.src = video.dataset.src;
+    video.removeAttribute('data-src');
+    video.autoplay = true;
+    const play = video.play();
+    if (play && play.catch) play.catch(() => {});
+  };
+  if (!('IntersectionObserver' in window)) { videos.forEach(start); return; }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      start(entry.target);
+      io.unobserve(entry.target);
+    });
+  }, { rootMargin: '100% 0px' });
+  videos.forEach((video) => io.observe(video));
 }

@@ -19658,8 +19658,8 @@ html[data-season="dark"] body[data-page="home"] .home-photo::after {
 /* The grain over the photo is masked by the photo itself, so it never
    shows on the dithered-away corners. */
 body[data-page="home"] .home-photo::after {
-  -webkit-mask: url('../images/hero-kitchen.webp?v=2') center / 100% 100% no-repeat;
-  mask: url('../images/hero-kitchen.webp?v=2') center / 100% 100% no-repeat;
+  -webkit-mask: url('../images/hero-kitchen.webp?v=5') center / 100% 100% no-repeat;
+  mask: url('../images/hero-kitchen.webp?v=5') center / 100% 100% no-repeat;
 }
 
 /* Hero photo as a print: white border, soft corners, a faint shadow, and
@@ -23225,7 +23225,9 @@ html body[data-page="home"] .work-list--cards .work-card-media--scene {
   place-items: center;
   padding: 3% 3.5%;
   box-sizing: border-box;
-  background: url('../images/scene-pixel-sky.webp?v=1') center / cover no-repeat;
+  /* A 1000px cut of the project hero's landscape: the card is never wider
+     than 460px. */
+  background: url('../images/scene-pixel-sky-card.webp?v=1') center / cover no-repeat;
 }
 html body[data-page="home"] .work-list--cards .work-card-media--scene .work-card-video {
   width: 100%;
@@ -23242,7 +23244,7 @@ html body[data-page="home"] .work-list--cards .work-card-media--scene .work-card
 /* Custom Stickers card: its footage on the aerial scene it has on its own
    page, 16:9 like the hero there. */
 html body[data-page="home"] .work-list--cards .work-card-media--stickers {
-  background-image: url('../images/scene-stickers.webp?v=2');
+  background-image: url('../images/scene-stickers-card.webp?v=1');
 }
 html body[data-page="home"] .work-list--cards .work-card-media--stickers .work-card-video { aspect-ratio: 16 / 9; }
 /* Lite mode: the video cards show a still instead of decoding footage. */
