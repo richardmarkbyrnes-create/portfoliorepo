@@ -22955,31 +22955,6 @@ html body[data-page="home"] .footer-portrait .footer-portrait-dog { display: non
 html body[data-page="home"] .footer-portrait .footer-portrait-art { width: 200px; }
 html body[data-page="home"] .footer-portrait { right: 28px; }
 
-/* ── Statement sections: section name as a grey first line ─────────────
-   Experience and About drop the small-caps label and dashed rule. The
-   section name sits directly above the heading in the heading's own
-   type, in grey; the heading itself is all ink. */
-html body[data-page="home"] .home-statement--experience .home-statement-label,
-html body[data-page="home"] .home-statement--about .home-statement-label { display: none; }
-/* The dashed rule stays as the divider into each section, with room
-   below it before the grey section line. */
-html body[data-page="home"] .home-statement--experience .home-statement-rule,
-html body[data-page="home"] .home-statement--about .home-statement-rule { margin-bottom: 40px; }
-html body[data-page="home"] .home-statement--experience .home-statement-text,
-html body[data-page="home"] .home-statement--experience .home-statement-text strong,
-html body[data-page="home"] .home-statement--about .home-statement-text,
-html body[data-page="home"] .home-statement--about .home-statement-text strong { color: var(--text); }
-html body[data-page="home"] .home-statement--experience .home-statement-text .home-statement-kicker,
-html body[data-page="home"] .home-statement--about .home-statement-text .home-statement-kicker { color: var(--text-light); }
-
-/* ── Selected: the same grey section line, no small label or rule ─────── */
-html body[data-page="home"] .work-column--interactive .work-kicker {
-  color: var(--text-light);
-  font-size: 32px;
-  margin: 0 0 14px;
-}
-html body[data-page="home"] .work-column--interactive .work-kicker.animate-in { animation-delay: 1.6s !important; }
-
 /* ── Experience: a short paragraph under the heading ───────────────────
    Set like the About bio (the bio's rules are scoped to its own column),
    between the heading and the prints. */
@@ -22999,8 +22974,6 @@ html body[data-page="home"] .home-statement--experience .xp-block .about-block-t
 html body[data-page="home"] .home-statement--experience .xp-block .about-link { color: var(--text); }
 html body[data-page="home"] .home-statement--experience .about-prints--xp.animate-in { animation-delay: 0.45s !important; }
 html body[data-page="home"] .home-statement--experience .xp-block .about-block-text.animate-in { animation-delay: 0.6s !important; }
-/* More room between the Selected divider and the first project. */
-html body[data-page="home"] .work-column--interactive .work-column-rule { margin-bottom: 40px; }
 
 /* ── Bio paragraphs all in grey: links and tool names included ───────── */
 html body[data-page="home"] .work-column--about .about-block-text .about-link,
@@ -23026,3 +22999,22 @@ html body[data-page="project"] .pc-detail.pc-detail--scene[data-scene="2"],
 html body[data-page="project"] .pc-image--loop.pc-image--scene[data-scene="2"] {
   background-image: url('../images/scene-pixel-birds.webp?v=1');
 }
+
+/* ── Edge blurs: chromatic fringe on the outer band ────────────────────
+   nav.js appends three of these (and the #frame-chroma SVG filter) to
+   each progressive blur, anchored to the frame edge at stepped heights.
+   Each re-samples the blurred backdrop with the colour channels pulled
+   apart before the blur layers above soften it, so type passing out
+   through the frame splits into warm and cool edges as it goes soft,
+   the split compounding towards the edge. No mask: Chrome drops url()
+   backdrop filters under one. */
+.progressive-blur .layer.blur-chroma {
+  z-index: 0;
+  inset: auto 0;
+  height: var(--h, 56px);
+  -webkit-backdrop-filter: url(#frame-chroma);
+  backdrop-filter: url(#frame-chroma);
+}
+.progressive-blur.top-blur-stack .layer.blur-chroma { top: 0; }
+.progressive-blur.bottom-blur .layer.blur-chroma { bottom: 0; }
+html.lite .progressive-blur .layer.blur-chroma { display: none; }
