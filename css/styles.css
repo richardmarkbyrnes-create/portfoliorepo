@@ -23018,3 +23018,59 @@ html body[data-page="project"] .pc-image--loop.pc-image--scene[data-scene="2"] {
 .progressive-blur.top-blur-stack .layer.blur-chroma { top: 0; }
 .progressive-blur.bottom-blur .layer.blur-chroma { bottom: 0; }
 html.lite .progressive-blur .layer.blur-chroma { display: none; }
+
+/* ── Experience list: the old role blurbs back under each line ─────────
+   One short paragraph per role, in the list's grey, indented nothing,
+   with a tighter gap to its own row than to the next role. */
+html body[data-page="home"] .xp-list { gap: 14px; }
+html body[data-page="home"] .xp-desc {
+  margin: 0 0 26px;
+  max-width: 62ch;
+  font-size: 14px;
+  line-height: 1.55;
+  letter-spacing: 0;
+  font-weight: 400;
+  color: var(--text-light);
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  animation-delay: calc(var(--i, 0) * 0.14s + 0.08s);
+}
+html body[data-page="home"] .xp-desc:last-child { margin-bottom: 0; }
+
+/* ── Footer links: plain words, dotted underline on hover ──────────────
+   LinkedIn and Email me drop their icons and the tinted pill. Hovering
+   draws a dotted rule under the word, nothing else moves. The thin
+   divider between them stays. */
+html body .site-footer-btn,
+html body .site-footer-btn:hover,
+html body .site-footer-btn:active,
+html[data-season="dark"] body .site-footer-btn:hover,
+html body[data-page="project"] .pc-talk .site-footer-btn,
+html body[data-page="project"] .pc-talk .site-footer-btn:hover {
+  gap: 0;
+  padding: 8px 0;
+  background: transparent;
+  box-shadow: none;
+  scale: 1;
+}
+html body .site-footer-actions { gap: 28px; }
+html body .site-footer-btn + .site-footer-btn::before { left: -14px; }
+html body .site-footer-btn > svg { display: none; }
+html body .site-footer-btn > span {
+  text-decoration: underline dotted transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  transition: text-decoration-color 0.18s ease;
+}
+@media (hover: hover) {
+  html body .site-footer-btn:hover > span { text-decoration-color: currentColor; }
+}
+
+/* ── Experience years in the mono ──────────────────────────────────────
+   Same face and size as the section numbers. */
+html body[data-page="home"] .xp-years {
+  font-family: ui-monospace, 'SF Mono', Menlo, 'JetBrains Mono', Consolas, monospace;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
