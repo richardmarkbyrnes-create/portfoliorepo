@@ -132,7 +132,7 @@ window.PROJECTS = {
   },
   'customer-insights': {
     // Two shots for the next-project pill's thumbnails.
-    nextShots: ['images/canvas-insights-hero.webp?v=3', 'images/canvas-insights-preview.webp?v=7'],
+    nextShots: ['images/canvas-insights-hero.webp?v=3', 'images/canvas-insights-preview.webp?v=9'],
     // Shown in the project details panel.
     contribution: 'Designed the insight card system and how it lands on the canvas, working with engineering on what metadata could travel with each card and with research on how teams cite findings in workshops.',
     title: 'Canvas Insights',
@@ -153,7 +153,7 @@ window.PROJECTS = {
       'images/canvas-insights-hero.webp?v=3',
     ],
     // Hover preview on the home page, in a frame its own shape.
-    previewImage: 'images/canvas-insights-preview.webp?v=7',
+    previewImage: 'images/canvas-insights-preview.webp?v=9',
     previewAspect: '3286 / 2056',
     heroAspect: '2842 / 1856',
     heroFit: 'contain',
