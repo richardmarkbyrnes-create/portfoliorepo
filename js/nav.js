@@ -405,10 +405,11 @@
 
 // Edge blurs: a lens-like colour split on the outermost band. One SVG filter
 // (red pulled left, blue pulled right, lightly softened) is appended to the
-// page and applied as a backdrop-filter by three short layers on each blur
-// stack. Chrome drops url() backdrop filters under a mask or clip, so the
-// fade is stepped instead: the layers overlap at the frame edge, where the
-// split compounds, and thin out towards the content. Browsers without
+// page and applied as a backdrop-filter by a run of shallow layers on each
+// blur stack. Chrome drops url() backdrop filters under a mask or clip, so
+// the fade is built from steps instead: the layers overlap at the frame
+// edge, where the split compounds, and thin out (in count and opacity)
+// towards the content. Browsers without
 // url() backdrop filters (Safari) ignore them and keep the plain blur;
 // lite mode skips it entirely.
 (() => {
@@ -430,21 +431,26 @@ function addFrameChroma() {
   svg.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
   svg.innerHTML = `<filter id="frame-chroma" color-interpolation-filters="sRGB" x="-5%" y="-5%" width="110%" height="110%">
     <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r"/>
-    <feOffset in="r" dx="-1.6" dy="0" result="ro"/>
+    <feOffset in="r" dx="-0.8" dy="0" result="ro"/>
     <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g"/>
     <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b"/>
-    <feOffset in="b" dx="1.6" dy="0" result="bo"/>
+    <feOffset in="b" dx="0.8" dy="0" result="bo"/>
     <feComposite in="ro" in2="g" operator="arithmetic" k2="1" k3="1" result="rg"/>
     <feComposite in="rg" in2="bo" operator="arithmetic" k2="1" k3="1" result="rgb"/>
-    <feGaussianBlur in="rgb" stdDeviation="0.5"/>
+    <feGaussianBlur in="rgb" stdDeviation="0.3"/>
   </filter>`;
   document.body.appendChild(svg);
+  // Eight shallow passes, 200px down to 60px tall, each a 0.8px split and
+  // the taller (innermost-reaching) ones fainter, so the fringe ramps in
+  // smoothly from the content instead of starting at a hard line.
   stacks.forEach((stack) => {
-    [100, 150, 200].forEach((h) => {
+    const n = 8;
+    for (let i = 0; i < n; i += 1) {
       const layer = document.createElement('div');
       layer.className = 'layer blur-chroma';
-      layer.style.setProperty('--h', h + 'px');
+      layer.style.setProperty('--h', (200 - i * 20) + 'px');
+      layer.style.opacity = String(0.3 + (0.7 * i) / (n - 1));
       stack.appendChild(layer);
-    });
+    }
   });
 }
