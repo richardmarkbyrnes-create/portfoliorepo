@@ -402,3 +402,49 @@
   initContact();
   initNavIntro();
 })();
+
+// Edge blurs: a lens-like colour split on the outermost band. One SVG filter
+// (red pulled left, blue pulled right, lightly softened) is appended to the
+// page and applied as a backdrop-filter by three short layers on each blur
+// stack. Chrome drops url() backdrop filters under a mask or clip, so the
+// fade is stepped instead: the layers overlap at the frame edge, where the
+// split compounds, and thin out towards the content. Browsers without
+// url() backdrop filters (Safari) ignore them and keep the plain blur;
+// lite mode skips it entirely.
+(() => {
+  // nav.js loads in <head>, before the stacks exist: wait for the DOM.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', addFrameChroma, { once: true });
+  } else {
+    addFrameChroma();
+  }
+})();
+function addFrameChroma() {
+  if (document.documentElement.classList.contains('lite')) return;
+  const stacks = document.querySelectorAll('.progressive-blur');
+  if (!stacks.length) return;
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('width', '0');
+  svg.setAttribute('height', '0');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
+  svg.innerHTML = `<filter id="frame-chroma" color-interpolation-filters="sRGB" x="-5%" y="-5%" width="110%" height="110%">
+    <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r"/>
+    <feOffset in="r" dx="-1.6" dy="0" result="ro"/>
+    <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g"/>
+    <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b"/>
+    <feOffset in="b" dx="1.6" dy="0" result="bo"/>
+    <feComposite in="ro" in2="g" operator="arithmetic" k2="1" k3="1" result="rg"/>
+    <feComposite in="rg" in2="bo" operator="arithmetic" k2="1" k3="1" result="rgb"/>
+    <feGaussianBlur in="rgb" stdDeviation="0.5"/>
+  </filter>`;
+  document.body.appendChild(svg);
+  stacks.forEach((stack) => {
+    [100, 150, 200].forEach((h) => {
+      const layer = document.createElement('div');
+      layer.className = 'layer blur-chroma';
+      layer.style.setProperty('--h', h + 'px');
+      stack.appendChild(layer);
+    });
+  });
+}
