@@ -375,6 +375,8 @@ function initSmoothWheel() {
     if (lowPower) return;
     if (event.ctrlKey) return;
     if (event.target.closest && event.target.closest('.project-overlay, .theme-switcher-options, .work-slideshow-thumbs')) return;
+    // A sideways swipe over the Selected work strip scrolls the strip, natively.
+    if (event.target.closest && event.target.closest('.work-list--cards') && Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
 
     const mult = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1;
     event.preventDefault();
@@ -522,7 +524,8 @@ function initProjectPreview() {
   // overlapping thumbnails fanned out instead of a single framed hero (as many
   // as there are img slots in .project-preview-stack).
   const stackImages = [...preview.querySelectorAll('.project-preview-stack img')];
-  const rows = document.querySelectorAll('.work-column--interactive .work-row-main[data-project], .work-column--interactive .work-row-main[data-preview-stack]');
+  // Cards carry their preview inline; the floating frame is for plain rows.
+  const rows = document.querySelectorAll('.work-column--interactive .work-row-main[data-project]:not(.work-card), .work-column--interactive .work-row-main[data-preview-stack]');
   if (!image || !rows.length) return;
 
   const projects = window.PROJECTS || {};
@@ -1797,6 +1800,7 @@ initHobbyPhotoFlip();
 initRecordNotes();
 initRecordPeek();
 initProjectRowDetails();
+initWorkCardStrip();
 initSmoothScroll();
 initSmoothWheel();
 initKeyboardNav();
@@ -2135,3 +2139,50 @@ function initThemeBurst() {
 }
 
 initThemeBurst();
+
+// Selected work strip: drag to scroll with a mouse (trackpads and touch
+// scroll it natively). A drag past a few pixels swallows the click that
+// would otherwise open the card under the pointer when the button lifts.
+function initWorkCardStrip() {
+  const strip = document.querySelector('.work-list--cards');
+  if (!strip) return;
+  // The strip spans the window; its mask needs to know how wide the column
+  // it sits in is, to stay solid across it and fade beyond.
+  const column = strip.parentElement;
+  const measure = () => {
+    const cs = getComputedStyle(column);
+    const w = column.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    strip.style.setProperty('--col-w', `${Math.round(w)}px`);
+  };
+  measure();
+  if (window.ResizeObserver) new ResizeObserver(measure).observe(column);
+  else window.addEventListener('resize', measure);
+  let down = false;
+  let moved = false;
+  let startX = 0;
+  let startLeft = 0;
+  strip.addEventListener('pointerdown', (event) => {
+    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    down = true;
+    moved = false;
+    startX = event.clientX;
+    startLeft = strip.scrollLeft;
+  });
+  window.addEventListener('pointermove', (event) => {
+    if (!down) return;
+    const dx = event.clientX - startX;
+    if (!moved && Math.abs(dx) < 4) return;
+    if (!moved) { moved = true; strip.classList.add('is-dragging'); }
+    strip.scrollLeft = startLeft - dx;
+  });
+  const up = () => {
+    if (!down) return;
+    down = false;
+    if (moved) {
+      // Let the click that follows the release fall on nothing.
+      setTimeout(() => strip.classList.remove('is-dragging'), 0);
+    }
+  };
+  window.addEventListener('pointerup', up);
+  window.addEventListener('pointercancel', up);
+}
