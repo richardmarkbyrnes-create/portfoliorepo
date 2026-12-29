@@ -23337,3 +23337,6 @@ html.hero-handoff.page-entering .page { animation: none; }
 /* About statement: three sentences, each on its own block with a breath between. */
 body[data-page="home"] .home-statement--about .home-statement-line { display: block; }
 body[data-page="home"] .home-statement--about .home-statement-line + .home-statement-line { margin-top: 0.55em; }
+/* Colour by sentence: the opener quiet, the rest in full ink, company names quiet. */
+body[data-page="home"] .home-statement--about .home-statement-line--quiet { color: var(--text); }
+body[data-page="home"] .home-statement--about .home-statement-line--loud { color: var(--text-light); }
