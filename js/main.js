@@ -2229,6 +2229,71 @@ function initWorkCardStrip() {
     });
   });
   update();
+
+  // Glass arrows on the column's edges, centred on the media: the right one
+  // shows while the pointer is over a card still (partly) off to the right,
+  // the left one over a card back to the left; a click carries the strip to
+  // the next or previous snap stop. Hidden at the ends and on touch.
+  const prev = column.querySelector('.work-strip-arrow--prev');
+  const next = column.querySelector('.work-strip-arrow--next');
+  if (!prev || !next || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  prev.hidden = false;
+  next.hidden = false;
+  const activeIndex = () => dots.findIndex((d) => d.classList.contains('is-active'));
+  const place = () => {
+    const card = cards[0];
+    const media = card.querySelector('.work-card-media');
+    if (!media) return;
+    // From layout, not the animated rects: the cards are still rising in
+    // when this first runs, so their boxes sit below where they settle.
+    // A card's layout top is the strip's content-box top; the media's
+    // offset within the card is unaffected by the card's own transform.
+    const s = strip.getBoundingClientRect();
+    const c = column.getBoundingClientRect();
+    const cardTop = s.top + parseFloat(getComputedStyle(strip).paddingTop);
+    const m = media.getBoundingClientRect();
+    const inCard = m.top - card.getBoundingClientRect().top;
+    const top = `${Math.round(cardTop - c.top + inCard + m.height / 2)}px`;
+    prev.style.top = top;
+    next.style.top = top;
+  };
+  place();
+  if (window.ResizeObserver) new ResizeObserver(place).observe(column);
+  const timers = new Map();
+  const canShow = (btn) => (btn === next ? activeIndex() < cards.length - 1 : activeIndex() > 0);
+  const show = (btn) => {
+    clearTimeout(timers.get(btn));
+    btn.classList.toggle('is-shown', canShow(btn));
+  };
+  const hide = (btn) => {
+    clearTimeout(timers.get(btn));
+    timers.set(btn, setTimeout(() => btn.classList.remove('is-shown'), 120));
+  };
+  cards.forEach((card, i) => {
+    card.addEventListener('pointerenter', () => {
+      const a = activeIndex();
+      if (i > a) { show(next); hide(prev); }
+      else if (i < a) { show(prev); hide(next); }
+      else { hide(next); hide(prev); }
+    });
+    card.addEventListener('pointerleave', () => { hide(next); hide(prev); });
+  });
+  [prev, next].forEach((btn) => {
+    btn.addEventListener('pointerenter', () => show(btn));
+    btn.addEventListener('pointerleave', () => hide(btn));
+    btn.addEventListener('click', () => {
+      const t = targets();
+      const i = btn === next
+        ? Math.min(cards.length - 1, activeIndex() + 1)
+        : Math.max(0, activeIndex() - 1);
+      strip.scrollTo({ left: t[i], behavior: 'smooth' });
+      if (!canShow(btn)) hide(btn);
+    });
+  });
+  strip.addEventListener('scroll', () => {
+    if (!canShow(next)) next.classList.remove('is-shown');
+    if (!canShow(prev)) prev.classList.remove('is-shown');
+  }, { passive: true });
 }
 
 // About prints: a perspective tilt that follows the cursor. The pointer's
