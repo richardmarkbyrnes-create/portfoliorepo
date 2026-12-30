@@ -440,7 +440,7 @@ function addFrameChroma() {
     <feGaussianBlur in="rgb" stdDeviation="0.3"/>
   </filter>`;
   document.body.appendChild(svg);
-  // Eight shallow passes, 200px down to 60px tall, each a 0.8px split and
+  // Eight shallow passes, 140px down to 42px tall, each a 0.8px split and
   // the taller (innermost-reaching) ones fainter, so the fringe ramps in
   // smoothly from the content instead of starting at a hard line.
   stacks.forEach((stack) => {
@@ -448,7 +448,7 @@ function addFrameChroma() {
     for (let i = 0; i < n; i += 1) {
       const layer = document.createElement('div');
       layer.className = 'layer blur-chroma';
-      layer.style.setProperty('--h', (200 - i * 20) + 'px');
+      layer.style.setProperty('--h', (140 - i * 14) + 'px');
       layer.style.opacity = String(0.3 + (0.7 * i) / (n - 1));
       stack.appendChild(layer);
     }
