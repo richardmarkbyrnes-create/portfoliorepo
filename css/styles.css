@@ -23779,3 +23779,14 @@ body[data-page="home"] .about-print.is-flipped.is-tilting:not(.is-turning) .abou
 @media (prefers-reduced-motion: reduce) {
   body[data-page="home"] .about-print-sheet { transform: perspective(640px) rotateY(var(--flip, 0deg)); }
 }
+
+/* ── About: hovering a print lights its word in the statement ──────────
+   The football print lights "sports", the train "travel", the dog
+   "animals": the word goes to full ink while the print is hovered. */
+body[data-page="home"] .about-word { transition: color 0.3s ease; }
+@media (hover: hover) {
+  body[data-page="home"] .home-statement--about:has(.about-print--a:hover) .about-word--ireland,
+  body[data-page="home"] .home-statement--about:has(.about-print--b:hover) .about-word--sports,
+  body[data-page="home"] .home-statement--about:has(.about-print--c:hover) .about-word--travel,
+  body[data-page="home"] .home-statement--about:has(.about-print--d:hover) .about-word--animals { color: var(--text); }
+}
