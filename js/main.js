@@ -2231,6 +2231,62 @@ function initWorkCardStrip() {
   update();
 }
 
+// About prints: a perspective tilt that follows the cursor. The pointer's
+// offset from the print's centre (-1..1 each way) becomes a few degrees of
+// rotateX/rotateY on the sheet (CSS reads --tilt-x/--tilt-y); leaving eases
+// it flat. Mouse only, and off in lite mode or under reduced motion.
+function initAboutPrintTilt() {
+  const prints = [...document.querySelectorAll('body[data-page="home"] .about-print')];
+  if (!prints.length || document.documentElement.classList.contains('lite')) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const MAX_X = 9;
+  const MAX_Y = 11;
+  prints.forEach((print) => {
+    const sheet = print.querySelector('.about-print-sheet');
+    if (!sheet) return;
+    // Pointer moves already arrive once a frame, so the tilt is set directly.
+    const set = (nx, ny) => {
+      sheet.style.setProperty('--tilt-x', `${(-ny * MAX_X).toFixed(2)}deg`);
+      sheet.style.setProperty('--tilt-y', `${(nx * MAX_Y).toFixed(2)}deg`);
+      // The sheen (CSS .about-print-holo) reads the same -1..1 and a
+      // percentage across the picture, as the hero polaroid's does.
+      sheet.style.setProperty('--tx', nx.toFixed(3));
+      sheet.style.setProperty('--hp', `${Math.round(((nx + 1) / 2) * 100)}%`);
+    };
+    print.addEventListener('pointerenter', (event) => {
+      if (event.pointerType !== 'mouse') return;
+      print.classList.add('is-tilting');
+    });
+    print.addEventListener('pointermove', (event) => {
+      if (event.pointerType !== 'mouse') return;
+      const r = print.getBoundingClientRect();
+      const nx = Math.max(-1, Math.min(1, ((event.clientX - r.left) / r.width) * 2 - 1));
+      const ny = Math.max(-1, Math.min(1, ((event.clientY - r.top) / r.height) * 2 - 1));
+      set(nx, ny);
+    });
+    print.addEventListener('pointerleave', () => {
+      print.classList.remove('is-tilting');
+      set(0, 0);
+    });
+  });
+}
+initAboutPrintTilt();
+
+// About prints: a click turns the print over to a handwritten note on the
+// back (CSS .is-flipped rotates the sheet 180deg; the back face is rotated
+// to meet it). Works on every pointer type, and under reduced motion the
+// flip is instant rather than skipped.
+function initAboutPrintFlip() {
+  const prints = [...document.querySelectorAll('body[data-page="home"] .about-print')];
+  prints.forEach((print) => {
+    if (!print.querySelector('.about-print-back')) return;
+    print.addEventListener('click', () => {
+      print.classList.toggle('is-flipped');
+    });
+  });
+}
+initAboutPrintFlip();
+
 // Footage below the fold (the Selected work cards, the About prints) is
 // marked up with data-src and preload="none": nothing is fetched until the
 // video comes within a screen of the viewport, then it loads and plays.
