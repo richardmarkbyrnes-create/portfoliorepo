@@ -23671,3 +23671,23 @@ body[data-page="home"] .home-photo-confetti i {
 /* Holographic sheen on the home prints, a notch softer on hover. */
 body[data-page="home"] .home-photo:hover .home-photo-holo,
 body[data-page="home"] .about-print:hover .about-print-holo { opacity: 0.35; }
+
+
+/* ── Thinner mounts on the prints ──────────────────────────────────────
+   The hero polaroid's white border goes from 14px to 10px and the About
+   prints' from 9px to 6px; every layer that sat inside the mount (blur,
+   grain, scratch, sheen, ring, doodle) moves in with it. */
+body[data-page="home"] .home-photo-sheet { padding: 10px; }
+body[data-page="home"] .home-photo-blur,
+body[data-page="home"] .home-photo::after,
+body[data-page="home"] .home-photo-sheet::after,
+body[data-page="home"] .home-photo-scratch,
+body[data-page="home"] .home-photo-holo,
+body[data-page="home"] .home-photo-mark { inset: 10px; }
+body[data-page="home"] .home-photo-mark { width: calc(100% - 20px); height: calc(100% - 20px); }
+body[data-page="home"] .about-print-sheet { padding: 6px; }
+body[data-page="home"] .about-print-sheet::after,
+body[data-page="home"] .about-print-holo,
+body[data-page="home"] .about-print-doodle { inset: 6px; }
+body[data-page="home"] .about-print-doodle { width: calc(100% - 12px); height: calc(100% - 12px); }
+body[data-page="home"] .about-print-back { padding: 14px 12px; }
