@@ -338,7 +338,7 @@ function initSmoothWheel() {
   if (document.documentElement.classList.contains('lite')) return;
   if (/^Win/i.test((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '') || /Windows/i.test(navigator.userAgent || '')) return;
 
-  const EASE = 0.08;
+  const EASE = 0.14;
   let target = window.scrollY;
   let current = window.scrollY;
   let animating = false;
