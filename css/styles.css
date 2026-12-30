@@ -23487,3 +23487,7 @@ html[data-season="dark"][data-theme="blackberry"] body[data-page="home"] .about-
 @media (prefers-reduced-motion: reduce) {
   body[data-page="home"] .about-print-sheet { transform: perspective(640px) rotateY(var(--flip, 0deg)); transition: none; }
 }
+
+/* The "Little Richard" label on the hero print loses its dark halo: plain
+   white handwriting over the photo. */
+body[data-page="home"] .home-photo-label { stroke: none; stroke-width: 0; }
