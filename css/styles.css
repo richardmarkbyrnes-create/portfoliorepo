@@ -23571,3 +23571,30 @@ html.lite body[data-page="home"] .work-strip-arrow { -webkit-backdrop-filter: no
 }
 
 
+
+/* ── Edge blurs: a shorter band ────────────────────────────────────────
+   The top and bottom progressive blurs drop from 200px to 140px tall (120px
+   on small screens); the layers' masks are in percentages, so they follow.
+   The chroma passes get matching heights from nav.js. */
+.progressive-blur { height: 140px; }
+@media (max-width: 640px) { .progressive-blur { height: 120px; } }
+
+/* ── Polaroid fold: a shadow behind the flap ───────────────────────────
+   The flap's own clip-path cut off its drop shadow, so the triangle moves
+   to a pseudo-element and the shadow is cast by the unclipped parent,
+   falling back over the mount where the corner lifts. */
+body[data-page="home"] .home-photo-fold {
+  clip-path: none;
+  background: none;
+  filter: drop-shadow(-3px -3px 4px rgba(0, 0, 0, 0.2)) drop-shadow(-1px -1px 1px rgba(0, 0, 0, 0.1));
+}
+body[data-page="home"] .home-photo-fold::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+  background: linear-gradient(135deg,
+    color-mix(in srgb, var(--photo-mount, #ffffff) 92%, #ffffff) 0%,
+    color-mix(in srgb, var(--photo-mount, #ffffff) 96%, #000000) 55%,
+    color-mix(in srgb, var(--photo-mount, #ffffff) 86%, #000000) 100%);
+}
