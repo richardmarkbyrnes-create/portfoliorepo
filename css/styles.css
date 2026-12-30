@@ -23691,3 +23691,91 @@ body[data-page="home"] .about-print-holo,
 body[data-page="home"] .about-print-doodle { inset: 6px; }
 body[data-page="home"] .about-print-doodle { width: calc(100% - 12px); height: calc(100% - 12px); }
 body[data-page="home"] .about-print-back { padding: 14px 12px; }
+
+/* About prints, turned over: always a white card with the note in the
+   hand, centred, whatever the theme's mount colour. */
+body[data-page="home"] .about-print-back { background: #ffffff; }
+body[data-page="home"] .about-print-note { color: #3b3b3b; font-size: 18px; }
+
+/* ── About print flip: make the back actually show ─────────────────────
+   isolation: isolate on the sheet forced transform-style flat, so the
+   children never had a 3D context and the turn showed the mirrored front.
+   The isolation goes, and as a belt and braces the faces swap at the
+   turn's midpoint (visibility, delayed to half the 0.7s flip). */
+body[data-page="home"] .about-print-sheet { isolation: auto; }
+body[data-page="home"] .about-print-back {
+  visibility: hidden;
+  transition: visibility 0s 0.35s;
+}
+body[data-page="home"] .about-print-sheet > .about-print-media,
+body[data-page="home"] .about-print-sheet > .about-print-doodle,
+body[data-page="home"] .about-print-holo,
+body[data-page="home"] .about-print-sheet::after {
+  visibility: visible;
+  transition: visibility 0s 0.35s;
+}
+body[data-page="home"] .about-print.is-flipped .about-print-back { visibility: visible; }
+body[data-page="home"] .about-print.is-flipped .about-print-sheet > .about-print-media,
+body[data-page="home"] .about-print.is-flipped .about-print-sheet > .about-print-doodle,
+body[data-page="home"] .about-print.is-flipped .about-print-holo,
+body[data-page="home"] .about-print.is-flipped .about-print-sheet::after { visibility: hidden; }
+/* The sheen's own opacity transition must not fight the visibility swap. */
+body[data-page="home"] .about-print-holo { transition: opacity 0.35s ease, visibility 0s 0.35s; }
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="home"] .about-print-back,
+  body[data-page="home"] .about-print-sheet > .about-print-media,
+  body[data-page="home"] .about-print-sheet > .about-print-doodle,
+  body[data-page="home"] .about-print-holo,
+  body[data-page="home"] .about-print-sheet::after { transition: none; }
+}
+
+/* ── About print flip: no flash, and dark cards on dark themes ─────────
+   The turn eased out, so the sheet was edge-on at ~20% of the time while
+   the faces swapped at 50%: the mirrored front sat there, then cut to the
+   back. The flip now runs on a symmetric ease (edge-on at exactly half),
+   and the faces no longer depend on back-face culling at all: the back is
+   mirrored in 2D (scaleX) so it reads right once the sheet has turned. */
+body[data-page="home"] .about-print.is-flipped .about-print-sheet,
+body[data-page="home"] .about-print.is-flipped.is-tilting .about-print-sheet,
+body[data-page="home"] .about-print-sheet { transition: transform 0.7s cubic-bezier(0.45, 0, 0.55, 1); }
+body[data-page="home"] .about-print.is-tilting:not(.is-flipped) .about-print-sheet { transition: transform 0.12s ease-out; }
+body[data-page="home"] .about-print-back {
+  transform: scaleX(-1);
+  -webkit-backface-visibility: visible;
+  backface-visibility: visible;
+}
+body[data-page="home"] .about-print-sheet > .about-print-media,
+body[data-page="home"] .about-print-sheet > .about-print-doodle,
+body[data-page="home"] .about-print-holo,
+body[data-page="home"] .about-print-sheet::after {
+  -webkit-backface-visibility: visible;
+  backface-visibility: visible;
+}
+/* Dark themes: the back takes a card tone from the theme instead of white. */
+html[data-season="dark"] body[data-page="home"] .about-print-back {
+  background: color-mix(in srgb, var(--surface) 70%, var(--bg));
+}
+html[data-season="dark"] body[data-page="home"] .about-print-note {
+  color: color-mix(in srgb, var(--text) 88%, transparent);
+}
+html[data-season="dark"] body[data-page="home"] .about-print-back::after { mix-blend-mode: screen; opacity: 0.14; }
+/* For the 0.7s of a turn (either way) the sheet keeps the slow symmetric
+   ease, whatever the hover state; the tilt's quick transition waits. */
+body[data-page="home"] .about-print.is-turning .about-print-sheet,
+body[data-page="home"] .about-print.is-turning.is-tilting .about-print-sheet {
+  transition: transform 0.7s cubic-bezier(0.45, 0, 0.55, 1);
+}
+
+/* ── Turned-over prints tilt too ───────────────────────────────────────
+   The hover tilt runs on the back as well. Seen from behind, a rotateY
+   toward the pointer reads the wrong way, so the sideways tilt is negated
+   while flipped; and the tilt keeps its quick transition on the back
+   (outside the 0.7s of the turn itself). */
+body[data-page="home"] .about-print-sheet {
+  transform: perspective(640px) rotateX(var(--tilt-x, 0deg)) rotateY(calc(var(--tilt-y, 0deg) * var(--tilt-dir, 1) + var(--flip, 0deg)));
+}
+body[data-page="home"] .about-print.is-flipped .about-print-sheet { --tilt-dir: -1; }
+body[data-page="home"] .about-print.is-flipped.is-tilting:not(.is-turning) .about-print-sheet { transition: transform 0.12s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="home"] .about-print-sheet { transform: perspective(640px) rotateY(var(--flip, 0deg)); }
+}

@@ -2383,6 +2383,8 @@ function initAboutPrintTilt() {
     if (!sheet) return;
     // Pointer moves already arrive once a frame, so the tilt is set directly.
     const set = (nx, ny) => {
+      // A turned-over print lies flat; the tilt waits for it to come back.
+      if (print.classList.contains('is-turning')) { nx = 0; ny = 0; }
       sheet.style.setProperty('--tilt-x', `${(-ny * MAX_X).toFixed(2)}deg`);
       sheet.style.setProperty('--tilt-y', `${(nx * MAX_Y).toFixed(2)}deg`);
       // The sheen (CSS .about-print-holo) reads the same -1..1 and a
@@ -2417,8 +2419,18 @@ function initAboutPrintFlip() {
   const prints = [...document.querySelectorAll('body[data-page="home"] .about-print')];
   prints.forEach((print) => {
     if (!print.querySelector('.about-print-back')) return;
+    let turning = 0;
     print.addEventListener('click', () => {
       print.classList.toggle('is-flipped');
+      // Flatten any tilt as it turns, so the flip is a clean turn on one axis.
+      const sheet = print.querySelector('.about-print-sheet');
+      if (sheet) { sheet.style.setProperty('--tilt-x', '0deg'); sheet.style.setProperty('--tilt-y', '0deg'); }
+      // While it turns, the quick hover-tilt transition must not take over
+      // (the pointer is still on the print when it's clicked back), or the
+      // sheet snaps round before the faces swap at the midpoint.
+      print.classList.add('is-turning');
+      clearTimeout(turning);
+      turning = setTimeout(() => print.classList.remove('is-turning'), 720);
     });
   });
 }
