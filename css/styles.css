@@ -23630,3 +23630,44 @@ html[data-season="dark"] body .pc-back.pc-back--home {
       0 4px 20px color-mix(in srgb, var(--bg) 55%, #000 30%);
   }
 }
+
+/* ── Hero polaroid: party on hover ─────────────────────────────────────
+   A second print of the kitchen, dressed for a party, sits over the photo
+   (same box as the picture inside the mount) and fades in while the print
+   is hovered. main.js pops confetti over it from a layer of small spans. */
+body[data-page="home"] .home-photo img.home-photo-party {
+  position: absolute;
+  inset: 14px 14px 52px; /* main.js fits it to the picture's measured box */
+  width: auto;
+  height: auto;
+  z-index: 1;
+  border-radius: 2px;
+  object-fit: cover;
+  opacity: 0;
+  animation: none;
+  filter: none;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+body[data-page="home"] .home-photo:hover img.home-photo-party { opacity: 1; }
+body[data-page="home"] .home-photo-confetti {
+  position: absolute;
+  inset: 14px 14px 52px;
+  z-index: 5;
+  overflow: visible;
+  pointer-events: none;
+}
+body[data-page="home"] .home-photo-confetti i {
+  position: absolute;
+  display: block;
+  will-change: transform, opacity;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.15);
+}
+@media (prefers-reduced-motion: reduce), (hover: none) {
+  body[data-page="home"] .home-photo img.home-photo-party { transition: none; }
+  body[data-page="home"] .home-photo-confetti { display: none; }
+}
+
+/* Holographic sheen on the home prints, a notch softer on hover. */
+body[data-page="home"] .home-photo:hover .home-photo-holo,
+body[data-page="home"] .about-print:hover .about-print-holo { opacity: 0.35; }

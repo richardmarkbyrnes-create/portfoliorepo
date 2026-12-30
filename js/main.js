@@ -2296,6 +2296,78 @@ function initWorkCardStrip() {
   }, { passive: true });
 }
 
+// Hero polaroid: hovering swaps the kitchen for its party version (CSS
+// fades .home-photo-party in) and pops a burst of confetti over the print.
+// Pieces are plain spans animated with the Web Animations API and removed
+// when done; one burst per hover, mouse only, none under reduced motion.
+function initHeroPartyPop() {
+  const photo = document.querySelector('body[data-page="home"] .home-photo');
+  const sheet = photo && photo.querySelector('.home-photo-sheet');
+  if (!photo || !sheet) return;
+  if (prefersReducedMotion() || document.documentElement.classList.contains('lite')) return;
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const COLOURS = ['#f25f5c', '#ffe066', '#70c1b3', '#247ba0', '#f4a259', '#b388eb', '#ffffff'];
+  // The party print and the confetti layer take the picture's own box,
+  // measured (the mount's padding differs top, sides and bottom).
+  const main = sheet.querySelector('img:not(.home-photo-party)');
+  const party = sheet.querySelector('.home-photo-party');
+  const fit = (el) => {
+    if (!el || !main) return;
+    el.style.left = `${main.offsetLeft}px`;
+    el.style.top = `${main.offsetTop}px`;
+    el.style.width = `${main.offsetWidth}px`;
+    el.style.height = `${main.offsetHeight}px`;
+  };
+  fit(party);
+  if (window.ResizeObserver && main) new ResizeObserver(() => fit(party)).observe(main);
+  let last = 0;
+  const burst = () => {
+    const now = performance.now();
+    if (now - last < 700) return;
+    last = now;
+    const layer = document.createElement('span');
+    layer.className = 'home-photo-confetti';
+    sheet.appendChild(layer);
+    fit(layer);
+    const w = layer.offsetWidth || sheet.offsetWidth;
+    const h = layer.offsetHeight || sheet.offsetHeight;
+    const n = 36;
+    let pending = n;
+    for (let i = 0; i < n; i += 1) {
+      const piece = document.createElement('i');
+      const size = 5 + Math.random() * 6;
+      piece.style.width = `${size}px`;
+      piece.style.height = `${size * (Math.random() < 0.5 ? 0.55 : 1)}px`;
+      piece.style.background = COLOURS[i % COLOURS.length];
+      piece.style.borderRadius = Math.random() < 0.3 ? '50%' : '1px';
+      // From a point low in the middle of the picture, fanning upward.
+      const x0 = w * (0.42 + Math.random() * 0.16);
+      const y0 = h * 0.72;
+      piece.style.left = `${x0}px`;
+      piece.style.top = `${y0}px`;
+      layer.appendChild(piece);
+      const angle = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 0.9;
+      const speed = 120 + Math.random() * 220;
+      const dx = Math.cos(angle) * speed;
+      const dy = Math.sin(angle) * speed;
+      const fall = 160 + Math.random() * 120;
+      const spin = (Math.random() - 0.5) * 720;
+      const dur = 900 + Math.random() * 500;
+      const anim = piece.animate([
+        { transform: 'translate(0, 0) rotate(0deg) scale(0.6)', opacity: 1, offset: 0 },
+        { transform: `translate(${dx * 0.6}px, ${dy * 0.6}px) rotate(${spin * 0.4}deg) scale(1)`, opacity: 1, offset: 0.35 },
+        { transform: `translate(${dx}px, ${dy + fall}px) rotate(${spin}deg) scale(0.9)`, opacity: 0, offset: 1 },
+      ], { duration: dur, easing: 'cubic-bezier(0.2, 0.7, 0.3, 1)', fill: 'forwards' });
+      anim.onfinish = () => { piece.remove(); if (--pending === 0) layer.remove(); };
+    }
+  };
+  photo.addEventListener('pointerenter', (event) => {
+    if (event.pointerType !== 'mouse') return;
+    burst();
+  });
+}
+initHeroPartyPop();
+
 // About prints: a perspective tilt that follows the cursor. The pointer's
 // offset from the print's centre (-1..1 each way) becomes a few degrees of
 // rotateX/rotateY on the sheet (CSS reads --tilt-x/--tilt-y); leaving eases
