@@ -23372,7 +23372,7 @@ body[data-page="home"] .work-dot {
 body[data-page="home"] .work-dot:hover { background: var(--text-light); }
 body[data-page="home"] .work-dot.is-active {
   width: 18px;
-  background: color-mix(in srgb, var(--text) 55%, var(--text-light));
+  background: color-mix(in srgb, var(--text) 80%, var(--text-light));
 }
 body[data-page="home"] .work-dot:focus-visible {
   outline: 2px solid var(--text-light);
