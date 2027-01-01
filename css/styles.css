@@ -23088,13 +23088,13 @@ html body[data-page="home"] .work-column--interactive .work-list.work-list--card
      window's: the strip bleeds across it both ways and spans the window.
      main.js keeps --col-w at the column's content width. */
   --bleed: calc(50vw - 50%);
-  --card-w: min(500px, calc(100vw - 88px));
+  --card-w: min(460px, calc(100vw - 88px));
   --frame-half: min(400px, calc(50vw - 12px));
   display: flex;
   gap: 28px;
   /* The first card starts flush with the column's left edge and the last
      ends flush with its right; the ones between snap to the centre. */
-  padding: 28px var(--bleed);
+  padding: 12px var(--bleed) 28px;
   margin: 0 calc(-1 * var(--bleed));
   overflow-x: auto;
   overflow-y: hidden;
@@ -23207,7 +23207,6 @@ html body[data-page="home"] .work-list--cards .work-row-main.work-card .work-row
   html body[data-page="home"] .work-list--cards .work-card:hover .work-card-media { translate: 0 -4px; }
   html body[data-page="home"] .work-list--cards .work-card:hover .work-card-img { scale: 1.03; }
   html body[data-page="home"] .work-list--cards .work-row-main.work-card .work-row-desc { transition: color 0.25s ease; }
-  html body[data-page="home"] .work-list--cards .work-row-main.work-card:hover .work-row-desc { color: var(--text); }
 }
 /* No dimming of the other cards while one is hovered (the rows' fade-back
    from main.js is-hovering / is-active is switched off here). */
@@ -23351,7 +23350,7 @@ body[data-page="home"] .work-dots {
   display: flex;
   justify-content: flex-start;
   align-items: center;
-  gap: 10px;
+  gap: 7px;
   margin: 14px 0 0;
   animation-delay: calc(1.8s + var(--i, 0) * 0.12s);
 }
@@ -23368,14 +23367,14 @@ body[data-page="home"] .work-dot {
   background: color-mix(in srgb, var(--text-light) 45%, transparent);
   /* The whole row at half strength (set per dot: the row's entrance
      animation holds its own opacity at 1). */
-  opacity: 0.5;
+  opacity: 0.4;
   cursor: pointer;
   transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
 }
 body[data-page="home"] .work-dot:hover { background: var(--text-light); }
 body[data-page="home"] .work-dot.is-active {
   width: 18px;
-  background: color-mix(in srgb, var(--text) 80%, var(--text-light));
+  background: color-mix(in srgb, var(--text) 45%, var(--text-light));
 }
 body[data-page="home"] .work-dot:focus-visible {
   outline: 2px solid var(--text-light);
@@ -23790,3 +23789,371 @@ body[data-page="home"] .about-word { transition: color 0.3s ease; }
   body[data-page="home"] .home-statement--about:has(.about-print--c:hover) .about-word--travel,
   body[data-page="home"] .home-statement--about:has(.about-print--d:hover) .about-word--animals { color: var(--text); }
 }
+
+/* ── Play: a second strip under Work, set the same way ────────────────
+   The cards have no pages yet: the media is a plain grey placeholder and
+   the card itself is inert (no href, no lift). */
+html body[data-page="home"] .work-list--cards .work-card-media--placeholder {
+  background-color: color-mix(in srgb, var(--text) 9%, var(--bg));
+}
+html body[data-page="home"] .work-list--cards .work-card--placeholder { cursor: default; }
+html body[data-page="home"] .work-list--cards .work-card--placeholder .work-row-desc { color: var(--text-light); }
+
+/* Dark themes: the Work and Play thumbnails sit flat, no drop shadow
+   (resting or lifted on hover). */
+html[data-season="dark"] body[data-page="home"] .work-list--cards .work-card-media,
+html[data-season="dark"] body[data-page="home"] .work-list--cards .work-card:hover .work-card-media { box-shadow: none; }
+
+/* Work and Play thumbnails: a lighter shadow at rest and on the lift. */
+html body[data-page="home"] .work-list--cards .work-card-media {
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+@media (hover: hover) {
+  html body[data-page="home"] .work-list--cards .work-card:hover .work-card-media {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12), 0 2px 4px rgba(0, 0, 0, 0.06);
+  }
+}
+html[data-season="dark"] body[data-page="home"] .work-list--cards .work-card-media,
+html[data-season="dark"] body[data-page="home"] .work-list--cards .work-card:hover .work-card-media { box-shadow: none; }
+
+/* Work titles: "Miro · Name", the dot in light grey. */
+html body[data-page="home"] .work-list--cards .work-card-title .work-card-sep { color: var(--text-light); font-weight: 400; }
+
+/* ── Work / Play tabs: one section, two strips ─────────────────────────
+   The section label is a pair of tabs; the strips sit in the same grid
+   cell and the chosen one fades and slides in while the other leaves. */
+html body[data-page="home"] .work-section-label--tabs { align-items: center; }
+/* A segmented switch: a soft track with a pill that slides under the
+   chosen option (main.js keeps --thumb-x / --thumb-w measured). */
+body[data-page="home"] .work-tabs {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--text) 5%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 2.5%, transparent);
+  isolation: isolate;
+}
+body[data-page="home"] .work-tabs-thumb {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 0;
+  width: var(--thumb-w, 0px);
+  translate: var(--thumb-x, 0px) 0;
+  border-radius: 7px;
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 2px 6px rgba(0, 0, 0, 0.04), inset 0 0 0 1px color-mix(in srgb, var(--text) 3%, transparent);
+  transition: translate 0.45s cubic-bezier(0.22, 1, 0.36, 1), width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 0;
+}
+body[data-page="home"] .work-tab {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: 5px 14px;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  text-transform: none;
+  color: var(--text-light);
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+body[data-page="home"] .work-tab:hover { color: color-mix(in srgb, var(--text) 70%, var(--text-light)); }
+body[data-page="home"] .work-tab.is-active { color: var(--text); cursor: default; }
+body[data-page="home"] .work-tab:focus-visible { outline: 2px solid var(--text-light); outline-offset: 2px; }
+html[data-season="dark"] body[data-page="home"] .work-tabs { background: color-mix(in srgb, var(--text) 9%, transparent); }
+html[data-season="dark"] body[data-page="home"] .work-tabs-thumb { background: color-mix(in srgb, var(--text) 14%, var(--bg)); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3); }
+html.lite body[data-page="home"] .work-tabs-thumb { transition: none; }
+
+body[data-page="home"] .work-panes { display: grid; }
+body[data-page="home"] .work-pane {
+  grid-area: 1 / 1;
+  position: relative;
+  min-width: 0;
+  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), translate 0.55s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.42s;
+}
+body[data-page="home"] .work-pane:not(.is-active) {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+/* Direction: Play comes in from the right and leaves to the right; Work
+   from and to the left. */
+body[data-page="home"] .work-pane[data-pane="play"]:not(.is-active) { translate: 24px 0; }
+body[data-page="home"] .work-pane[data-pane="work"]:not(.is-active) { translate: -24px 0; }
+body[data-page="home"] .work-pane.is-active { opacity: 1; visibility: visible; translate: 0 0; transition-delay: 0s; }
+/* The arrows are now placed against the pane, which has no side padding. */
+body[data-page="home"] .work-pane .work-strip-arrow { --edge-in: -36px; }
+/* The hidden pane's cards still have their entrance delays; they shouldn't
+   replay when it's shown (the pane itself fades in). */
+body[data-page="home"] .work-pane[data-pane="play"] .animate-in { animation-delay: 0s; }
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="home"] .work-pane { transition: opacity 0.2s ease, visibility 0s linear 0.2s; }
+  body[data-page="home"] .work-pane:not(.is-active) { translate: none; }
+}
+html.lite body[data-page="home"] .work-pane { transition: none; }
+
+/* Section rules sit above the label (Work/Play switcher, About me) rather
+   than between the label and its content. */
+html body[data-page="home"] .work-column-rule--below,
+html body[data-page="home"] .home-statement-rule.work-column-rule--below { margin: 0 0 28px; }
+
+/* ── Work / Play switcher: liquid glass ───────────────────────────────
+   The track is frosted with a pointer-following glow; the pill is thick
+   glass with a specular top edge, and it stretches as it slides. */
+body[data-page="home"] .work-tabs {
+  background:
+    radial-gradient(60% 120% at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, #ffffff 55%, transparent), transparent 70%),
+    color-mix(in srgb, var(--text) 5%, transparent);
+  -webkit-backdrop-filter: blur(10px) saturate(1.4);
+  backdrop-filter: blur(10px) saturate(1.4);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, #ffffff 40%, transparent);
+  transition: background 0.3s ease;
+}
+body[data-page="home"] .work-tabs-thumb {
+  background:
+    linear-gradient(165deg, color-mix(in srgb, #ffffff 60%, transparent), color-mix(in srgb, #ffffff 42%, transparent) 55%, color-mix(in srgb, #ffffff 50%, transparent)),
+    color-mix(in srgb, var(--surface) 60%, transparent);
+  -webkit-backdrop-filter: blur(12px) saturate(1.6);
+  backdrop-filter: blur(12px) saturate(1.6);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.03),
+    0 0 0 1px color-mix(in srgb, var(--text) 4%, transparent),
+    0 2px 6px rgba(0, 0, 0, 0.06),
+    0 6px 16px -6px rgba(0, 0, 0, 0.12);
+  transform-origin: 50% 50%;
+  transition:
+    translate 0.5s cubic-bezier(0.34, 1.15, 0.64, 1),
+    width 0.5s cubic-bezier(0.34, 1.15, 0.64, 1),
+    scale 0.26s cubic-bezier(0.33, 1, 0.68, 1),
+    box-shadow 0.3s ease;
+}
+body[data-page="home"] .work-tabs-thumb::after {
+  content: "";
+  position: absolute;
+  inset: 1px 1px auto 1px;
+  height: 45%;
+  border-radius: 6px 6px 40% 40%;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+body[data-page="home"] .work-tabs.is-moving .work-tabs-thumb {
+  scale: 1.09 0.95;
+  transform-origin: calc(50% - var(--thumb-dir, 1) * 30%) 50%;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 0 0 1px color-mix(in srgb, var(--text) 4%, transparent),
+    0 4px 10px rgba(0, 0, 0, 0.08),
+    0 10px 22px -6px rgba(0, 0, 0, 0.16);
+}
+body[data-page="home"] .work-tabs.is-settling .work-tabs-thumb {
+  transition:
+    translate 0.5s cubic-bezier(0.34, 1.15, 0.64, 1),
+    width 0.5s cubic-bezier(0.34, 1.15, 0.64, 1),
+    scale 0.4s cubic-bezier(0.34, 1.3, 0.64, 1),
+    box-shadow 0.3s ease;
+}
+body[data-page="home"] .work-tab { transition: color 0.3s ease, scale 0.25s cubic-bezier(0.33, 1, 0.68, 1); }
+body[data-page="home"] .work-tab:active { scale: 0.98; }
+html[data-season="dark"] body[data-page="home"] .work-tabs {
+  background:
+    radial-gradient(60% 120% at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.04), transparent 70%),
+    rgba(0, 0, 0, 0.35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+/* Inverted on dark: a lighter smoked track and a pill darker than it. */
+html[data-season="dark"] body[data-page="home"] .work-tabs-thumb {
+  background: color-mix(in srgb, var(--text) 10%, var(--bg));
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+html[data-season="dark"] body[data-page="home"] .work-tabs.is-moving .work-tabs-thumb {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+html[data-season="dark"] body[data-page="home"] .work-tabs-thumb::after { display: none; }
+html.lite body[data-page="home"] .work-tabs,
+html.lite body[data-page="home"] .work-tabs-thumb { -webkit-backdrop-filter: none; backdrop-filter: none; }
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="home"] .work-tabs-thumb { transition: none; }
+  body[data-page="home"] .work-tabs.is-moving .work-tabs-thumb { scale: 1; }
+}
+
+/* The switcher sits on its own row under the "Selected" label. */
+body[data-page="home"] .work-tabs-row {
+  display: flex;
+  margin: 0 0 36px;
+  animation-delay: 1.75s;
+}
+
+/* The active tab carries its project count in light grey. */
+body[data-page="home"] .work-tab-count {
+  display: none;
+  margin-left: 6px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+  color: var(--text-light);
+}
+body[data-page="home"] .work-tab.is-active .work-tab-count { display: inline; }
+
+/* ── Footer: contact grid under the sign-off ───────────────────────────
+   A hairline, then Contact and Social columns (labels in light grey, the
+   links in ink), and a base row with the copyright and "Back to top". */
+body[data-page="home"] .site-footer--talk .site-footer-inner { align-items: stretch; text-align: left; }
+body[data-page="home"] .site-footer--talk .site-footer-line { align-self: flex-start; }
+body[data-page="home"] .site-footer-grid {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  margin-top: 40px;
+  font-family: var(--sans);
+  animation-delay: 0.35s !important;
+}
+body[data-page="home"] .site-footer-hr {
+  display: block;
+  width: 100%;
+  height: 1px;
+  margin: 0 0 40px;
+  padding: 0;
+  border: 0;
+  background: color-mix(in srgb, var(--text) 10%, transparent);
+}
+body[data-page="home"] .site-footer-cols {
+  display: flex;
+  justify-content: flex-start;
+  gap: 96px;
+}
+body[data-page="home"] .site-footer-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+body[data-page="home"] .site-footer-col-label {
+  font-size: 13px;
+  letter-spacing: -0.005em;
+  color: var(--text-light);
+}
+body[data-page="home"] .site-footer-link {
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  color: var(--text);
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 0.25s ease;
+}
+body[data-page="home"] .site-footer-link:hover { opacity: 0.6; }
+body[data-page="home"] .site-footer-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+  margin-top: 140px;
+  padding-bottom: 14px;
+}
+body[data-page="home"] .site-footer-foot .site-footer-copy { margin: 0; font-size: 13px; color: var(--text-light); opacity: 1; }
+body[data-page="home"] .site-footer-top {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  text-decoration: none;
+  transition: opacity 0.25s ease;
+}
+body[data-page="home"] .site-footer-top:hover { opacity: 0.6; }
+@media (max-width: 640px) {
+  body[data-page="home"] .site-footer-cols { flex-direction: column; gap: 32px; }
+  body[data-page="home"] .site-footer-foot { margin-top: 64px; }
+}
+
+/* The footer ends a comfortable distance under the contact links. */
+html body[data-page="home"] .site-footer .site-footer-inner.work-column-inner { padding-bottom: 130px; }
+
+/* "Design collection": set like the About statement's first line, above
+   the Work / Play switcher. */
+body[data-page="home"] .work-collection-title {
+  margin: 0 0 48px;
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  animation-delay: 1.7s;
+}
+body[data-page="home"] .work-collection-sub {
+  display: block;
+  margin-top: 0.2em;
+  color: var(--text-light);
+}
+@media (max-width: 640px) {
+  body[data-page="home"] .work-collection-title { font-size: 26px; }
+}
+
+/* Section indices: a faint mono number at the far right of each title's
+   first line, in place of the old small-caps headers and rules. */
+body[data-page="home"] .home-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+}
+body[data-page="home"] .home-section-index {
+  flex: 0 0 auto;
+  font-family: ui-monospace, 'SF Mono', Menlo, 'JetBrains Mono', Consolas, monospace;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  color: color-mix(in srgb, var(--text-light) 55%, transparent);
+}
+/* The About statement is narrow by design, so its index is pinned to the
+   section's right edge, on the first line's baseline. */
+body[data-page="home"] .home-statement--about .home-content-shell { position: relative; }
+body[data-page="home"] .home-statement--about .home-title-row { display: block; }
+body[data-page="home"] .home-statement--about .home-section-index {
+  position: absolute;
+  right: 0;
+  top: 0;
+  line-height: calc(32px * 1.15);
+}
+
+/* ── Dashed dividers between the home sections ─────────────────────────
+   Zero-height in flow, drawn midway through the gap between the polaroid
+   and "Projects", and between the cards and the About statement. */
+body[data-page="home"] .home-divider {
+  display: block;
+  width: min(580px, calc(100% - 2 * var(--home-content-padding-x)));
+  height: 1px;
+  margin: -1px auto 0;
+  padding: 0;
+  border: 0;
+  background-image: repeating-linear-gradient(to right,
+    color-mix(in srgb, var(--text) var(--work-rule-mix, 11%), transparent) 0 3px,
+    transparent 3px 9px);
+  position: relative;
+  z-index: 1;
+}
+body[data-page="home"] .home-divider--projects { translate: 0 -88px; }
+body[data-page="home"] .home-divider--about { translate: 0 -82px; }

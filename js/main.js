@@ -1801,6 +1801,7 @@ initRecordNotes();
 initRecordPeek();
 initProjectRowDetails();
 initWorkCardStrip();
+initWorkTabs();
 initDeferredVideos();
 initSmoothScroll();
 initSmoothWheel();
@@ -2145,8 +2146,10 @@ initThemeBurst();
 // scroll it natively). A drag past a few pixels swallows the click that
 // would otherwise open the card under the pointer when the button lifts.
 function initWorkCardStrip() {
-  const strip = document.querySelector('.work-list--cards');
-  if (!strip) return;
+  document.querySelectorAll('.work-list--cards').forEach(setupWorkCardStrip);
+}
+
+function setupWorkCardStrip(strip) {
   // The strip spans the window; its mask needs to know how wide the column
   // it sits in is, to stay solid across it and fade beyond.
   const column = strip.parentElement;
@@ -2191,9 +2194,15 @@ function initWorkCardStrip() {
   // lit. Each card's resting scroll offset mirrors the CSS snap (first flush
   // left, last flush right, the rest centred), so the active dot flips as
   // the strip settles rather than when a card merely crosses the middle.
-  const dots = [...document.querySelectorAll('.work-dots .work-dot')];
+  // The dots live in the header row (one set per pane) when the strips are
+  // tabbed, otherwise under the strip itself.
+  const paneName = column.dataset.pane;
+  const dotsRoot = (paneName && document.querySelector(`.work-dots[data-pane="${paneName}"]`)) || column;
+  const dots = [...dotsRoot.querySelectorAll('.work-dot')];
   const cards = [...strip.querySelectorAll('.work-card')];
-  if (!dots.length || dots.length !== cards.length) return;
+  if (!cards.length) return;
+  if (dots.length && dots.length !== cards.length) dots.length = 0;
+  let current = 0;
   const targets = () => {
     const stripRect = strip.getBoundingClientRect();
     const max = strip.scrollWidth - strip.clientWidth;
@@ -2206,6 +2215,7 @@ function initWorkCardStrip() {
     });
   };
   const setActive = (index) => {
+    current = index;
     dots.forEach((dot, i) => {
       const on = i === index;
       dot.classList.toggle('is-active', on);
@@ -2239,7 +2249,7 @@ function initWorkCardStrip() {
   if (!prev || !next || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   prev.hidden = false;
   next.hidden = false;
-  const activeIndex = () => dots.findIndex((d) => d.classList.contains('is-active'));
+  const activeIndex = () => current;
   const place = () => {
     const card = cards[0];
     const media = card.querySelector('.work-card-media');
@@ -2460,4 +2470,82 @@ function initDeferredVideos() {
     });
   }, { rootMargin: '100% 0px' });
   videos.forEach((video) => io.observe(video));
+}
+
+
+// Work / Play tabs: the section label switches which strip is shown. The
+// panes share a grid cell and CSS handles the cross-fade; here we only
+// move the active state and keep the tablist keyboard-friendly.
+function initWorkTabs() {
+  const section = document.querySelector('.work-column--tabbed');
+  if (!section) return;
+  const tabs = [...section.querySelectorAll('.work-tab')];
+  const panes = [...section.querySelectorAll('.work-pane')];
+  if (tabs.length < 2 || panes.length !== tabs.length) return;
+  const list = section.querySelector('.work-tabs');
+  const placeThumb = () => {
+    const on = tabs.find((t) => t.classList.contains('is-active'));
+    if (!on || !list) return;
+    list.style.setProperty('--thumb-x', `${on.offsetLeft}px`);
+    list.style.setProperty('--thumb-w', `${on.offsetWidth}px`);
+  };
+  placeThumb();
+  if (window.ResizeObserver && list) new ResizeObserver(placeThumb).observe(list);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeThumb);
+  // Liquid motion: while the pill travels it stretches along its path and
+  // flattens a touch, then settles; the direction sets which way it leans.
+  let settle = 0;
+  const liquid = (from, to) => {
+    if (!list || from === to) return;
+    if (prefersReducedMotion() || document.documentElement.classList.contains('lite')) return;
+    list.style.setProperty('--thumb-dir', to > from ? '1' : '-1');
+    list.classList.remove('is-settling');
+    list.classList.add('is-moving');
+    clearTimeout(settle);
+    settle = setTimeout(() => {
+      list.classList.remove('is-moving');
+      list.classList.add('is-settling');
+      settle = setTimeout(() => list.classList.remove('is-settling'), 420);
+    }, 260);
+  };
+  // A soft highlight on the track follows the pointer.
+  if (list && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    list.addEventListener('pointermove', (event) => {
+      const r = list.getBoundingClientRect();
+      list.style.setProperty('--mx', `${((event.clientX - r.left) / r.width * 100).toFixed(1)}%`);
+      list.style.setProperty('--my', `${((event.clientY - r.top) / r.height * 100).toFixed(1)}%`);
+    });
+  }
+  const select = (name, focus) => {
+    const fromIndex = tabs.findIndex((t) => t.classList.contains('is-active'));
+    const toIndex = tabs.findIndex((t) => t.dataset.pane === name);
+    liquid(fromIndex, toIndex);
+    tabs.forEach((tab) => {
+      const on = tab.dataset.pane === name;
+      tab.classList.toggle('is-active', on);
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      tab.tabIndex = on ? 0 : -1;
+      if (on && focus) tab.focus();
+    });
+    panes.forEach((pane) => {
+      const on = pane.dataset.pane === name;
+      pane.classList.toggle('is-active', on);
+      if (on) pane.removeAttribute('aria-hidden');
+      else pane.setAttribute('aria-hidden', 'true');
+    });
+    placeThumb();
+    // Strips measure themselves on resize; a pane that was hidden since
+    // load may need a nudge so its dots and arrows line up.
+    window.dispatchEvent(new Event('resize'));
+  };
+  tabs.forEach((tab, i) => {
+    tab.tabIndex = tab.classList.contains('is-active') ? 0 : -1;
+    tab.addEventListener('click', () => select(tab.dataset.pane, false));
+    tab.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+      event.preventDefault();
+      const next = (i + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+      select(tabs[next].dataset.pane, true);
+    });
+  });
 }
