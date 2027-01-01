@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap">
   <link rel="preload" href="images/hero-kitchen.webp?v=5" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="css/styles.css?v=2560">
+  <link rel="stylesheet" href="css/styles.css?v=2598">
 </head>
 <body data-page="home" class="has-frame">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -72,40 +72,70 @@
         </figure>
       </section>
 
+      <hr class="home-divider home-divider--projects" aria-hidden="true">
 
-      <section class="work-column work-column--experience work-column--interactive" aria-labelledby="work-heading">
+      <section class="work-column work-column--experience work-column--interactive work-column--tabbed" aria-labelledby="work-heading">
         <div class="work-column-inner">
-          <h2 class="work-section-label animate-in animate-in-delay-3" id="work-heading">Work<span class="work-section-num" aria-hidden="true">01</span></h2>
-          <hr class="work-column-rule animate-in" style="animation-delay: calc(var(--fade-step, 0.115s) * 4); opacity: 0" aria-hidden="true">
-          <div class="work-list work-list--cards">
-            <a class="work-row-main work-card animate-in" data-project="ask-ai" href="/ask-ai/" style="--i: 0">
-              <span class="work-card-media work-card-media--scene"><video class="work-card-img work-card-video" data-src="/images/ask-ai-card.mp4?v=1" poster="images/ask-ai-preview-still.webp?v=2" width="960" height="558" loop muted playsinline preload="none"></video></span>
-              <span class="work-card-title">Ask Insights</span>
-            </a>
-            <a class="work-row-main work-card animate-in" data-project="customer-insights" href="/customer-insights/" style="--i: 1">
-              <span class="work-card-media"><img class="work-card-img" src="images/canvas-insights-preview.webp?v=9" alt="" width="1600" height="1000" loading="lazy" decoding="async"></span>
-              <span class="work-card-title">Canvas Insights</span>
-            </a>
-            <a class="work-row-main work-card animate-in" data-project="custom-stickers" href="/custom-stickers/" style="--i: 2">
-              <span class="work-card-media work-card-media--scene work-card-media--stickers"><video class="work-card-img work-card-video" data-src="/images/custom-stickers-card.mp4?v=1" poster="images/custom-stickers-preview-still.webp?v=1" width="960" height="540" loop muted playsinline preload="none"></video></span>
-              <span class="work-card-title">Custom Stickers</span>
-            </a>
-            <a class="work-row-main work-card animate-in" data-project="automations" href="/automations/" style="--i: 3">
-              <span class="work-card-media"><img class="work-card-img" src="images/automations-card.webp" alt="" width="1000" height="653" loading="lazy" decoding="async"></span>
-              <span class="work-card-title">Automations</span>
-            </a>
+          <h2 class="work-collection-title animate-in" id="work-heading"><span class="home-title-row">Collection of things<span class="home-section-index" aria-hidden="true">01</span></span><span class="work-collection-sub">I&rsquo;ve shipped.</span></h2>
+          <div class="work-tabs-row animate-in" style="--i: -1">
+            <span class="work-tabs" role="tablist" aria-label="Project groups">
+              <span class="work-tabs-thumb" aria-hidden="true"></span>
+              <button class="work-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="work-pane-work" data-pane="work">Work<span class="work-tab-count" aria-hidden="true">4</span></button>
+              <button class="work-tab" type="button" role="tab" aria-selected="false" aria-controls="work-pane-play" data-pane="play">Play<span class="work-tab-count" aria-hidden="true">3</span></button>
+            </span>
           </div>
-          <button class="work-strip-arrow work-strip-arrow--prev" type="button" aria-label="Previous project" hidden>
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
-          </button>
-          <button class="work-strip-arrow work-strip-arrow--next" type="button" aria-label="Next project" hidden>
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-          </button>
-          <div class="work-dots animate-in" style="--i: 4" role="tablist" aria-label="Projects">
-            <button class="work-dot is-active" type="button" role="tab" aria-selected="true" aria-label="Ask Insights"></button>
-            <button class="work-dot" type="button" role="tab" aria-selected="false" aria-label="Canvas Insights"></button>
-            <button class="work-dot" type="button" role="tab" aria-selected="false" aria-label="Custom Stickers"></button>
-            <button class="work-dot" type="button" role="tab" aria-selected="false" aria-label="Automations"></button>
+          <div class="work-panes">
+            <div class="work-pane is-active" id="work-pane-work" role="tabpanel" data-pane="work">
+            <div class="work-list work-list--cards">
+              <a class="work-row-main work-card animate-in" data-project="ask-ai" data-blurb="AI chat that turns customer feedback into cited answers." href="/ask-ai/" style="--i: 0">
+                <span class="work-card-media work-card-media--scene"><video class="work-card-img work-card-video" data-src="/images/ask-ai-card.mp4?v=1" poster="images/ask-ai-preview-still.webp?v=2" width="960" height="558" loop muted playsinline preload="none"></video></span>
+                <span class="work-card-title">Miro<span class="work-card-sep" aria-hidden="true"> · </span>Ask Insights</span>
+              </a>
+              <a class="work-row-main work-card animate-in" data-project="customer-insights" data-blurb="Feedback, usage and sentiment as cards on the canvas." href="/customer-insights/" style="--i: 1">
+                <span class="work-card-media"><img class="work-card-img" src="images/canvas-insights-preview.webp?v=9" alt="" width="1600" height="1000" loading="lazy" decoding="async"></span>
+                <span class="work-card-title">Miro<span class="work-card-sep" aria-hidden="true"> · </span>Canvas Insights</span>
+              </a>
+              <a class="work-row-main work-card animate-in" data-project="custom-stickers" data-blurb="Text-to-sticker generative AI inside Miro." href="/custom-stickers/" style="--i: 2">
+                <span class="work-card-media work-card-media--scene work-card-media--stickers"><video class="work-card-img work-card-video" data-src="/images/custom-stickers-card.mp4?v=1" poster="images/custom-stickers-preview-still.webp?v=1" width="960" height="540" loop muted playsinline preload="none"></video></span>
+                <span class="work-card-title">Miro<span class="work-card-sep" aria-hidden="true"> · </span>Custom Stickers</span>
+              </a>
+              <a class="work-row-main work-card animate-in" data-project="automations" data-blurb="Scheduled insight reports that land in Slack." href="/automations/" style="--i: 3">
+                <span class="work-card-media"><img class="work-card-img" src="images/automations-card.webp?v=3" alt="" width="1200" height="751" loading="lazy" decoding="async"></span>
+                <span class="work-card-title">Miro<span class="work-card-sep" aria-hidden="true"> · </span>Automations</span>
+              </a>
+            </div>
+            <button class="work-strip-arrow work-strip-arrow--prev" type="button" aria-label="Previous project" hidden>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+            </button>
+            <button class="work-strip-arrow work-strip-arrow--next" type="button" aria-label="Next project" hidden>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+            </button>
+            </div>
+            <div class="work-pane" id="work-pane-play" role="tabpanel" data-pane="play" aria-hidden="true">
+            <div class="work-list work-list--cards">
+              <a class="work-row-main work-card work-card--placeholder animate-in" style="--i: 0" aria-disabled="true">
+                <span class="work-card-media"><img class="work-card-img" src="images/play-willow-card.webp?v=2" alt="" width="1200" height="750" loading="lazy" decoding="async"></span>
+                <span class="work-card-title">Willow</span>
+                <span class="work-row-desc">A small side project, made for fun.</span>
+              </a>
+              <a class="work-row-main work-card work-card--placeholder animate-in" style="--i: 1" aria-disabled="true">
+                <span class="work-card-media work-card-media--placeholder" aria-hidden="true"></span>
+                <span class="work-card-title">Project two</span>
+                <span class="work-row-desc">A small side project, made for fun.</span>
+              </a>
+              <a class="work-row-main work-card work-card--placeholder animate-in" style="--i: 2" aria-disabled="true">
+                <span class="work-card-media work-card-media--placeholder" aria-hidden="true"></span>
+                <span class="work-card-title">Project three</span>
+                <span class="work-row-desc">A small side project, made for fun.</span>
+              </a>
+            </div>
+            <button class="work-strip-arrow work-strip-arrow--prev" type="button" aria-label="Previous project" hidden>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+            </button>
+            <button class="work-strip-arrow work-strip-arrow--next" type="button" aria-label="Next project" hidden>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+            </button>
+            </div>
           </div>
         </div>
       </section>
@@ -115,11 +145,11 @@
            click (main.js initLockedWorkRows, initComingSoonPill). -->
 
 
+      <hr class="home-divider home-divider--about" aria-hidden="true">
+
       <section class="home-statement home-statement--about animate-on-scroll-root" aria-labelledby="about-intro-heading">
         <div class="home-content-shell">
-          <p class="work-section-label home-statement-label animate-in" aria-hidden="true">About me<span class="work-section-num">02</span></p>
-          <hr class="work-column-rule home-statement-rule animate-in" aria-hidden="true">
-          <h2 class="home-statement-text animate-in" id="about-intro-heading"><span class="home-statement-line home-statement-line--quiet">Strategy, ownership, and craft.</span> <span class="home-statement-line home-statement-line--loud">Currently Growth at <span class="home-statement-co">Miro</span>; previously <span class="home-statement-co">Cashbook</span> and <span class="home-statement-co">SAP</span>. From <span class="about-word about-word--ireland">Ireland</span>, with&nbsp;a&nbsp;love for <span class="about-word about-word--sports">sports</span>, <span class="about-word about-word--travel">travel</span>, and <span class="about-word about-word--animals">animals</span>.</span></h2>
+          <h2 class="home-statement-text animate-in" id="about-intro-heading"><span class="home-statement-line home-statement-line--quiet home-title-row">Strategy, ownership, and craft.<span class="home-section-index" aria-hidden="true">02</span></span> <span class="home-statement-line home-statement-line--loud">Currently Growth at <span class="home-statement-co">Miro</span>; previously <span class="home-statement-co">Cashbook</span> and <span class="home-statement-co">SAP</span>. From <span class="about-word about-word--ireland">Ireland</span>, with&nbsp;a&nbsp;love for <span class="about-word about-word--sports">sports</span>, <span class="about-word about-word--travel">travel</span>, and <span class="about-word about-word--animals">animals</span>.</span></h2>
           <div class="about-prints animate-in" aria-hidden="true">
             <figure class="about-print about-print--a"><span class="about-print-sheet"><img class="about-print-media" src="images/about-family-sm.webp" alt="" loading="lazy" decoding="async"><span class="about-print-back"><span class="about-print-note">Me and my family</span></span><span class="about-print-holo" aria-hidden="true"></span></span></figure>
             <figure class="about-print about-print--b"><span class="about-print-sheet"><img class="about-print-media" src="images/about-football-sm.webp" alt="" loading="lazy" decoding="async"><!-- A scribbled ring round Richard (front row, left), in the photo's own 4:5 coordinates. --><svg class="about-print-doodle" viewBox="0 0 468 585" aria-hidden="true"><path class="about-print-ring" d="M 262 212 C 232 200, 192 214, 184 248 C 176 284, 204 318, 240 318 C 278 318, 302 288, 296 254 C 290 222, 264 204, 238 206 C 226 207, 216 212, 210 218" /></svg><span class="about-print-back"><span class="about-print-note">Me at football</span></span><span class="about-print-holo" aria-hidden="true"></span></span></figure>
@@ -147,16 +177,17 @@
       <footer class="work-column site-footer site-footer--talk animate-on-scroll-root" aria-labelledby="footer-heading">
         <div class="work-column-inner site-footer-inner">
           <h2 class="site-footer-line animate-in" id="footer-heading"><span class="site-footer-line-muted">I&rsquo;m more than just pixels.</span> <span class="site-footer-line-solid">Let&rsquo;s have a chat.</span></h2>
-          <div class="site-footer-actions animate-in">
-            <a class="site-footer-btn" href="https://www.linkedin.com/in/richard-byrnes-/" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
-              <span>LinkedIn</span>
-            </a>
-            <button class="site-footer-btn" type="button" data-copy-email="richardmarkbyrnes@gmail.com" aria-label="Email me (opens your mail app and copies the address)">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
-              <span class="site-footer-label">Email me</span>
-            </button>
-          </div>
+          <div class="site-footer-grid animate-in" aria-label="Contact details">
+            <div class="site-footer-cols">
+              <div class="site-footer-col">
+                <span class="site-footer-col-label">Contact</span>
+                <button class="site-footer-link" type="button" data-copy-email="richardmarkbyrnes@gmail.com" aria-label="Email me (opens your mail app and copies the address)">richardmarkbyrnes@gmail.com</button>
+              </div>
+              <div class="site-footer-col">
+                <span class="site-footer-col-label">Social</span>
+                <a class="site-footer-link" href="https://www.linkedin.com/in/richard-byrnes-/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              </div>
+            </div>
           </div>
         </div>
       </footer>
@@ -204,7 +235,7 @@
   <script src="js/ascii-text-scramble.js?v=5"></script>
   <script src="js/projects.js?v=125"></script>
   <script src="js/project-nav.js?v=169"></script>
-  <script src="js/main.js?v=298"></script>
+  <script src="js/main.js?v=306"></script>
   <script src="js/texture-block.js?v=99"></script>
   <!-- Progressive blur: eight masked backdrop-filter layers along the bottom edge. -->
   <!-- The frame: hairlines round the column with handle squares at the
