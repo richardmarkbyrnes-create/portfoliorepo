@@ -577,15 +577,15 @@ html:not([data-season]),
   --photo-mount: #ffffff;
   --photo-mark: #93a7f0;
   --note-halo: rgba(42, 53, 86, 0.95);
-  --text: #e3e6f0;
-  --text-body: #eaeefc;
+  --text: #b9cdff;
+  --text-body: #c6d6ff;
   --text-muted: #a9b5e3;
-  --text-subtle: #bec8eb;
+  --text-subtle: #a9bdf2;
   --text-light: #8d9acb;
   --text-secondary: #a3aedc;
-  --text-nav: #bec8eb;
-  --text-detail: #eaeefc;
-  --text-resume-header: #ccd5f1;
+  --text-nav: #a9bdf2;
+  --text-detail: #c6d6ff;
+  --text-resume-header: #b0c3f5;
   --surface: #36436a;
   --surface-muted: #3c4a72;
   --border-color: #4a5b9e;
@@ -611,15 +611,15 @@ html:not([data-season]),
   --photo-mount: #ffffff;
   --photo-mark: #d4c2ff;
   --note-halo: rgba(58, 46, 92, 0.95);
-  --text: #e8e0f5;
-  --text-body: #f8f4fd;
+  --text: #d6c4ff;
+  --text-body: #e0d2ff;
   --text-muted: #b2a6cd;
-  --text-subtle: #c9bee0;
+  --text-subtle: #c5b2f2;
   --text-light: #9286af;
   --text-secondary: #aa9dc7;
-  --text-nav: #c9bee0;
-  --text-detail: #f8f4fd;
-  --text-resume-header: #dad1ea;
+  --text-nav: #c5b2f2;
+  --text-detail: #e0d2ff;
+  --text-resume-header: #cdbcf5;
   --surface: #463a6e;
   --surface-muted: #4b4075;
   --border-color: #5d5089;
@@ -676,7 +676,7 @@ html:not([data-season]),
 
 [data-theme="blackberry"] {
   --bg: #141213;
-  --photo-mount: #302c2e;
+  --photo-mount: #232021;
   --photo-mark: #ffffff;
   --note-halo: rgba(20, 18, 19, 0.95);
   --text: #ebe7e6;
@@ -21221,7 +21221,7 @@ body[data-page="home"] .about-print-sheet {
 /* The mounts stay white on every theme but Black, the one dark
    theme where a white print would glare; there they keep the dark card.
    The grain's screen blend follows the same split. */
-html[data-season="dark"][data-theme="blackberry"] body[data-page="home"] .about-print-sheet { background: #2f3033; }
+html[data-season="dark"][data-theme="blackberry"] body[data-page="home"] .about-print-sheet { background: #232021; }
 body[data-page="home"] .about-print-sheet::before {
   content: "";
   position: absolute;
@@ -24163,3 +24163,71 @@ body[data-page="home"] .home-divider--about { translate: 0 -82px; }
    things / I've worked on."). */
 html body[data-page="home"] h1.home-statement-text { line-height: 1.06; }
 html body[data-page="home"] .home-statement--about .home-statement-line + .home-statement-line { margin-top: 0.35em; }
+
+/* The section indices sit on the cap line of the title's first line. */
+body[data-page="home"] .home-title-row { align-items: flex-start; }
+body[data-page="home"] .home-section-index { line-height: 1; margin-top: 5px; }
+body[data-page="home"] .home-statement--about .home-section-index { top: 5px; line-height: 1; margin-top: 0; }
+
+/* ── Page frame: no hairline, rounded inner corners ────────────────────
+   The frame's 1px line and its four corner ticks go; the surround strips
+   close up to the box, and four small pieces at the inner corners round
+   it off (each is surround-coloured, masked to the outside of a quarter
+   circle, so the page shows through a curved corner). */
+body.has-frame .page-frame {
+  --frame-radius: 18px;
+  border: 0;
+}
+body.has-frame .page-frame-side--top    { bottom: 100%; }
+body.has-frame .page-frame-side--bottom { top: 100%; }
+body.has-frame .page-frame-side--left   { right: 100%; top: 0; bottom: 0; }
+body.has-frame .page-frame-side--right  { left: 100%; top: 0; bottom: 0; }
+body.has-frame .page-frame-corner {
+  width: var(--frame-radius);
+  height: var(--frame-radius);
+  border: 0;
+  background-color: var(--surround);
+  background-image: url('../images/bg-texture-faint.png');
+  background-repeat: repeat;
+  background-size: 128px auto;
+  image-rendering: pixelated;
+  background-blend-mode: multiply;
+}
+html[data-season="dark"] body.has-frame .page-frame-corner { background-blend-mode: screen; }
+body.has-frame .page-frame-corner--tl { top: 0; left: 0;
+  -webkit-mask-image: radial-gradient(circle at 100% 100%, transparent calc(var(--frame-radius) - 0.5px), #000 calc(var(--frame-radius) + 0.5px));
+  mask-image: radial-gradient(circle at 100% 100%, transparent calc(var(--frame-radius) - 0.5px), #000 calc(var(--frame-radius) + 0.5px)); }
+body.has-frame .page-frame-corner--tr { top: 0; right: 0;
+  -webkit-mask-image: radial-gradient(circle at 0% 100%, transparent calc(var(--frame-radius) - 0.5px), #000 calc(var(--frame-radius) + 0.5px));
+  mask-image: radial-gradient(circle at 0% 100%, transparent calc(var(--frame-radius) - 0.5px), #000 calc(var(--frame-radius) + 0.5px)); }
+body.has-frame .page-frame-corner--bl { bottom: 0; left: 0;
+  -webkit-mask-image: radial-gradient(circle at 100% 0%, transparent calc(var(--frame-radius) - 0.5px), #000 calc(var(--frame-radius) + 0.5px));
+  mask-image: radial-gradient(circle at 100% 0%, transparent calc(var(--frame-radius) - 0.5px), #000 calc(var(--frame-radius) + 0.5px)); }
+body.has-frame .page-frame-corner--br { bottom: 0; right: 0;
+  -webkit-mask-image: radial-gradient(circle at 0% 0%, transparent calc(var(--frame-radius) - 0.5px), #000 calc(var(--frame-radius) + 0.5px));
+  mask-image: radial-gradient(circle at 0% 0%, transparent calc(var(--frame-radius) - 0.5px), #000 calc(var(--frame-radius) + 0.5px)); }
+/* The corner pieces take the strips' exact surround stack so they match. */
+html:not([data-season="dark"]) body.has-frame .page-frame-corner {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--surround) 96%, transparent), color-mix(in srgb, var(--surround) 96%, transparent)),
+    url('../images/bg-texture-faint.png');
+  background-size: auto, 128px auto;
+  background-blend-mode: normal, multiply;
+}
+html[data-season="dark"] body.has-frame .page-frame-corner {
+  --surround: color-mix(in srgb, var(--bg) 95%, #000);
+  background-blend-mode: multiply;
+}
+/* A very faint rounded hairline just inside the surround. */
+body.has-frame .page-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--frame-radius);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 7%, transparent);
+  pointer-events: none;
+  z-index: 1;
+}
+html[data-season="dark"] body.has-frame .page-frame::before {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
