@@ -24104,7 +24104,7 @@ body[data-page="home"] .work-collection-title {
 }
 body[data-page="home"] .work-collection-sub {
   display: block;
-  margin-top: 0.2em;
+  margin-top: 0;
   color: var(--text-light);
 }
 @media (max-width: 640px) {
@@ -24157,3 +24157,9 @@ body[data-page="home"] .home-divider {
 }
 body[data-page="home"] .home-divider--projects { translate: 0 -88px; }
 body[data-page="home"] .home-divider--about { translate: 0 -82px; }
+
+/* Tighter leading on the hero statement; a smaller sentence gap between
+   the About statement's two lines (both a step closer, like "Collection of
+   things / I've worked on."). */
+html body[data-page="home"] h1.home-statement-text { line-height: 1.06; }
+html body[data-page="home"] .home-statement--about .home-statement-line + .home-statement-line { margin-top: 0.35em; }
